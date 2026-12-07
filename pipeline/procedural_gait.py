@@ -377,6 +377,9 @@ def _biped_locomotion_motion(
   wheel_radius = 0.08 if variant == "wf1" else 0.10
   half_width = 0.16
   speed = float(spec["speed"])
+  if cfg["kind"] == "wheeled" and mode == "run":
+    # Wheel-legged robots accelerate smoothly instead of hopping.
+    speed = 2.2
   yaw_rate = float(spec["yaw"])
   for k in range(frames):
     t = k / fps
@@ -425,18 +428,24 @@ def _biped_locomotion_motion(
       data.qpos[qadr] = float(q[i])
     mujoco.mj_forward(model, data)
     root_pos[k, 2] = 1.0 - _lowest_geom_z(model, data)
-    if spec.get("bounce"):
+    if spec.get("bounce") and cfg["kind"] != "wheeled":
       phase = 2.0 * math.pi * float(spec["freq"]) * t
       root_pos[k, 2] += float(spec["bounce"]) * ramp * (0.5 + 0.5 * math.sin(2.0 * phase))
 
   out_path = motion_dir / f"{robot_id}_{mode}.npz"
   _canonical_save(out_path, names, root_pos, root_quat, joints, fps=fps)
+  if cfg["kind"] == "wheeled" and mode == "run":
+    summary = "Wheeled acceleration run: continuous wheel drive and forward lean, no vertical bounce."
+    summary_zh = "轮式加速奔跑：双轮持续驱动、身体前倾加速，垂直方向稳定无上下弹跳。"
+  else:
+    summary = f"Procedural {'wheeled' if cfg['kind'] == 'wheeled' else 'stepping'} {mode.replace('_', ' ')} with MuJoCo FK floor contact."
+    summary_zh = f"程序化{'轮式' if cfg['kind'] == 'wheeled' else '步态'}{spec['title_zh']}，MuJoCo FK 足端/轮端贴地约束。"
   return _entry(
     motion_id=f"{robot_id}_{mode}",
     title=str(spec["title"]),
     title_zh=str(spec["title_zh"]),
-    summary=f"Procedural {'wheeled' if cfg['kind'] == 'wheeled' else 'stepping'} {mode.replace('_', ' ')} with MuJoCo FK floor contact.",
-    summary_zh=f"程序化{'轮式' if cfg['kind'] == 'wheeled' else '步态'}{spec['title_zh']}，MuJoCo FK 足端/轮端贴地约束。",
+    summary=summary,
+    summary_zh=summary_zh,
     category="locomotion",
     category_zh="移动步态",
     source="MuJoCo FK procedural gait",

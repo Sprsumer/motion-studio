@@ -11,7 +11,7 @@
       "category_zh": "轮足双足",
       "dof": 8,
       "mass_kg": 22.27,
-      "motion_count": 14,
+      "motion_count": 19,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/robot-description",
       "license": "BSD-3-Clause"

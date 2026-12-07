@@ -708,6 +708,10 @@ def build_wf_tron1a() -> dict[str, Any]:
   motions.extend(
     build_biped_locomotion(meta.id, Path(WF_XML), motions_dir, "wf1")
   )
+  from skating_motions import SKATING_SCHEMA_ENTRY, build_wf_skating_motions
+  motions.extend(
+    build_wf_skating_motions(meta.id, Path(WF_XML), motions_dir)
+  )
 
   catalog = {
     "robot_id": meta.id,
@@ -748,6 +752,7 @@ def build_wf_tron1a() -> dict[str, Any]:
             ],
           ],
         },
+        SKATING_SCHEMA_ENTRY,
         {
           "id": "transition",
           "label": "Pose transition",

@@ -90,6 +90,10 @@ def _classify_motion(mid: str) -> str:
     return "jump_inplace"
   if "stand_to_rear" in mid:
     return "stand_to_rear"
+  if "skate_spin" in mid:
+    return "spin"
+  if "skate" in mid:
+    return "forward_loco"
   if "backward" in mid:
     return "backward_loco"
   if "spin_" in mid:
@@ -385,6 +389,7 @@ def verify_single_npz(
   rpos = np.asarray(d["root_pos_w"] if "root_pos_w" in d else d["body_pos_w"][:, 0, :], dtype=np.float64)
   rquat = np.asarray(d["root_quat_w"] if "root_quat_w" in d else d["body_quat_w"][:, 0, :], dtype=np.float64)
   rvel = np.asarray(d["root_lin_vel_w"] if "root_lin_vel_w" in d else d["body_lin_vel_w"][:, 0, :], dtype=np.float64)
+  rang = np.asarray(d["root_ang_vel_w"], dtype=np.float64) if "root_ang_vel_w" in d else np.zeros_like(rvel)
 
   T = len(jpos)
   issues: list[str] = []
@@ -523,8 +528,9 @@ def verify_single_npz(
     if end_v > 0.22:
       issues.append(f"end_v={end_v:.2f}>0.22")
   elif kind == "spin":
-    start_yaw = math.degrees(quat_wxyz_to_euler_xyz(rquat[0])[2])
-    yaw_delta = abs(math.degrees(quat_wxyz_to_euler_xyz(rquat[-1])[2]) - start_yaw)
+    # Integrate the recorded world yaw rate so multi-turn spins (e.g. 720°)
+    # are not lost to Euler-angle wrapping.
+    yaw_delta = abs(float(np.sum(rang[:, 2]) * dt)) * 180.0 / math.pi
     if yaw_delta < 30.0:
       issues.append(f"no_spin_yaw={yaw_delta:.1f}deg")
     if xy_drift > 0.20:

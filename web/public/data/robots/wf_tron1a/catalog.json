@@ -103,6 +103,38 @@
         ]
       },
       {
+        "id": "skating",
+        "label": "Skating",
+        "label_zh": "花样滑行",
+        "variants": [
+          {
+            "id": "glide",
+            "label": "Glide",
+            "label_zh": "平滑滑行"
+          },
+          {
+            "id": "slalom",
+            "label": "Slalom Carve",
+            "label_zh": "蛇形绕桩"
+          },
+          {
+            "id": "spin",
+            "label": "Figure Spin",
+            "label_zh": "原地旋转"
+          },
+          {
+            "id": "arabesque",
+            "label": "Arabesque Glide",
+            "label_zh": "燕式平衡"
+          },
+          {
+            "id": "crossover",
+            "label": "Crossover Steps",
+            "label_zh": "交叉压步"
+          }
+        ]
+      },
+      {
         "id": "transition",
         "label": "Pose transition",
         "label_zh": "姿态过渡",
@@ -713,8 +745,8 @@
       "id": "wf_tron1a_run",
       "title": "Forward Run",
       "title_zh": "前向奔跑",
-      "summary": "Procedural wheeled run with MuJoCo FK floor contact.",
-      "summary_zh": "程序化轮式前向奔跑，MuJoCo FK 足端/轮端贴地约束。",
+      "summary": "Wheeled acceleration run: continuous wheel drive and forward lean, no vertical bounce.",
+      "summary_zh": "轮式加速奔跑：双轮持续驱动、身体前倾加速，垂直方向稳定无上下弹跳。",
       "category": "locomotion",
       "category_zh": "移动步态",
       "source": "MuJoCo FK procedural gait",
@@ -727,12 +759,12 @@
       ],
       "difficulty": "medium",
       "file": "motions/wf_tron1a_run.npz",
-      "file_size_kb": 4.0,
+      "file_size_kb": 3.1,
       "frames": 111,
       "fps": 50.0,
       "duration_s": 2.2,
       "flight_time_s": 0.0,
-      "max_root_z": 0.7743,
+      "max_root_z": 0.7393,
       "min_root_z": 0.7393,
       "net_pitch_deg": 0.0,
       "peak_pitch_deg": 0.0,
@@ -1097,6 +1129,336 @@
         "start": "stand",
         "motion": "locomotion",
         "variant": "spin_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_glide",
+      "title": "Skate Glide",
+      "title_zh": "平滑滑行",
+      "summary": "Smooth two-wheel acceleration and glide with a forward skating lean.",
+      "summary_zh": "双轮平滑加速滑行，身体前倾，保持稳定滑行姿态。",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural skating",
+      "tags": [
+        "wheel-legged",
+        "skating",
+        "figure-skating",
+        "glide",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/wf_tron1a_skate_glide.npz",
+      "file_size_kb": 4.9,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6942,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 18,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 132,
+          "label": "Skate Glide",
+          "label_zh": "平滑滑行"
+        },
+        {
+          "start_frame": 133,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收势站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        75,
+        126,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "glide",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_slalom",
+      "title": "Slalom Carve",
+      "title_zh": "蛇形绕桩",
+      "summary": "S-curve carving with lateral weight shift and body roll.",
+      "summary_zh": "左右蛇形压弯，重心侧移并配合身体侧倾。",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural skating",
+      "tags": [
+        "wheel-legged",
+        "skating",
+        "figure-skating",
+        "slalom",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_skate_slalom.npz",
+      "file_size_kb": 16.4,
+      "frames": 201,
+      "fps": 50.0,
+      "duration_s": 4.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6932,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 18,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 182,
+          "label": "Slalom Carve",
+          "label_zh": "蛇形绕桩"
+        },
+        {
+          "start_frame": 183,
+          "end_frame": 200,
+          "label": "Settle",
+          "label_zh": "收势站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        100,
+        176,
+        200
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "slalom",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin",
+      "title": "Figure Spin",
+      "title_zh": "原地旋转",
+      "summary": "Two-turn one-wheel figure-skating spin with the free leg lifted.",
+      "summary_zh": "单轮支撑、自由腿抬起的原地两圈花样旋转。",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural skating",
+      "tags": [
+        "wheel-legged",
+        "skating",
+        "figure-skating",
+        "spin",
+        "mujoco"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin.npz",
+      "file_size_kb": 6.6,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.772,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 18,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 132,
+          "label": "Figure Spin",
+          "label_zh": "原地旋转"
+        },
+        {
+          "start_frame": 133,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收势站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        75,
+        126,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "spin",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_arabesque",
+      "title": "Arabesque Glide",
+      "title_zh": "燕式平衡",
+      "summary": "Forward glide on one wheel with the other leg extended back in arabesque.",
+      "summary_zh": "单轮前滑，另一腿向后上方伸展的燕式平衡。",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural skating",
+      "tags": [
+        "wheel-legged",
+        "skating",
+        "figure-skating",
+        "arabesque",
+        "mujoco"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_arabesque.npz",
+      "file_size_kb": 6.0,
+      "frames": 176,
+      "fps": 50.0,
+      "duration_s": 3.5,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7745,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 18,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 157,
+          "label": "Arabesque Glide",
+          "label_zh": "燕式平衡"
+        },
+        {
+          "start_frame": 158,
+          "end_frame": 175,
+          "label": "Settle",
+          "label_zh": "收势站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        88,
+        151,
+        175
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "arabesque",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_crossover",
+      "title": "Crossover Steps",
+      "title_zh": "交叉压步",
+      "summary": "Alternating crossover pushes along an S-curve with body roll.",
+      "summary_zh": "沿 S 形路线交替抬腿交叉压步，配合身体侧倾。",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural skating",
+      "tags": [
+        "wheel-legged",
+        "skating",
+        "figure-skating",
+        "crossover",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_skate_crossover.npz",
+      "file_size_kb": 15.7,
+      "frames": 201,
+      "fps": 50.0,
+      "duration_s": 4.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.644,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 18,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 182,
+          "label": "Crossover Steps",
+          "label_zh": "交叉压步"
+        },
+        {
+          "start_frame": 183,
+          "end_frame": 200,
+          "label": "Settle",
+          "label_zh": "收势站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        100,
+        176,
+        200
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "crossover",
         "end": "stand"
       },
       "quality": {

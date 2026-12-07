@@ -2,7 +2,7 @@
 
 开源多机器人 3D 运动轨迹预览、校验与导出平台，面向 **SuperMimic / mjlab / BeyondMimic** 等强化学习动作模仿训练管线。
 
-轨迹库包含 **20 款开源机器人、519 条 50 Hz 轨迹**，均基于网络开源动作/轨迹复现，并在 MuJoCo 中进行正运动学/接触校正与闭环物理仿真整理。
+轨迹库包含 **20 款开源机器人、524 条 50 Hz 轨迹**，均基于网络开源动作/轨迹复现，并在 MuJoCo 中进行正运动学/接触校正与闭环物理仿真整理。
 
 ---
 
@@ -19,7 +19,8 @@ motion-studio/
 │   ├── dataset_importer.py           # 外部 CSV / .npz 转标准格式
 │   ├── quadruped_reference.py        # 轮足四足参考 → Go2W/B2W/四足机器狗的重定向 + MuJoCo 接触校正
 │   ├── humanoid_reference.py         # 人形开源行进参考复现（自然站姿 + 手臂下放）
-│   ├── procedural_gait.py            # 点足 PF 前向步行 / 奔跑轨迹生成
+│   ├── procedural_gait.py            # 双足步行 / 奔跑 / 转向 / 原地旋转步态生成
+│   ├── skating_motions.py            # 双轮足滑行 / 压弯 / 旋转 / 燕式 / 交叉压步
 │   ├── verify_physics.py             # 全量 .npz 物理/姿态/接触/保真度审计
 │   └── build_all.py                  # 一键构建 20 款机器人模型与全部 50 Hz 轨迹，并用 mjlab MotionLoader 验真
 └── web/                              # React 19 + TypeScript + Tailwind CSS v4 + Three.js 前端
@@ -32,13 +33,13 @@ motion-studio/
 
 ---
 
-## 内置开源机器人与轨迹库（20 款官方机型 · 519 条 50 Hz 轨迹）
+## 内置开源机器人与轨迹库（20 款官方机型 · 524 条 50 Hz 轨迹）
 
 所有轨迹均以 **50 Hz** 导出；网络开源参考轨迹经真实 MuJoCo 正运动学足端/轮端接触校正，其他动作在 **MuJoCo** 中闭环录制或经 FK 足端接触校正，并通过 `mjlab.tasks.tracking.mdp.commands.MotionLoader` + `ForwardKinematics` 全量校验（安装 mjlab 时启用）；每款机型均离线渲染了自然站姿透明 3D 缩略图（`thumb.png`）：
 
 | 厂商 | 机器人型号 | 分类 | DoF | 模型来源 | 轨迹数 |
 | :--- | :--- | :--- | :---: | :--- | :---: |
-| **逐际动力 LimX** | `TRON 1 (WF_TRON1A)` | 轮足双足 | 8 | `limxdynamics/tron1-robot-description` | 14 |
+| **逐际动力 LimX** | `TRON 1 (WF_TRON1A)` | 轮足双足 | 8 | `limxdynamics/tron1-robot-description` | 19 |
 | **逐际动力 LimX** | `TRON 1 (PF_TRON1A)` | 点足双足 | 6 | `limxdynamics/tron1-robot-description` | 12 |
 | **逐际动力 LimX** | `TRON 1 (SF_TRON1A)` | 双足脚掌 | 8 | `limxdynamics/tron1-robot-description` | 12 |
 | **逐际动力 LimX** | `TRON 2 (DASF_TRON2A)` | 双臂具身 | 26 | `limxdynamics/tron2-robot-description` | 7 |
@@ -69,7 +70,8 @@ motion-studio/
 ### 人形与双足开源动作复现
 
 - **人形机器人**：网络开源行进参考（30 Hz）按关节名重定向到 G1/H1/H1-2/H2/R1/Oli/Luna/DASF，缩放到各自腿长、做 MuJoCo 足端接触校正并下放手臂到自然站姿，重采样为 50 Hz。
-- **TRON 双足系列（WF/PF/SF/TRON2 WF/SF）**：新增原地踏步、前向步行、前向奔跑、后退步行、左/右转弯、原地左/右转；点足/脚掌采用 FK 贴地程序化步态，轮足采用轮速差动 + 根轨迹航向。SF 原先失稳的「交替踏步」已替换为直立原地踏步；PF 后空翻经 2.8 Hz 根轨迹低通 + 落地单调回稳消除抖动；WF 站立/跳跃加入差动轮偏航阻尼，垂直跳结束航向误差从 52° 降到 <0.1°。
+- **TRON 双足系列（WF/PF/SF/TRON2 WF/SF）**：新增原地踏步、前向步行、前向奔跑、后退步行、左/右转弯、原地左/右转；点足/脚掌采用 FK 贴地程序化步态，轮足采用轮速差动 + 根轨迹航向。轮足的前向奔跑改为持续加速滑跑（不再上下弹跳），垂直方向保持稳定。SF 原先失稳的「交替踏步」已替换为直立原地踏步；PF 后空翻经 2.8 Hz 根轨迹低通 + 落地单调回稳消除抖动；WF 站立/跳跃加入差动轮偏航阻尼，垂直跳结束航向误差从 52° 降到 <0.1°。
+- **TRON 1 WF 花样滑行**：参考旱冰/滑冰/花样滑冰，新增平滑滑行（双轮加速前倾）、蛇形绕桩（S 形压弯 + 重心侧移）、原地旋转（单轮支撑两圈 pirouette）、燕式平衡（单轮前滑 + 后腿伸展）、交叉压步（S 形交替交叉蹬冰）共 5 条；全部经 MuJoCo FK 支撑轮贴地校正，姿态从自然站立平滑起止。
 - **各机型原生动作**：MuJoCo 闭环物理仿真得到的前/后/侧空翻、垂直跳、前向跃步、小跑、巡航、鞠躬、拳击、挥手、深蹲等。
 
 ---
@@ -82,7 +84,7 @@ motion-studio/
 python pipeline/fetch_models.py
 ```
 
-`web/public/data/` 已包含本次生成的 519 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
+`web/public/data/` 已包含本次生成的 524 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
 
 ## 快速启动网站
 
@@ -125,7 +127,7 @@ python pipeline/build_all.py
 
 该脚本会自动完成：
 1. 解析各机器人的开源 MJCF 文件并导出 `web/public/data/<robot_id>/robot.json` 与 `meshes/*.glb`；
-2. 解码/重定向网络开源参考库，复现人形行进参考、生成点足/双足步行与转向，并录制各机型 MuJoCo 闭环动作，输出 `motions/*.npz`；
+2. 解码/重定向网络开源参考库，复现人形行进参考、生成双足步行/转向与轮足花样滑行，并录制各机型 MuJoCo 闭环动作，输出 `motions/*.npz`；
 3. 生成前端所需的 `index.json` 与 `catalog.json`；
 4. 调用 `mjlab` 的 `MotionLoader` 对每一条 `.npz` 进行字段、形状、四元数范数和 FK 兼容性校验。
 
@@ -148,8 +150,8 @@ python pipeline/verify_physics.py --strict
 当前验证结果：
 
 - **轮足四足目录一致性**：Go2W/B2W 各 104 条，9 种起止姿态组合、5 类动作的数量与网络开源参考逐项一致（`pipeline/verify_quadruped_catalogue.py`）。
-- `mjlab MotionLoader + ForwardKinematics`：**519/519** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
-- 独立物理审计（`pipeline/verify_physics.py`）：**500/519** 条通过严格门槛。WF_TRON1A **14/14**、PF/SF/SF2 **12/12**、全部人形翻转（含 G1/H1/H1-2/H2/R1/Oli/Luna/DASF）通过；剩余 19 条为早期闭环节目的四足空翻/步态/交互动作（个别空翻水平位移 >1.5 m、部分前向步态位移不足、G1 `power_reach` 落地姿态等），属于既有内容的调参项。
+- `mjlab MotionLoader + ForwardKinematics`：**524/524** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
+- 独立物理审计（`pipeline/verify_physics.py`）：**505/524** 条通过严格门槛。WF_TRON1A **19/19**、PF/SF/SF2 **12/12**、全部人形翻转（含 G1/H1/H1-2/H2/R1/Oli/Luna/DASF）通过；剩余 19 条为早期闭环节目的四足空翻/步态/交互动作（个别空翻水平位移 >1.5 m、部分前向步态位移不足、G1 `power_reach` 落地姿态等），属于既有内容的调参项。
 
 ---
 
