@@ -1,0 +1,951 @@
+{
+  "robot_id": "wf_tron2a",
+  "composer_schema": {
+    "start_poses": [
+      {
+        "id": "stand",
+        "label": "Stand",
+        "label_zh": "直立站姿"
+      }
+    ],
+    "end_poses": [
+      {
+        "id": "stand",
+        "label": "Stand",
+        "label_zh": "直立站姿"
+      },
+      {
+        "id": "crouch",
+        "label": "Low Crouch",
+        "label_zh": "低姿下蹲"
+      }
+    ],
+    "motions": [
+      {
+        "id": "flip",
+        "label": "360° Flip",
+        "label_zh": "空翻特技",
+        "variants": [
+          {
+            "id": "backward",
+            "label": "360° Backflip",
+            "label_zh": "360° 后空翻"
+          },
+          {
+            "id": "forward",
+            "label": "360° Frontflip",
+            "label_zh": "360° 前空翻"
+          }
+        ]
+      },
+      {
+        "id": "squat",
+        "label": "Squat Cycle",
+        "label_zh": "平衡深蹲",
+        "variants": [
+          {
+            "id": "cycle",
+            "label": "Deep Squat",
+            "label_zh": "平衡深蹲起立"
+          }
+        ]
+      },
+      {
+        "id": "locomotion",
+        "label": "Locomotion",
+        "label_zh": "移动步态",
+        "variants": [
+          {
+            "id": "sprint",
+            "label": "Wheel Sprint & Brake",
+            "label_zh": "轮足加速急刹"
+          },
+          {
+            "id": "walk",
+            "label": "Forward Walk",
+            "label_zh": "前向步行"
+          },
+          {
+            "id": "run",
+            "label": "Forward Run",
+            "label_zh": "前向奔跑"
+          },
+          {
+            "id": "backward",
+            "label": "Backward Walk",
+            "label_zh": "后退步行"
+          },
+          {
+            "id": "turn_left",
+            "label": "Turn Left",
+            "label_zh": "左转弯"
+          },
+          {
+            "id": "turn_right",
+            "label": "Turn Right",
+            "label_zh": "右转弯"
+          },
+          {
+            "id": "spin_left",
+            "label": "Spin Left In Place",
+            "label_zh": "原地左转"
+          },
+          {
+            "id": "spin_right",
+            "label": "Spin Right In Place",
+            "label_zh": "原地右转"
+          }
+        ]
+      },
+      {
+        "id": "transition",
+        "label": "Posture Transition",
+        "label_zh": "姿态过渡",
+        "variants": [
+          {
+            "id": "to_crouch",
+            "label": "Stand to Crouch",
+            "label_zh": "站立转低姿"
+          }
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "wf_tron2a_backflip_360",
+      "title": "360° Backflip",
+      "title_zh": "360° 原地后空翻",
+      "summary": "Bipedal stand → Deep crouch launch → 360° tucked aerial backflip → Closed-loop balanced landing",
+      "summary_zh": "双足直立 → 深蹲蓄力爆发起跳 → 空中团身 360° 后空翻 → 闭环平衡着地站稳",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "backflip",
+        "acrobatic",
+        "biped",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/wf_tron2a_backflip_360.npz",
+      "file_size_kb": 18.0,
+      "frames": 136,
+      "fps": 50.0,
+      "duration_s": 2.7,
+      "flight_time_s": 0.56,
+      "max_root_z": 0.845,
+      "min_root_z": 0.604,
+      "net_pitch_deg": -355.5,
+      "peak_pitch_deg": 355.5,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 21,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 22,
+          "end_frame": 23,
+          "label": "Explosive backflip takeoff",
+          "label_zh": "后空翻爆发起跳"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 42,
+          "label": "Mid-air backflip tuck",
+          "label_zh": "空中抱团后空翻"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 45,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 46,
+          "end_frame": 135,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        25,
+        80,
+        135
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "backward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -355.5,
+        "end_pitch_deg": 6.8,
+        "end_roll_deg": 0.0
+      }
+    },
+    {
+      "id": "wf_tron2a_frontflip_360",
+      "title": "360° Frontflip",
+      "title_zh": "360° 原地前空翻",
+      "summary": "Bipedal stand → Explosive crouch launch → 360° tucked aerial frontflip → Closed-loop balanced landing",
+      "summary_zh": "双足直立 → 深蹲蓄力爆发起跳 → 空中团身 360° 前空翻 → 闭环平衡着地站稳",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "frontflip",
+        "acrobatic",
+        "biped",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/wf_tron2a_frontflip_360.npz",
+      "file_size_kb": 18.1,
+      "frames": 136,
+      "fps": 50.0,
+      "duration_s": 2.7,
+      "flight_time_s": 0.64,
+      "max_root_z": 0.874,
+      "min_root_z": 0.561,
+      "net_pitch_deg": 362.5,
+      "peak_pitch_deg": 362.5,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 21,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 22,
+          "end_frame": 23,
+          "label": "Explosive frontflip takeoff",
+          "label_zh": "前空翻爆发起跳"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 35,
+          "label": "Mid-air frontflip tuck",
+          "label_zh": "空中抱团前空翻"
+        },
+        {
+          "start_frame": 36,
+          "end_frame": 47,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 135,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        24,
+        79,
+        135
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "forward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 362.4,
+        "end_pitch_deg": 4.7,
+        "end_roll_deg": 0.1
+      }
+    },
+    {
+      "id": "wf_tron2a_squat_cycle",
+      "title": "Balanced Squat Cycle",
+      "title_zh": "平衡深蹲起立",
+      "summary": "Upright stance -> controlled deep squat -> hold -> rise back upright",
+      "summary_zh": "直立站姿 → 平稳深蹲压缩 → 停顿保持 → 蹬伸起立",
+      "category": "balance",
+      "category_zh": "平衡控制",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "biped",
+        "squat",
+        "balance",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/wf_tron2a_squat_cycle.npz",
+      "file_size_kb": 16.6,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.702,
+      "min_root_z": 0.482,
+      "net_pitch_deg": -2.6,
+      "peak_pitch_deg": 7.4,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Stand",
+          "label_zh": "直立站姿"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 65,
+          "label": "Deep squat",
+          "label_zh": "深蹲下压"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 120,
+          "label": "Rise upright",
+          "label_zh": "起立回正"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        51,
+        102,
+        111,
+        120
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "squat",
+        "variant": "cycle",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_sprint_brake",
+      "title": "Wheel Sprint & Brake",
+      "title_zh": "轮足加速急刹",
+      "summary": "Self-balancing two-wheel acceleration -> crisp braking to upright stop",
+      "summary_zh": "双轮自平衡加速前冲 → 迅捷制动并回正站稳",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "wheelfoot",
+        "sprint",
+        "brake",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_sprint_brake.npz",
+      "file_size_kb": 17.3,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.04,
+      "max_root_z": 0.705,
+      "min_root_z": 0.668,
+      "net_pitch_deg": 2.2,
+      "peak_pitch_deg": 13.2,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Balance stand",
+          "label_zh": "平衡站立"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 65,
+          "label": "Accelerate",
+          "label_zh": "轮足加速冲刺"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 125,
+          "label": "Brake & hold",
+          "label_zh": "急刹回正"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        54,
+        109,
+        117,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "sprint",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_stand_to_crouch",
+      "title": "Stand to Low Crouch",
+      "title_zh": "站立转低姿",
+      "summary": "Smoothly lower center of mass from upright stance to compact crouch",
+      "summary_zh": "从直立站姿平滑下蹲至低重心准备姿态",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "biped",
+        "transition",
+        "crouch",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/wf_tron2a_stand_to_crouch.npz",
+      "file_size_kb": 14.8,
+      "frames": 106,
+      "fps": 50.0,
+      "duration_s": 2.1,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.698,
+      "min_root_z": 0.49,
+      "net_pitch_deg": 4.5,
+      "peak_pitch_deg": 6.5,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Stand",
+          "label_zh": "直立站姿"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 56,
+          "label": "Lowering",
+          "label_zh": "重心下压"
+        },
+        {
+          "start_frame": 57,
+          "end_frame": 105,
+          "label": "Low crouch",
+          "label_zh": "低姿保持"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        8,
+        16,
+        60,
+        105
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "transition",
+        "variant": "to_crouch",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_walk",
+      "title": "Forward Walk",
+      "title_zh": "前向步行",
+      "summary": "Procedural wheeled walk with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式前向步行，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "walk",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "easy",
+      "file": "motions/wf_tron2a_walk.npz",
+      "file_size_kb": 3.3,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Forward Walk",
+          "label_zh": "前向步行"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "walk",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_run",
+      "title": "Forward Run",
+      "title_zh": "前向奔跑",
+      "summary": "Procedural wheeled run with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式前向奔跑，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "run",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_run.npz",
+      "file_size_kb": 3.9,
+      "frames": 111,
+      "fps": 50.0,
+      "duration_s": 2.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7452,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 95,
+          "label": "Forward Run",
+          "label_zh": "前向奔跑"
+        },
+        {
+          "start_frame": 96,
+          "end_frame": 110,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        55,
+        91,
+        110
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "run",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_backward",
+      "title": "Backward Walk",
+      "title_zh": "后退步行",
+      "summary": "Procedural wheeled backward with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式后退步行，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "backward",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "easy",
+      "file": "motions/wf_tron2a_backward.npz",
+      "file_size_kb": 3.3,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Backward Walk",
+          "label_zh": "后退步行"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "backward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_turn_left",
+      "title": "Turn Left",
+      "title_zh": "左转弯",
+      "summary": "Procedural wheeled turn left with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式左转弯，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "turn_left",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_turn_left.npz",
+      "file_size_kb": 7.0,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Turn Left",
+          "label_zh": "左转弯"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "turn_left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_turn_right",
+      "title": "Turn Right",
+      "title_zh": "右转弯",
+      "summary": "Procedural wheeled turn right with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式右转弯，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "turn_right",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_turn_right.npz",
+      "file_size_kb": 7.0,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Turn Right",
+          "label_zh": "右转弯"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "turn_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_spin_left",
+      "title": "Spin Left In Place",
+      "title_zh": "原地左转",
+      "summary": "Procedural wheeled spin left with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式原地左转，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "spin_left",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_spin_left.npz",
+      "file_size_kb": 4.1,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 115,
+          "label": "Spin Left In Place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 116,
+          "end_frame": 130,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        65,
+        111,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "spin_left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron2a_spin_right",
+      "title": "Spin Right In Place",
+      "title_zh": "原地右转",
+      "summary": "Procedural wheeled spin right with MuJoCo FK floor contact.",
+      "summary_zh": "程序化轮式原地右转，MuJoCo FK 足端/轮端贴地约束。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural gait",
+      "tags": [
+        "biped",
+        "locomotion",
+        "spin_right",
+        "mujoco",
+        "procedural"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron2a_spin_right.npz",
+      "file_size_kb": 4.1,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7102,
+      "min_root_z": 0.7102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 115,
+          "label": "Spin Right In Place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 116,
+          "end_frame": 130,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        65,
+        111,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "spin_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    }
+  ]
+}

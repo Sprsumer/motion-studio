@@ -1,0 +1,383 @@
+{
+  "unitree_g1": {
+    "backflip": {
+      "ok": true,
+      "loss": 14.89,
+      "cum_pitch_deg": -360.3,
+      "td_pitch_deg": -332.3,
+      "end_pitch_deg": -2.8,
+      "end_roll_deg": 0.1,
+      "stand_z": 0.772,
+      "max_z": 1.293,
+      "end_z": 0.772,
+      "flight_s": 0.66,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 810.22,
+        "launch_lift_assist": 680.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 11.63,
+      "cum_pitch_deg": 360.0,
+      "td_pitch_deg": 350.1,
+      "end_pitch_deg": -2.3,
+      "end_roll_deg": -0.0,
+      "stand_z": 0.772,
+      "max_z": 1.353,
+      "end_z": 0.773,
+      "flight_s": 0.73,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 375.0,
+        "launch_lift_assist": 680.0
+      }
+    }
+  },
+  "unitree_h1": {
+    "backflip": {
+      "ok": true,
+      "loss": 14.18,
+      "cum_pitch_deg": -358.4,
+      "td_pitch_deg": -335.6,
+      "end_pitch_deg": -2.0,
+      "end_roll_deg": -0.0,
+      "stand_z": 1.012,
+      "max_z": 1.573,
+      "end_z": 1.019,
+      "flight_s": 0.69,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 510.84,
+        "launch_lift_assist": 920.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 13.45,
+      "cum_pitch_deg": 361.7,
+      "td_pitch_deg": 359.2,
+      "end_pitch_deg": -1.8,
+      "end_roll_deg": -0.1,
+      "stand_z": 1.012,
+      "max_z": 1.776,
+      "end_z": 1.017,
+      "flight_s": 0.8,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1320.41,
+        "launch_lift_assist": 480.0
+      }
+    }
+  },
+  "unitree_h1_2": {
+    "backflip": {
+      "ok": true,
+      "loss": 10.48,
+      "cum_pitch_deg": -358.1,
+      "td_pitch_deg": -331.2,
+      "end_pitch_deg": -1.1,
+      "end_roll_deg": -0.1,
+      "stand_z": 1.002,
+      "max_z": 1.29,
+      "end_z": 1.004,
+      "flight_s": 0.57,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 756.43,
+        "launch_lift_assist": 1820.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 12.12,
+      "cum_pitch_deg": 360.7,
+      "td_pitch_deg": 334.0,
+      "end_pitch_deg": -2.1,
+      "end_roll_deg": -0.0,
+      "stand_z": 1.002,
+      "max_z": 1.307,
+      "end_z": 1.003,
+      "flight_s": 0.54,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1049.82,
+        "launch_lift_assist": 920.0
+      }
+    }
+  },
+  "unitree_h2": {
+    "backflip": {
+      "ok": true,
+      "loss": 21.51,
+      "cum_pitch_deg": -360.3,
+      "td_pitch_deg": -335.7,
+      "end_pitch_deg": -4.1,
+      "end_roll_deg": -0.0,
+      "stand_z": 1.017,
+      "max_z": 1.493,
+      "end_z": 1.017,
+      "flight_s": 0.53,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.095,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1153.76,
+        "launch_lift_assist": 1900.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 50.38,
+      "cum_pitch_deg": 363.0,
+      "td_pitch_deg": 342.9,
+      "end_pitch_deg": 1.3,
+      "end_roll_deg": -10.4,
+      "stand_z": 1.017,
+      "max_z": 2.041,
+      "end_z": 0.999,
+      "flight_s": 0.85,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 583.75,
+        "launch_lift_assist": 1180.0
+      }
+    }
+  },
+  "unitree_r1": {
+    "backflip": {
+      "ok": true,
+      "loss": 19.18,
+      "cum_pitch_deg": -357.9,
+      "td_pitch_deg": -344.4,
+      "end_pitch_deg": -2.6,
+      "end_roll_deg": 0.3,
+      "stand_z": 0.723,
+      "max_z": 1.19,
+      "end_z": 0.725,
+      "flight_s": 0.63,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 487.71,
+        "launch_lift_assist": 1820.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 21.37,
+      "cum_pitch_deg": 360.3,
+      "td_pitch_deg": 335.5,
+      "end_pitch_deg": -4.0,
+      "end_roll_deg": 0.1,
+      "stand_z": 0.723,
+      "max_z": 1.11,
+      "end_z": 0.723,
+      "flight_s": 0.55,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 460.21,
+        "launch_lift_assist": 920.0
+      }
+    }
+  },
+  "limx_oli": {
+    "backflip": {
+      "ok": true,
+      "loss": 15.69,
+      "cum_pitch_deg": -358.0,
+      "td_pitch_deg": -324.5,
+      "end_pitch_deg": -2.1,
+      "end_roll_deg": -0.0,
+      "stand_z": 0.882,
+      "max_z": 1.303,
+      "end_z": 0.885,
+      "flight_s": 0.54,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1214.93,
+        "launch_lift_assist": 680.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 19.75,
+      "cum_pitch_deg": 360.2,
+      "td_pitch_deg": 351.1,
+      "end_pitch_deg": -3.8,
+      "end_roll_deg": -0.0,
+      "stand_z": 0.882,
+      "max_z": 1.604,
+      "end_z": 0.882,
+      "flight_s": 0.76,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 611.04,
+        "launch_lift_assist": 680.0
+      }
+    }
+  },
+  "limx_luna": {
+    "backflip": {
+      "ok": true,
+      "loss": 20.03,
+      "cum_pitch_deg": -357.8,
+      "td_pitch_deg": -339.7,
+      "end_pitch_deg": -2.9,
+      "end_roll_deg": -0.0,
+      "stand_z": 0.806,
+      "max_z": 1.493,
+      "end_z": 0.808,
+      "flight_s": 0.66,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 922.5,
+        "launch_lift_assist": 660.75
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 59.75,
+      "cum_pitch_deg": 366.7,
+      "td_pitch_deg": 345.9,
+      "end_pitch_deg": 5.3,
+      "end_roll_deg": 4.7,
+      "stand_z": 0.806,
+      "max_z": 1.712,
+      "end_z": 0.846,
+      "flight_s": 0.91,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "push_dur": 0.085,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 603.09,
+        "launch_lift_assist": 960.0
+      }
+    }
+  },
+  "dasf_tron2a": {
+    "backflip": {
+      "ok": true,
+      "loss": 11.34,
+      "cum_pitch_deg": -359.7,
+      "td_pitch_deg": -342.2,
+      "end_pitch_deg": -2.1,
+      "end_roll_deg": 0.0,
+      "stand_z": 0.707,
+      "max_z": 1.666,
+      "end_z": 0.707,
+      "flight_s": 0.68,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1062.5,
+        "launch_lift_assist": 480.0
+      }
+    },
+    "frontflip": {
+      "ok": true,
+      "loss": 12.13,
+      "cum_pitch_deg": 360.3,
+      "td_pitch_deg": 342.4,
+      "end_pitch_deg": -2.3,
+      "end_roll_deg": -0.0,
+      "stand_z": 0.707,
+      "max_z": 1.856,
+      "end_z": 0.708,
+      "flight_s": 0.77,
+      "upper_hits": 0,
+      "final_state": "ABSORB",
+      "cfg": {
+        "t_crouch": 0.26,
+        "t_launch": 0.16,
+        "kp_launch": 2.2,
+        "open_deg": 240.0,
+        "launch_pitch_assist": 1093.75,
+        "launch_lift_assist": 480.0
+      }
+    }
+  }
+}

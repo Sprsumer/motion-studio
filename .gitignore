@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / web build output
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+
+# Generated logs
+MUJOCO_LOG.TXT
+*.log
+
+# Third-party robot MJCF models (re-fetch with: python pipeline/fetch_models.py)
+external_models/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8f9fc;
+    color: #111827;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background-color: #0b0e14;
+    color: #f1f5f9;
+  }
+}
+
+/* Custom sleek timeline scrubber matching Motion Studio aesthetic */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2e5bff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(46, 91, 255, 0.45);
+  margin-top: -5px;
+  transition: transform 0.12s ease;
+}
+
+.dark input[type="range"].studio-slider::-webkit-slider-thumb {
+  border-color: #111827;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2e5bff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(46, 91, 255, 0.45);
+}

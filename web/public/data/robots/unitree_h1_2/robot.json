@@ -1,0 +1,2427 @@
+{
+  "id": "unitree_h1_2",
+  "name": "Unitree H1-2",
+  "name_zh": "宇树 Unitree H1-2 进阶全尺寸人形",
+  "manufacturer": "Unitree Robotics",
+  "category": "humanoid",
+  "category_zh": "人形机器人",
+  "source_repo": "https://github.com/unitreerobotics/unitree_mujoco",
+  "license": "BSD-3-Clause",
+  "description": "27-DoF upgraded full-size Unitree H1-2 humanoid with 7-DoF dexterous arms and enhanced ankle torque.",
+  "description_zh": "宇树科技升级版 27 自由度全尺寸人形机器人 H1-2，配备双七自由度手臂与双自由度踝关节。",
+  "dof": 27,
+  "mass_kg": 66.98,
+  "root_body": "pelvis",
+  "default_root_pos": [
+    -0.01655,
+    -2e-05,
+    1.00206
+  ],
+  "default_root_quat": [
+    0.99974,
+    -2e-05,
+    -0.02276,
+    9e-05
+  ],
+  "default_joint_pos": [
+    -0.00036,
+    -0.21723,
+    -4e-05,
+    0.50436,
+    -0.24246,
+    0.00016,
+    0.00041,
+    -0.21712,
+    5e-05,
+    0.50425,
+    -0.24246,
+    0.00012,
+    -0.0,
+    0.11822,
+    0.15915,
+    -0.00423,
+    0.44406,
+    5e-05,
+    0.00056,
+    -3e-05,
+    0.1182,
+    -0.15894,
+    0.00427,
+    0.44407,
+    7e-05,
+    0.00056,
+    2e-05
+  ],
+  "thumbnail": "thumb.png",
+  "default_camera": {
+    "pos": [
+      2.55,
+      -2.3,
+      1.55
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.92
+    ]
+  },
+  "default_pd": {
+    "legs": {
+      "kp": 420,
+      "kd": 18
+    },
+    "arms": {
+      "kp": 95,
+      "kd": 5
+    }
+  },
+  "composer_enabled": true,
+  "joint_names": [
+    "left_hip_yaw_joint",
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_yaw_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "torso_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "joints": [
+    {
+      "index": 0,
+      "name": "left_hip_yaw_joint",
+      "body": "left_hip_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.43,
+        0.43
+      ]
+    },
+    {
+      "index": 1,
+      "name": "left_hip_pitch_joint",
+      "body": "left_hip_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.14,
+        2.5
+      ]
+    },
+    {
+      "index": 2,
+      "name": "left_hip_roll_joint",
+      "body": "left_hip_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.43,
+        3.14
+      ]
+    },
+    {
+      "index": 3,
+      "name": "left_knee_joint",
+      "body": "left_knee_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.12,
+        2.19
+      ]
+    },
+    {
+      "index": 4,
+      "name": "left_ankle_pitch_joint",
+      "body": "left_ankle_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.897334,
+        0.523598
+      ]
+    },
+    {
+      "index": 5,
+      "name": "left_ankle_roll_joint",
+      "body": "left_ankle_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.261799,
+        0.261799
+      ]
+    },
+    {
+      "index": 6,
+      "name": "right_hip_yaw_joint",
+      "body": "right_hip_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.43,
+        0.43
+      ]
+    },
+    {
+      "index": 7,
+      "name": "right_hip_pitch_joint",
+      "body": "right_hip_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.14,
+        2.5
+      ]
+    },
+    {
+      "index": 8,
+      "name": "right_hip_roll_joint",
+      "body": "right_hip_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.14,
+        0.43
+      ]
+    },
+    {
+      "index": 9,
+      "name": "right_knee_joint",
+      "body": "right_knee_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.12,
+        2.19
+      ]
+    },
+    {
+      "index": 10,
+      "name": "right_ankle_pitch_joint",
+      "body": "right_ankle_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.897334,
+        0.523598
+      ]
+    },
+    {
+      "index": 11,
+      "name": "right_ankle_roll_joint",
+      "body": "right_ankle_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.261799,
+        0.261799
+      ]
+    },
+    {
+      "index": 12,
+      "name": "torso_joint",
+      "body": "torso_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -2.35,
+        2.35
+      ]
+    },
+    {
+      "index": 13,
+      "name": "left_shoulder_pitch_joint",
+      "body": "left_shoulder_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.14,
+        1.57
+      ]
+    },
+    {
+      "index": 14,
+      "name": "left_shoulder_roll_joint",
+      "body": "left_shoulder_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.38,
+        3.4
+      ]
+    },
+    {
+      "index": 15,
+      "name": "left_shoulder_yaw_joint",
+      "body": "left_shoulder_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -2.66,
+        3.01
+      ]
+    },
+    {
+      "index": 16,
+      "name": "left_elbow_joint",
+      "body": "left_elbow_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.95,
+        3.18
+      ]
+    },
+    {
+      "index": 17,
+      "name": "left_wrist_roll_joint",
+      "body": "left_wrist_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.01,
+        2.75
+      ]
+    },
+    {
+      "index": 18,
+      "name": "left_wrist_pitch_joint",
+      "body": "left_wrist_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.4625,
+        0.4625
+      ]
+    },
+    {
+      "index": 19,
+      "name": "left_wrist_yaw_joint",
+      "body": "left_wrist_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -1.27,
+        1.27
+      ]
+    },
+    {
+      "index": 20,
+      "name": "right_shoulder_pitch_joint",
+      "body": "right_shoulder_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.14,
+        1.57
+      ]
+    },
+    {
+      "index": 21,
+      "name": "right_shoulder_roll_joint",
+      "body": "right_shoulder_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.4,
+        0.38
+      ]
+    },
+    {
+      "index": 22,
+      "name": "right_shoulder_yaw_joint",
+      "body": "right_shoulder_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -3.01,
+        2.66
+      ]
+    },
+    {
+      "index": 23,
+      "name": "right_elbow_joint",
+      "body": "right_elbow_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.95,
+        3.18
+      ]
+    },
+    {
+      "index": 24,
+      "name": "right_wrist_roll_joint",
+      "body": "right_wrist_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -2.75,
+        3.01
+      ]
+    },
+    {
+      "index": 25,
+      "name": "right_wrist_pitch_joint",
+      "body": "right_wrist_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -0.4625,
+        0.4625
+      ]
+    },
+    {
+      "index": 26,
+      "name": "right_wrist_yaw_joint",
+      "body": "right_wrist_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qpos0": 0.0,
+      "limited": true,
+      "range": [
+        -1.27,
+        1.27
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "name": "pelvis",
+      "parent": null,
+      "pos": [
+        0.0,
+        0.0,
+        1.03
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 5.983,
+      "joints": [],
+      "geoms": [
+        {
+          "name": "geom_0",
+          "type": "mesh",
+          "pos": [
+            1.4958780129495248e-06,
+            2.0513564686566627e-06,
+            -0.04126008776672493
+          ],
+          "quat": [
+            0.5000481041877347,
+            0.5000556227567637,
+            -0.4999485202535502,
+            0.49994774201298914
+          ],
+          "size": [
+            0.048967306613822786,
+            0.06899756970660809,
+            0.15340519267447014
+          ],
+          "rgba": [
+            0.42,
+            0.46,
+            0.54,
+            1.0
+          ],
+          "mesh": "meshes/pelvis.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_hip_yaw_link",
+      "parent": "pelvis",
+      "pos": [
+        0.0,
+        0.0875,
+        -0.1632
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.829,
+      "joints": [
+        {
+          "col": 0,
+          "name": "left_hip_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_2",
+          "type": "mesh",
+          "pos": [
+            -1.0075342519820796e-05,
+            -0.018593747519831744,
+            0.014451420655019361
+          ],
+          "quat": [
+            0.7003627368866419,
+            -0.0995480979390837,
+            0.10094231257012534,
+            0.6995661959460018
+          ],
+          "size": [
+            0.05479451751184977,
+            0.06471547026237792,
+            0.0810883582119507
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/left_hip_yaw_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_hip_pitch_link",
+      "parent": "left_hip_yaw_link",
+      "pos": [
+        0.0,
+        0.0755,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.92,
+      "joints": [
+        {
+          "col": 1,
+          "name": "left_hip_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_3",
+          "type": "mesh",
+          "pos": [
+            -0.012598527482420081,
+            -0.009127774525904638,
+            -0.00010378562744229998
+          ],
+          "quat": [
+            0.7044628474448223,
+            0.7040254329176664,
+            0.06917570516340764,
+            0.057402161894586586
+          ],
+          "size": [
+            0.055288998266817026,
+            0.06506381235817249,
+            0.0717460529072566
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/left_hip_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_hip_roll_link",
+      "parent": "left_hip_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 4.962,
+      "joints": [
+        {
+          "col": 2,
+          "name": "left_hip_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_5",
+          "type": "mesh",
+          "pos": [
+            0.007626351172178536,
+            -4.741814793699795e-05,
+            -0.2092768517164204
+          ],
+          "quat": [
+            0.7043659395359892,
+            0.011209642671546323,
+            0.017155008412746437,
+            0.7095411706300906
+          ],
+          "size": [
+            0.060783081118117116,
+            0.07715942516482453,
+            0.26000514233198957
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/left_hip_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_knee_link",
+      "parent": "left_hip_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.4
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 3.839,
+      "joints": [
+        {
+          "col": 3,
+          "name": "left_knee_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_7",
+          "type": "mesh",
+          "pos": [
+            0.0017328891516376098,
+            4.0822802000957165e-07,
+            -0.15942022731257038
+          ],
+          "quat": [
+            0.706762428302827,
+            0.024069043799083815,
+            0.024083833947608945,
+            0.7066311060323308
+          ],
+          "size": [
+            0.04390823384978549,
+            0.049859283166992695,
+            0.25201258839939467
+          ],
+          "rgba": [
+            0.56,
+            0.6,
+            0.68,
+            1.0
+          ],
+          "mesh": "meshes/left_knee_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_link",
+      "parent": "left_knee_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.4
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.102,
+      "joints": [
+        {
+          "col": 4,
+          "name": "left_ankle_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_9",
+          "type": "mesh",
+          "pos": [
+            -0.0004170286647118031,
+            1.9434786709666938e-19,
+            -0.010538299307604061
+          ],
+          "quat": [
+            0.999973262235793,
+            0.0,
+            -0.007312647503190141,
+            0.0
+          ],
+          "size": [
+            0.01830938750706835,
+            0.019996194168925282,
+            0.026252689439032084
+          ],
+          "rgba": [
+            0.34,
+            0.37,
+            0.44,
+            1.0
+          ],
+          "mesh": "meshes/left_ankle_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_ankle_roll_link",
+      "parent": "left_ankle_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.747,
+      "joints": [
+        {
+          "col": 5,
+          "name": "left_ankle_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_10",
+          "type": "mesh",
+          "pos": [
+            0.033404267323137476,
+            -3.5453977790622875e-06,
+            -0.018677552573537412
+          ],
+          "quat": [
+            -2.5186657265918733e-05,
+            0.7249398022735839,
+            -1.6540522600139163e-05,
+            0.6888122256258123
+          ],
+          "size": [
+            0.0441731849773236,
+            0.04300438089599811,
+            0.14150156348189238
+          ],
+          "rgba": [
+            0.34,
+            0.37,
+            0.44,
+            1.0
+          ],
+          "mesh": "meshes/left_ankle_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_hip_yaw_link",
+      "parent": "pelvis",
+      "pos": [
+        0.0,
+        -0.0875,
+        -0.1632
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.829,
+      "joints": [
+        {
+          "col": 6,
+          "name": "right_hip_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_12",
+          "type": "mesh",
+          "pos": [
+            -9.66581709526716e-06,
+            0.018592531292153363,
+            0.014451844970141764
+          ],
+          "quat": [
+            0.6995770491996445,
+            0.10092439122861989,
+            -0.09953553358270385,
+            0.7003562643702548
+          ],
+          "size": [
+            0.054794953194689265,
+            0.06471489770784464,
+            0.08108539582065796
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/right_hip_yaw_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_hip_pitch_link",
+      "parent": "right_hip_yaw_link",
+      "pos": [
+        0.0,
+        -0.0755,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.92,
+      "joints": [
+        {
+          "col": 7,
+          "name": "right_hip_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_13",
+          "type": "mesh",
+          "pos": [
+            -0.012598094799336901,
+            0.009127579098626333,
+            -0.0001034223797874274
+          ],
+          "quat": [
+            0.7040459953900988,
+            0.7044403767383107,
+            -0.05741253607840419,
+            -0.06918665114745431
+          ],
+          "size": [
+            0.0552866178679966,
+            0.06506299804658322,
+            0.07174562360506025
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/right_hip_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_hip_roll_link",
+      "parent": "right_hip_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 4.962,
+      "joints": [
+        {
+          "col": 8,
+          "name": "right_hip_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_15",
+          "type": "mesh",
+          "pos": [
+            0.0076270064961428755,
+            4.362972078504352e-05,
+            -0.20927418338157944
+          ],
+          "quat": [
+            0.7095350248120267,
+            0.017168576158425312,
+            0.01120685206788792,
+            0.7043718442871059
+          ],
+          "size": [
+            0.06078802658414505,
+            0.0771604035804346,
+            0.26000254975972226
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/right_hip_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_knee_link",
+      "parent": "right_hip_roll_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.4
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 3.839,
+      "joints": [
+        {
+          "col": 9,
+          "name": "right_knee_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_17",
+          "type": "mesh",
+          "pos": [
+            0.0017328891516376098,
+            4.0822802000957165e-07,
+            -0.15942022731257038
+          ],
+          "quat": [
+            0.706762428302827,
+            0.024069043799083815,
+            0.024083833947608945,
+            0.7066311060323308
+          ],
+          "size": [
+            0.04390823384978549,
+            0.049859283166992695,
+            0.25201258839939467
+          ],
+          "rgba": [
+            0.56,
+            0.6,
+            0.68,
+            1.0
+          ],
+          "mesh": "meshes/right_knee_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_link",
+      "parent": "right_knee_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.4
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.102,
+      "joints": [
+        {
+          "col": 10,
+          "name": "right_ankle_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_19",
+          "type": "mesh",
+          "pos": [
+            -0.0004170286647118031,
+            1.9434786709666938e-19,
+            -0.010538299307604061
+          ],
+          "quat": [
+            0.999973262235793,
+            0.0,
+            -0.007312647503190141,
+            0.0
+          ],
+          "size": [
+            0.01830938750706835,
+            0.019996194168925282,
+            0.026252689439032084
+          ],
+          "rgba": [
+            0.34,
+            0.37,
+            0.44,
+            1.0
+          ],
+          "mesh": "meshes/right_ankle_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_ankle_roll_link",
+      "parent": "right_ankle_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.747,
+      "joints": [
+        {
+          "col": 11,
+          "name": "right_ankle_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_20",
+          "type": "mesh",
+          "pos": [
+            0.033404267323137476,
+            -3.5453977790622875e-06,
+            -0.018677552573537412
+          ],
+          "quat": [
+            -2.5186657265918733e-05,
+            0.7249398022735839,
+            -1.6540522600139163e-05,
+            0.6888122256258123
+          ],
+          "size": [
+            0.0441731849773236,
+            0.04300438089599811,
+            0.14150156348189238
+          ],
+          "rgba": [
+            0.34,
+            0.37,
+            0.44,
+            1.0
+          ],
+          "mesh": "meshes/right_ankle_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "torso_link",
+      "parent": "pelvis",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 17.789,
+      "joints": [
+        {
+          "col": 12,
+          "name": "torso_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_22",
+          "type": "mesh",
+          "pos": [
+            0.012007077387671537,
+            1.868421095480941e-05,
+            0.33303196957441794
+          ],
+          "quat": [
+            0.9992657785081398,
+            -0.0001528848194648158,
+            0.03831134722827233,
+            0.0003481412178822883
+          ],
+          "size": [
+            0.0953096825065945,
+            0.15901424112133986,
+            0.4278717941159626
+          ],
+          "rgba": [
+            0.54,
+            0.58,
+            0.66,
+            1.0
+          ],
+          "mesh": "meshes/torso_link.glb"
+        },
+        {
+          "name": "geom_24",
+          "type": "mesh",
+          "pos": [
+            -1.6676110968981577e-05,
+            0.0012330974316302852,
+            0.3837130815965147
+          ],
+          "quat": [
+            0.024031581317766948,
+            0.7058780096066779,
+            -0.035403420236842786,
+            0.7070398266636893
+          ],
+          "size": [
+            0.0561872685423344,
+            0.07571490881429821,
+            0.07933780140804735
+          ],
+          "rgba": [
+            0.54,
+            0.58,
+            0.66,
+            1.0
+          ],
+          "mesh": "meshes/logo_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_shoulder_pitch_link",
+      "parent": "torso_link",
+      "pos": [
+        0.0,
+        0.14806,
+        0.42333
+      ],
+      "quat": [
+        0.9914448886106773,
+        0.1305259853353411,
+        0.0,
+        0.0
+      ],
+      "mass": 1.327,
+      "joints": [
+        {
+          "col": 13,
+          "name": "left_shoulder_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_25",
+          "type": "mesh",
+          "pos": [
+            -0.008893442330720808,
+            0.05609641874620198,
+            -0.0052044829305828945
+          ],
+          "quat": [
+            0.7564739645530348,
+            0.6540069588908574,
+            0.0038959491107058127,
+            -0.0026192090932430304
+          ],
+          "size": [
+            0.04337990722895261,
+            0.046320462413002444,
+            0.06512131692603557
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/left_shoulder_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_shoulder_roll_link",
+      "parent": "left_shoulder_pitch_link",
+      "pos": [
+        0.0342,
+        0.061999,
+        -0.0060011
+      ],
+      "quat": [
+        0.9914448886106773,
+        -0.1305259853353411,
+        0.0,
+        0.0
+      ],
+      "mass": 1.393,
+      "joints": [
+        {
+          "col": 14,
+          "name": "left_shoulder_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_27",
+          "type": "mesh",
+          "pos": [
+            -0.022610466629670985,
+            3.916912263699046e-05,
+            -0.07377629735664827
+          ],
+          "quat": [
+            0.9873898075483855,
+            5.586800047983444e-05,
+            0.1583074653729407,
+            0.0003335199011234021
+          ],
+          "size": [
+            0.051081810128781685,
+            0.04604365664070309,
+            0.11783012598725351
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/left_shoulder_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_shoulder_yaw_link",
+      "parent": "left_shoulder_roll_link",
+      "pos": [
+        -0.0342,
+        0.0,
+        -0.1456
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 1.505,
+      "joints": [
+        {
+          "col": 15,
+          "name": "left_shoulder_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_29",
+          "type": "mesh",
+          "pos": [
+            0.001624443441664103,
+            -0.006752653050218365,
+            -0.1254847827367946
+          ],
+          "quat": [
+            0.683884555268418,
+            -0.030674408115770213,
+            -0.0015888878991127103,
+            0.728943393678351
+          ],
+          "size": [
+            0.042477543670342066,
+            0.04939851347564495,
+            0.13087970570024227
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/left_shoulder_yaw_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_elbow_link",
+      "parent": "left_shoulder_yaw_link",
+      "pos": [
+        0.006,
+        0.0329,
+        -0.182
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.691,
+      "joints": [
+        {
+          "col": 16,
+          "name": "left_elbow_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_31",
+          "type": "mesh",
+          "pos": [
+            0.05026006173656058,
+            -0.02103707546243482,
+            -0.007343307804747388
+          ],
+          "quat": [
+            0.5353670431030486,
+            0.6054933576765964,
+            0.44056983065322686,
+            0.3907149181779598
+          ],
+          "size": [
+            0.04229509921718048,
+            0.04508271497863501,
+            0.09478837748863159
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/left_elbow_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_roll_link",
+      "parent": "left_elbow_link",
+      "pos": [
+        0.121,
+        -0.0329,
+        -0.011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.683,
+      "joints": [
+        {
+          "col": 17,
+          "name": "left_wrist_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_33",
+          "type": "mesh",
+          "pos": [
+            0.039264130479056164,
+            0.0023817517283709843,
+            5.579641412240746e-06
+          ],
+          "quat": [
+            0.6339203965467063,
+            0.3132586551343635,
+            -0.6337874449295249,
+            0.3135720339494319
+          ],
+          "size": [
+            0.033022571020332486,
+            0.07094623618306511,
+            0.06278338892293908
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/left_wrist_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_pitch_link",
+      "parent": "left_wrist_roll_link",
+      "pos": [
+        0.087,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.484,
+      "joints": [
+        {
+          "col": 18,
+          "name": "left_wrist_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_35",
+          "type": "mesh",
+          "pos": [
+            0.019844052453358726,
+            0.00018326338349782252,
+            0.001465975139502666
+          ],
+          "quat": [
+            0.985823526918122,
+            -0.05710598415909081,
+            -0.12275663326712433,
+            0.09910443651450519
+          ],
+          "size": [
+            0.03715427774358518,
+            0.03838709270919219,
+            0.03630427628585974
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/left_wrist_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_yaw_link",
+      "parent": "left_wrist_pitch_link",
+      "pos": [
+        0.02,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.124,
+      "joints": [
+        {
+          "col": 19,
+          "name": "left_wrist_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_37",
+          "type": "mesh",
+          "pos": [
+            0.025335368784063825,
+            1.7146160931726195e-07,
+            0.0003168032833071102
+          ],
+          "quat": [
+            0.707020235907888,
+            -0.011139082645673594,
+            -0.011156463652178527,
+            0.7070175670896351
+          ],
+          "size": [
+            0.02800101492578797,
+            0.046662705116426215,
+            0.04359150480100705
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/wrist_yaw_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_pitch_link",
+      "parent": "torso_link",
+      "pos": [
+        0.0,
+        -0.14806,
+        0.42333
+      ],
+      "quat": [
+        0.9914448886106773,
+        -0.1305259853353411,
+        0.0,
+        0.0
+      ],
+      "mass": 1.327,
+      "joints": [
+        {
+          "col": 20,
+          "name": "right_shoulder_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_38",
+          "type": "mesh",
+          "pos": [
+            -0.008893779568507136,
+            -0.05609599644788127,
+            -0.005206145543784948
+          ],
+          "quat": [
+            0.6539910093348331,
+            0.7564880318501614,
+            0.002584418948626763,
+            -0.003864990992865115
+          ],
+          "size": [
+            0.04337952166036805,
+            0.0463201580983975,
+            0.06512164118449516
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/right_shoulder_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_roll_link",
+      "parent": "right_shoulder_pitch_link",
+      "pos": [
+        0.0342,
+        -0.061999,
+        -0.0060011
+      ],
+      "quat": [
+        0.9914448886106773,
+        0.1305259853353411,
+        0.0,
+        0.0
+      ],
+      "mass": 1.393,
+      "joints": [
+        {
+          "col": 21,
+          "name": "right_shoulder_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_40",
+          "type": "mesh",
+          "pos": [
+            -0.022612213850667546,
+            -3.95726060126406e-05,
+            -0.0737799835588905
+          ],
+          "quat": [
+            0.9873862487411168,
+            -7.98232304985516e-05,
+            0.15832961503457194,
+            -0.0003498974163530498
+          ],
+          "size": [
+            0.05108511583252831,
+            0.046046660480611845,
+            0.11783335214378161
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/right_shoulder_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_yaw_link",
+      "parent": "right_shoulder_roll_link",
+      "pos": [
+        -0.0342,
+        0.0,
+        -0.1456
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 1.505,
+      "joints": [
+        {
+          "col": 22,
+          "name": "right_shoulder_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_42",
+          "type": "mesh",
+          "pos": [
+            0.0016261281595471948,
+            0.00675243039334239,
+            -0.12548647567287896
+          ],
+          "quat": [
+            0.7289609460085651,
+            -0.001577905541666258,
+            -0.030662551150072534,
+            0.6838664031558868
+          ],
+          "size": [
+            0.04247795310822612,
+            0.049399673375759845,
+            0.130880412660713
+          ],
+          "rgba": [
+            0.52,
+            0.56,
+            0.64,
+            1.0
+          ],
+          "mesh": "meshes/right_shoulder_yaw_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_elbow_link",
+      "parent": "right_shoulder_yaw_link",
+      "pos": [
+        0.006,
+        -0.0329,
+        -0.182
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.691,
+      "joints": [
+        {
+          "col": 23,
+          "name": "right_elbow_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_44",
+          "type": "mesh",
+          "pos": [
+            0.0502617405512639,
+            0.021037683137566158,
+            -0.007343282315054787
+          ],
+          "quat": [
+            0.39067215842558234,
+            0.4406120503828349,
+            0.6054629737066112,
+            0.5353978643577887
+          ],
+          "size": [
+            0.04229496414355369,
+            0.04508150741415266,
+            0.09479003315149997
+          ],
+          "rgba": [
+            0.48,
+            0.52,
+            0.6,
+            1.0
+          ],
+          "mesh": "meshes/right_elbow_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_roll_link",
+      "parent": "right_elbow_link",
+      "pos": [
+        0.121,
+        0.0329,
+        -0.011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.683,
+      "joints": [
+        {
+          "col": 24,
+          "name": "right_wrist_roll_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_46",
+          "type": "mesh",
+          "pos": [
+            0.039264109513545295,
+            -0.0023817345169376905,
+            5.597117994460406e-06
+          ],
+          "quat": [
+            0.31321667608228787,
+            0.6339439479417504,
+            -0.313543657110471,
+            0.6337986744840861
+          ],
+          "size": [
+            0.033023325289891256,
+            0.07094545328424451,
+            0.0627865878600728
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/right_wrist_roll_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_pitch_link",
+      "parent": "right_wrist_roll_link",
+      "pos": [
+        0.087,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.484,
+      "joints": [
+        {
+          "col": 25,
+          "name": "right_wrist_pitch_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_48",
+          "type": "mesh",
+          "pos": [
+            0.01984412808078444,
+            -0.00018320381533699028,
+            0.0014659568631762397
+          ],
+          "quat": [
+            0.9858282966750148,
+            0.057061186781906255,
+            -0.12273004493372916,
+            -0.09911572281149388
+          ],
+          "size": [
+            0.03715368372901425,
+            0.03838790489611847,
+            0.03630281870875805
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/right_wrist_pitch_link.glb"
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_yaw_link",
+      "parent": "right_wrist_pitch_link",
+      "pos": [
+        0.02,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.124,
+      "joints": [
+        {
+          "col": 26,
+          "name": "right_wrist_yaw_joint",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qpos0": 0.0
+        }
+      ],
+      "geoms": [
+        {
+          "name": "geom_50",
+          "type": "mesh",
+          "pos": [
+            0.025335368784063825,
+            1.7146160931726195e-07,
+            0.0003168032833071102
+          ],
+          "quat": [
+            0.707020235907888,
+            -0.011139082645673594,
+            -0.011156463652178527,
+            0.7070175670896351
+          ],
+          "size": [
+            0.02800101492578797,
+            0.046662705116426215,
+            0.04359150480100705
+          ],
+          "rgba": [
+            0.38,
+            0.42,
+            0.48,
+            1.0
+          ],
+          "mesh": "meshes/wrist_yaw_link.glb"
+        }
+      ]
+    }
+  ],
+  "mesh_total_kb": 9658.9
+}

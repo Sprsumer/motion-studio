@@ -1,0 +1,717 @@
+{
+  "robot_id": "unitree_g1",
+  "composer_schema": {
+    "start_poses": [
+      {
+        "id": "stand",
+        "label": "Upright stance",
+        "label_zh": "直立站姿"
+      }
+    ],
+    "end_poses": [
+      {
+        "id": "stand",
+        "label": "Upright stance",
+        "label_zh": "直立站姿"
+      }
+    ],
+    "motions": [
+      {
+        "id": "march",
+        "label": "Open-Source March",
+        "label_zh": "开源行进参考",
+        "variants": [
+          {
+            "id": "reference",
+            "label": "Open-source reference",
+            "label_zh": "开源参考轨迹"
+          }
+        ]
+      },
+      {
+        "id": "flip",
+        "label": "360° Flip",
+        "label_zh": "空翻特技",
+        "variants": [
+          {
+            "id": "backward",
+            "label": "360° Backflip",
+            "label_zh": "360° 后空翻"
+          },
+          {
+            "id": "forward",
+            "label": "360° Frontflip",
+            "label_zh": "360° 前空翻"
+          }
+        ]
+      },
+      {
+        "id": "jump",
+        "label": "Power rise",
+        "label_zh": "爆发伸展",
+        "variants": [
+          {
+            "id": "vertical",
+            "label": "Squat to overhead reach",
+            "label_zh": "深蹲上举伸展"
+          }
+        ]
+      },
+      {
+        "id": "expressive",
+        "label": "Whole-body skill",
+        "label_zh": "全身技能",
+        "variants": [
+          {
+            "id": "boxing",
+            "label": "Boxing combo",
+            "label_zh": "拳击组合拳"
+          },
+          {
+            "id": "wave",
+            "label": "Wave greeting",
+            "label_zh": "挥手致意"
+          }
+        ]
+      },
+      {
+        "id": "transition",
+        "label": "Squat & bow",
+        "label_zh": "深蹲与鞠躬",
+        "variants": [
+          {
+            "id": "squat",
+            "label": "Deep squat",
+            "label_zh": "深蹲起立"
+          },
+          {
+            "id": "bow",
+            "label": "Torso bow",
+            "label_zh": "鞠躬回正"
+          }
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "unitree_g1_march_reference",
+      "title": "Open-Source March",
+      "title_zh": "开源行进参考",
+      "summary": "Open-source reference march: retargeted 29-DoF humanoid walking motion with MuJoCo foot-contact correction.",
+      "summary_zh": "网络开源参考：29 自由度人形行进步态重定向，并经 MuJoCo 足端接触校正。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "Open-source reference reproduction",
+      "tags": [
+        "open-source",
+        "march",
+        "humanoid",
+        "locomotion"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_g1_march_reference.npz",
+      "file_size_kb": 40.7,
+      "frames": 149,
+      "fps": 50.0,
+      "duration_s": 2.96,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7603,
+      "min_root_z": 0.7425,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 24,
+          "label": "March start",
+          "label_zh": "齐步开始"
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 124,
+          "label": "Steady march",
+          "label_zh": "稳定行进"
+        },
+        {
+          "start_frame": 125,
+          "end_frame": 148,
+          "label": "March finish",
+          "label_zh": "行进收尾"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        75,
+        125,
+        148
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "march",
+        "variant": "reference",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_backflip_360",
+      "title": "360° Standing Backflip",
+      "title_zh": "360° 原地后空翻",
+      "summary": "Upright stand → Deep squat & arm preload → Explosive 360° tucked aerial backflip → Balanced 2-foot landing",
+      "summary_zh": "直立预备 → 深蹲摆臂蓄力 → 爆发腾空抱膝 360° 后空翻 → 双足缓冲稳健站立",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "backflip",
+        "acrobatic",
+        "humanoid",
+        "supermimic",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_g1_backflip_360.npz",
+      "file_size_kb": 39.0,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.66,
+      "max_root_z": 1.292,
+      "min_root_z": 0.689,
+      "net_pitch_deg": -360.3,
+      "peak_pitch_deg": 360.3,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 24,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 26,
+          "label": "Explosive backflip takeoff",
+          "label_zh": "后空翻爆发起跳"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 47,
+          "label": "Mid-air backflip tuck",
+          "label_zh": "空中抱团后空翻"
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 58,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 59,
+          "end_frame": 140,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        23,
+        46,
+        93,
+        140
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "backward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -360.3,
+        "end_pitch_deg": -2.6,
+        "end_roll_deg": 0.1
+      }
+    },
+    {
+      "id": "unitree_g1_frontflip_360",
+      "title": "360° Standing Frontflip",
+      "title_zh": "360° 原地前空翻",
+      "summary": "Upright stand → Squat & overhead arm swing → Explosive 360° tucked aerial frontflip → Balanced 2-foot landing",
+      "summary_zh": "直立预备 → 深蹲上举摆臂蓄力 → 爆发腾空抱膝 360° 前空翻 → 双足缓冲稳健站立",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "frontflip",
+        "acrobatic",
+        "humanoid",
+        "supermimic",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_g1_frontflip_360.npz",
+      "file_size_kb": 39.0,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.74,
+      "max_root_z": 1.352,
+      "min_root_z": 0.691,
+      "net_pitch_deg": 359.9,
+      "peak_pitch_deg": 359.9,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 24,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 26,
+          "label": "Explosive frontflip takeoff",
+          "label_zh": "前空翻爆发起跳"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 45,
+          "label": "Mid-air frontflip tuck",
+          "label_zh": "空中抱团前空翻"
+        },
+        {
+          "start_frame": 46,
+          "end_frame": 62,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 63,
+          "end_frame": 140,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        19,
+        39,
+        89,
+        140
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "forward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 360.0,
+        "end_pitch_deg": -2.4,
+        "end_roll_deg": -0.0
+      }
+    },
+    {
+      "id": "g1_power_reach",
+      "title": "Squat to Overhead Power Reach",
+      "title_zh": "深蹲爆发上举伸展",
+      "summary": "Upright stance → Deep squat load → Explosive full-body extension & overhead Y-reach → Settle",
+      "summary_zh": "直立预备 → 深蹲蓄力 → 全身爆发蹬伸双臂高举 → 回落站稳",
+      "category": "balance",
+      "category_zh": "全身技能",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "squat",
+        "extension",
+        "overhead",
+        "humanoid",
+        "supermimic"
+      ],
+      "difficulty": "medium",
+      "file": "motions/g1_power_reach.npz",
+      "file_size_kb": 33.6,
+      "frames": 120,
+      "fps": 50.0,
+      "duration_s": 2.38,
+      "flight_time_s": 0.52,
+      "max_root_z": 0.782,
+      "min_root_z": 0.507,
+      "net_pitch_deg": -28.9,
+      "peak_pitch_deg": 28.9,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 17,
+          "label": "Start pose",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 18,
+          "end_frame": 47,
+          "label": "Deep crouch",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 80,
+          "label": "Power extension",
+          "label_zh": "爆发蹬伸上举"
+        },
+        {
+          "start_frame": 81,
+          "end_frame": 95,
+          "label": "Peak reach",
+          "label_zh": "高位伸展"
+        },
+        {
+          "start_frame": 96,
+          "end_frame": 119,
+          "label": "Final hold",
+          "label_zh": "回落站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        45,
+        91,
+        105,
+        119
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "jump",
+        "variant": "vertical",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "g1_squat_and_rise",
+      "title": "Deep Squat & Stand",
+      "title_zh": "全身深蹲起立",
+      "summary": "Upright stance → Balanced deep squat with arm counterbalance → Stand up",
+      "summary_zh": "直立预备 → 双臂前伸配平深蹲 → 平稳起立",
+      "category": "balance",
+      "category_zh": "平衡控制",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "squat",
+        "balance",
+        "whole-body",
+        "humanoid"
+      ],
+      "difficulty": "medium",
+      "file": "motions/g1_squat_and_rise.npz",
+      "file_size_kb": 41.5,
+      "frames": 150,
+      "fps": 50.0,
+      "duration_s": 2.98,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.748,
+      "min_root_z": 0.576,
+      "net_pitch_deg": 0.9,
+      "peak_pitch_deg": 6.7,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 17,
+          "label": "Start pose",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 18,
+          "end_frame": 62,
+          "label": "Squat down",
+          "label_zh": "屈膝深蹲"
+        },
+        {
+          "start_frame": 63,
+          "end_frame": 82,
+          "label": "Bottom hold",
+          "label_zh": "蹲底稳态"
+        },
+        {
+          "start_frame": 83,
+          "end_frame": 127,
+          "label": "Stand up",
+          "label_zh": "起立回正"
+        },
+        {
+          "start_frame": 128,
+          "end_frame": 149,
+          "label": "Final hold",
+          "label_zh": "站立保持"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        37,
+        75,
+        112,
+        149
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "transition",
+        "variant": "squat",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "g1_boxing_combo",
+      "title": "Boxing Jab-Cross Combo",
+      "title_zh": "拳击左右组合拳",
+      "summary": "Upright stance → Athletic guard → Left jab & right cross with waist twist → Recover",
+      "summary_zh": "直立预备 → 屈膝抱架 → 左直拳与右转腰摆拳 → 回正站立",
+      "category": "balance",
+      "category_zh": "全身表达",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "boxing",
+        "upper-body",
+        "waist-twist",
+        "expressive"
+      ],
+      "difficulty": "medium",
+      "file": "motions/g1_boxing_combo.npz",
+      "file_size_kb": 44.0,
+      "frames": 160,
+      "fps": 50.0,
+      "duration_s": 3.18,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.749,
+      "min_root_z": 0.73,
+      "net_pitch_deg": 3.2,
+      "peak_pitch_deg": 7.6,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 17,
+          "label": "Start pose",
+          "label_zh": "起始站姿"
+        },
+        {
+          "start_frame": 18,
+          "end_frame": 39,
+          "label": "Guard stance",
+          "label_zh": "拳击抱架"
+        },
+        {
+          "start_frame": 40,
+          "end_frame": 77,
+          "label": "Left jab",
+          "label_zh": "左直拳出击"
+        },
+        {
+          "start_frame": 78,
+          "end_frame": 117,
+          "label": "Right cross",
+          "label_zh": "右摆拳转腰"
+        },
+        {
+          "start_frame": 118,
+          "end_frame": 159,
+          "label": "Final hold",
+          "label_zh": "收架回正"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        74,
+        148,
+        153,
+        159
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "expressive",
+        "variant": "boxing",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "g1_salute_wave",
+      "title": "Friendly Wave & Bounce",
+      "title_zh": "抬臂挥手致意",
+      "summary": "Upright stance → Right-arm wave with rhythmic knee bounce → Upright hold",
+      "summary_zh": "直立预备 → 右臂高举挥手配合膝关节律动 → 恢复直立",
+      "category": "balance",
+      "category_zh": "全身表达",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "wave",
+        "greeting",
+        "upper-body",
+        "expressive"
+      ],
+      "difficulty": "easy",
+      "file": "motions/g1_salute_wave.npz",
+      "file_size_kb": 41.4,
+      "frames": 150,
+      "fps": 50.0,
+      "duration_s": 2.98,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.756,
+      "min_root_z": 0.732,
+      "net_pitch_deg": 3.1,
+      "peak_pitch_deg": 8.1,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 17,
+          "label": "Start pose",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 18,
+          "end_frame": 127,
+          "label": "Waving",
+          "label_zh": "抬臂挥手致意"
+        },
+        {
+          "start_frame": 128,
+          "end_frame": 149,
+          "label": "Final hold",
+          "label_zh": "恢复站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        37,
+        74,
+        111,
+        149
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "expressive",
+        "variant": "wave",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "g1_bow_recover",
+      "title": "Torso Bow & Recovery",
+      "title_zh": "鞠躬与起身恢复",
+      "summary": "Upright stance → Controlled torso bow with hip balance → Upright recovery",
+      "summary_zh": "直立预备 → 屈髋前俯鞠躬 → 稳态起身回正",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "bow",
+        "waist",
+        "balance",
+        "humanoid"
+      ],
+      "difficulty": "easy",
+      "file": "motions/g1_bow_recover.npz",
+      "file_size_kb": 38.7,
+      "frames": 140,
+      "fps": 50.0,
+      "duration_s": 2.78,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.748,
+      "min_root_z": 0.724,
+      "net_pitch_deg": 2.4,
+      "peak_pitch_deg": 9.8,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 17,
+          "label": "Start pose",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 18,
+          "end_frame": 57,
+          "label": "Bowing",
+          "label_zh": "前俯鞠躬"
+        },
+        {
+          "start_frame": 58,
+          "end_frame": 82,
+          "label": "Hold bow",
+          "label_zh": "礼仪保持"
+        },
+        {
+          "start_frame": 83,
+          "end_frame": 120,
+          "label": "Recover",
+          "label_zh": "起身回正"
+        },
+        {
+          "start_frame": 121,
+          "end_frame": 139,
+          "label": "Final hold",
+          "label_zh": "直立保持"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        104,
+        139
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "transition",
+        "variant": "bow",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    }
+  ]
+}
