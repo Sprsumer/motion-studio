@@ -121,9 +121,14 @@ export interface ComposerMotionOption {
   variants: ComposerPoseOption[];
 }
 
+export interface ComposerPoseGroup extends ComposerPoseOption {
+  pose_ids: string[];
+}
+
 export interface ComposerSchema {
   start_poses: ComposerPoseOption[];
   end_poses: ComposerPoseOption[];
+  pose_groups?: ComposerPoseGroup[];
   motions: ComposerMotionOption[];
 }
 

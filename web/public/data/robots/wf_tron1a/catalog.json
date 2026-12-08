@@ -4,25 +4,65 @@
     "start_poses": [
       {
         "id": "stand",
-        "label": "Two-wheel stance",
-        "label_zh": "双轮站立"
+        "label": "Two-leg stand",
+        "label_zh": "双腿站立"
       },
       {
         "id": "crouch",
         "label": "Low crouch",
         "label_zh": "低姿下蹲"
+      },
+      {
+        "id": "stand_left",
+        "label": "Left-leg support",
+        "label_zh": "左腿支撑"
+      },
+      {
+        "id": "stand_right",
+        "label": "Right-leg support",
+        "label_zh": "右腿支撑"
       }
     ],
     "end_poses": [
       {
         "id": "stand",
-        "label": "Two-wheel stance",
-        "label_zh": "双轮站立"
+        "label": "Two-leg stand",
+        "label_zh": "双腿站立"
       },
       {
         "id": "crouch",
         "label": "Low crouch",
         "label_zh": "低姿下蹲"
+      },
+      {
+        "id": "stand_left",
+        "label": "Left-leg support",
+        "label_zh": "左腿支撑"
+      },
+      {
+        "id": "stand_right",
+        "label": "Right-leg support",
+        "label_zh": "右腿支撑"
+      }
+    ],
+    "pose_groups": [
+      {
+        "id": "double",
+        "label": "Two legs",
+        "label_zh": "双腿",
+        "pose_ids": [
+          "stand",
+          "crouch"
+        ]
+      },
+      {
+        "id": "single",
+        "label": "Single leg",
+        "label_zh": "单腿",
+        "pose_ids": [
+          "stand_left",
+          "stand_right"
+        ]
       }
     ],
     "motions": [
@@ -57,8 +97,8 @@
       },
       {
         "id": "locomotion",
-        "label": "Wheel cruise",
-        "label_zh": "巡航刹停",
+        "label": "Wheel locomotion",
+        "label_zh": "轮式移动",
         "variants": [
           {
             "id": "forward",
@@ -89,15 +129,32 @@
             "id": "turn_right",
             "label": "Turn Right",
             "label_zh": "右转弯"
+          }
+        ]
+      },
+      {
+        "id": "rotation",
+        "label": "In-place rotation",
+        "label_zh": "原地旋转",
+        "variants": [
+          {
+            "id": "single_left",
+            "label": "Left-leg spin",
+            "label_zh": "左腿原地旋转"
           },
           {
-            "id": "spin_left",
-            "label": "Spin Left In Place",
+            "id": "single_right",
+            "label": "Right-leg spin",
+            "label_zh": "右腿原地旋转"
+          },
+          {
+            "id": "left",
+            "label": "Turn left in place",
             "label_zh": "原地左转"
           },
           {
-            "id": "spin_right",
-            "label": "Spin Right In Place",
+            "id": "right",
+            "label": "Turn right in place",
             "label_zh": "原地右转"
           }
         ]
@@ -118,11 +175,6 @@
             "label_zh": "蛇形绕桩"
           },
           {
-            "id": "spin",
-            "label": "Figure Spin",
-            "label_zh": "原地旋转"
-          },
-          {
             "id": "arabesque",
             "label": "Arabesque Glide",
             "label_zh": "燕式平衡"
@@ -131,6 +183,118 @@
             "id": "crossover",
             "label": "Crossover Steps",
             "label_zh": "交叉压步"
+          },
+          {
+            "id": "crouch_glide",
+            "label": "Low Crouch Glide",
+            "label_zh": "低姿滑行"
+          }
+        ]
+      },
+      {
+        "id": "figures",
+        "label": "Figure skating",
+        "label_zh": "花滑动作",
+        "variants": [
+          {
+            "id": "camel_left",
+            "label": "Camel spin · left",
+            "label_zh": "燕式旋转·左腿"
+          },
+          {
+            "id": "camel_right",
+            "label": "Camel spin · right",
+            "label_zh": "燕式旋转·右腿"
+          },
+          {
+            "id": "sit_left",
+            "label": "Sit spin · left",
+            "label_zh": "蹲踞旋转·左腿"
+          },
+          {
+            "id": "sit_right",
+            "label": "Sit spin · right",
+            "label_zh": "蹲踞旋转·右腿"
+          },
+          {
+            "id": "layback_left",
+            "label": "Layback spin · left",
+            "label_zh": "后仰旋转·左腿"
+          },
+          {
+            "id": "layback_right",
+            "label": "Layback spin · right",
+            "label_zh": "后仰旋转·右腿"
+          },
+          {
+            "id": "foot_change",
+            "label": "Foot-change spin",
+            "label_zh": "换足旋转"
+          },
+          {
+            "id": "combo_spin",
+            "label": "Combination spin",
+            "label_zh": "联合旋转"
+          },
+          {
+            "id": "camel_entry",
+            "label": "Camel spin entry",
+            "label_zh": "燕式旋转入场"
+          },
+          {
+            "id": "three_turn",
+            "label": "Three-turn",
+            "label_zh": "3 字转"
+          },
+          {
+            "id": "bracket",
+            "label": "Bracket turn",
+            "label_zh": "括弧步"
+          },
+          {
+            "id": "twizzle",
+            "label": "Twizzle",
+            "label_zh": "捻转步"
+          },
+          {
+            "id": "mohawk",
+            "label": "Mohawk",
+            "label_zh": "莫霍克步"
+          },
+          {
+            "id": "loop",
+            "label": "Loop figure",
+            "label_zh": "圆形弧线"
+          },
+          {
+            "id": "figure_eight",
+            "label": "Figure eight",
+            "label_zh": "8 字滑行"
+          },
+          {
+            "id": "spread_eagle",
+            "label": "Spread eagle",
+            "label_zh": "横一字"
+          },
+          {
+            "id": "ina_bauer",
+            "label": "Ina Bauer",
+            "label_zh": "伊娜·鲍尔"
+          },
+          {
+            "id": "lunge",
+            "label": "Lunge",
+            "label_zh": "弓箭步"
+          },
+          {
+            "id": "shoot_the_duck_left",
+            "label": "Shoot-the-duck · left",
+            "label_zh": "蹲踞滑行·左腿"
+          },
+          {
+            "id": "shoot_the_duck_right",
+            "label": "Shoot-the-duck · right",
+            "label_zh": "蹲踞滑行·右腿"
           }
         ]
       },
@@ -143,6 +307,11 @@
             "id": "standard",
             "label": "Standard",
             "label_zh": "标准过渡"
+          },
+          {
+            "id": "hold",
+            "label": "Hold pose",
+            "label_zh": "姿态保持"
           }
         ]
       }
@@ -1006,138 +1175,6 @@
       }
     },
     {
-      "id": "wf_tron1a_spin_left",
-      "title": "Spin Left In Place",
-      "title_zh": "原地左转",
-      "summary": "Procedural wheeled spin left with MuJoCo FK floor contact.",
-      "summary_zh": "程序化轮式原地左转，MuJoCo FK 足端/轮端贴地约束。",
-      "category": "locomotion",
-      "category_zh": "移动步态",
-      "source": "MuJoCo FK procedural gait",
-      "tags": [
-        "biped",
-        "locomotion",
-        "spin_left",
-        "mujoco",
-        "procedural"
-      ],
-      "difficulty": "medium",
-      "file": "motions/wf_tron1a_spin_left.npz",
-      "file_size_kb": 3.9,
-      "frames": 131,
-      "fps": 50.0,
-      "duration_s": 2.6,
-      "flight_time_s": 0.0,
-      "max_root_z": 0.7393,
-      "min_root_z": 0.7393,
-      "net_pitch_deg": 0.0,
-      "peak_pitch_deg": 0.0,
-      "phases": [
-        {
-          "start_frame": 0,
-          "end_frame": 15,
-          "label": "Stand",
-          "label_zh": "直立预备"
-        },
-        {
-          "start_frame": 16,
-          "end_frame": 115,
-          "label": "Spin Left In Place",
-          "label_zh": "原地左转"
-        },
-        {
-          "start_frame": 116,
-          "end_frame": 130,
-          "label": "Settle",
-          "label_zh": "收步站立"
-        }
-      ],
-      "schematic_frames": [
-        0,
-        20,
-        65,
-        111,
-        130
-      ],
-      "composer": {
-        "start": "stand",
-        "motion": "locomotion",
-        "variant": "spin_left",
-        "end": "stand"
-      },
-      "quality": {
-        "ground_penetration_ok": true,
-        "finite_ok": true,
-        "supermimic_compatible": true
-      }
-    },
-    {
-      "id": "wf_tron1a_spin_right",
-      "title": "Spin Right In Place",
-      "title_zh": "原地右转",
-      "summary": "Procedural wheeled spin right with MuJoCo FK floor contact.",
-      "summary_zh": "程序化轮式原地右转，MuJoCo FK 足端/轮端贴地约束。",
-      "category": "locomotion",
-      "category_zh": "移动步态",
-      "source": "MuJoCo FK procedural gait",
-      "tags": [
-        "biped",
-        "locomotion",
-        "spin_right",
-        "mujoco",
-        "procedural"
-      ],
-      "difficulty": "medium",
-      "file": "motions/wf_tron1a_spin_right.npz",
-      "file_size_kb": 3.9,
-      "frames": 131,
-      "fps": 50.0,
-      "duration_s": 2.6,
-      "flight_time_s": 0.0,
-      "max_root_z": 0.7393,
-      "min_root_z": 0.7393,
-      "net_pitch_deg": 0.0,
-      "peak_pitch_deg": 0.0,
-      "phases": [
-        {
-          "start_frame": 0,
-          "end_frame": 15,
-          "label": "Stand",
-          "label_zh": "直立预备"
-        },
-        {
-          "start_frame": 16,
-          "end_frame": 115,
-          "label": "Spin Right In Place",
-          "label_zh": "原地右转"
-        },
-        {
-          "start_frame": 116,
-          "end_frame": 130,
-          "label": "Settle",
-          "label_zh": "收步站立"
-        }
-      ],
-      "schematic_frames": [
-        0,
-        20,
-        65,
-        111,
-        130
-      ],
-      "composer": {
-        "start": "stand",
-        "motion": "locomotion",
-        "variant": "spin_right",
-        "end": "stand"
-      },
-      "quality": {
-        "ground_penetration_ok": true,
-        "finite_ok": true,
-        "supermimic_compatible": true
-      }
-    },
-    {
       "id": "wf_tron1a_skate_glide",
       "title": "Skate Glide",
       "title_zh": "平滑滑行",
@@ -1270,72 +1307,6 @@
       }
     },
     {
-      "id": "wf_tron1a_skate_spin",
-      "title": "Figure Spin",
-      "title_zh": "原地旋转",
-      "summary": "Two-turn one-wheel figure-skating spin with the free leg lifted.",
-      "summary_zh": "单轮支撑、自由腿抬起的原地两圈花样旋转。",
-      "category": "skating",
-      "category_zh": "花样滑行",
-      "source": "MuJoCo FK procedural skating",
-      "tags": [
-        "wheel-legged",
-        "skating",
-        "figure-skating",
-        "spin",
-        "mujoco"
-      ],
-      "difficulty": "hard",
-      "file": "motions/wf_tron1a_skate_spin.npz",
-      "file_size_kb": 6.6,
-      "frames": 151,
-      "fps": 50.0,
-      "duration_s": 3.0,
-      "flight_time_s": 0.0,
-      "max_root_z": 0.772,
-      "min_root_z": 0.7393,
-      "net_pitch_deg": 0.0,
-      "peak_pitch_deg": 0.0,
-      "phases": [
-        {
-          "start_frame": 0,
-          "end_frame": 18,
-          "label": "Stand",
-          "label_zh": "直立预备"
-        },
-        {
-          "start_frame": 19,
-          "end_frame": 132,
-          "label": "Figure Spin",
-          "label_zh": "原地旋转"
-        },
-        {
-          "start_frame": 133,
-          "end_frame": 150,
-          "label": "Settle",
-          "label_zh": "收势站立"
-        }
-      ],
-      "schematic_frames": [
-        0,
-        25,
-        75,
-        126,
-        150
-      ],
-      "composer": {
-        "start": "stand",
-        "motion": "skating",
-        "variant": "spin",
-        "end": "stand"
-      },
-      "quality": {
-        "ground_penetration_ok": true,
-        "finite_ok": true,
-        "supermimic_compatible": true
-      }
-    },
-    {
       "id": "wf_tron1a_skate_arabesque",
       "title": "Arabesque Glide",
       "title_zh": "燕式平衡",
@@ -1459,6 +1430,4540 @@
         "start": "stand",
         "motion": "skating",
         "variant": "crossover",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_to_stand_left",
+      "title": "Two-leg stand → Left-leg support",
+      "title_zh": "双腿站立 → 左腿支撑",
+      "summary": "Two-leg stand → Shift weight and transfer support → Left-leg support",
+      "summary_zh": "双腿站立 → 转移重心与支撑轮 → 左腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand",
+        "stand_left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_to_stand_left.npz",
+      "file_size_kb": 6.9,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_to_stand_right",
+      "title": "Two-leg stand → Right-leg support",
+      "title_zh": "双腿站立 → 右腿支撑",
+      "summary": "Two-leg stand → Shift weight and transfer support → Right-leg support",
+      "summary_zh": "双腿站立 → 转移重心与支撑轮 → 右腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand",
+        "stand_right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_to_stand_right.npz",
+      "file_size_kb": 6.8,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_crouch_to_stand_left",
+      "title": "Low crouch → Left-leg support",
+      "title_zh": "低姿下蹲 → 左腿支撑",
+      "summary": "Low crouch → Shift weight and transfer support → Left-leg support",
+      "summary_zh": "低姿下蹲 → 转移重心与支撑轮 → 左腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "crouch",
+        "stand_left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_crouch_to_stand_left.npz",
+      "file_size_kb": 7.4,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_crouch_to_stand_right",
+      "title": "Low crouch → Right-leg support",
+      "title_zh": "低姿下蹲 → 右腿支撑",
+      "summary": "Low crouch → Shift weight and transfer support → Right-leg support",
+      "summary_zh": "低姿下蹲 → 转移重心与支撑轮 → 右腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "crouch",
+        "stand_right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_crouch_to_stand_right.npz",
+      "file_size_kb": 7.5,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_left_to_stand",
+      "title": "Left-leg support → Two-leg stand",
+      "title_zh": "左腿支撑 → 双腿站立",
+      "summary": "Left-leg support → Shift weight and transfer support → Two-leg stand",
+      "summary_zh": "左腿支撑 → 转移重心与支撑轮 → 双腿站立",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_left",
+        "stand"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_left_to_stand.npz",
+      "file_size_kb": 6.9,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_left_to_crouch",
+      "title": "Left-leg support → Low crouch",
+      "title_zh": "左腿支撑 → 低姿下蹲",
+      "summary": "Left-leg support → Shift weight and transfer support → Low crouch",
+      "summary_zh": "左腿支撑 → 转移重心与支撑轮 → 低姿下蹲",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_left",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_left_to_crouch.npz",
+      "file_size_kb": 7.5,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_left_to_stand_right",
+      "title": "Left-leg support → Right-leg support",
+      "title_zh": "左腿支撑 → 右腿支撑",
+      "summary": "Left-leg support → Transfer via both wheels → Right-leg support",
+      "summary_zh": "左腿支撑 → 经双轮换撑 → 右腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_left",
+        "stand_right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_left_to_stand_right.npz",
+      "file_size_kb": 9.6,
+      "frames": 172,
+      "fps": 50.0,
+      "duration_s": 3.42,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 93,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 94,
+          "end_frame": 161,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 162,
+          "end_frame": 171,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        42,
+        85,
+        128,
+        171
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_right_to_stand",
+      "title": "Right-leg support → Two-leg stand",
+      "title_zh": "右腿支撑 → 双腿站立",
+      "summary": "Right-leg support → Shift weight and transfer support → Two-leg stand",
+      "summary_zh": "右腿支撑 → 转移重心与支撑轮 → 双腿站立",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_right",
+        "stand"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_right_to_stand.npz",
+      "file_size_kb": 6.8,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_right_to_crouch",
+      "title": "Right-leg support → Low crouch",
+      "title_zh": "右腿支撑 → 低姿下蹲",
+      "summary": "Right-leg support → Shift weight and transfer support → Low crouch",
+      "summary_zh": "右腿支撑 → 转移重心与支撑轮 → 低姿下蹲",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_right",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_right_to_crouch.npz",
+      "file_size_kb": 7.5,
+      "frames": 89,
+      "fps": 50.0,
+      "duration_s": 1.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 88,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        22,
+        44,
+        66,
+        88
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_stand_right_to_stand_left",
+      "title": "Right-leg support → Left-leg support",
+      "title_zh": "右腿支撑 → 左腿支撑",
+      "summary": "Right-leg support → Transfer via both wheels → Left-leg support",
+      "summary_zh": "右腿支撑 → 经双轮换撑 → 左腿支撑",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "stance",
+        "stand_right",
+        "stand_left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_stand_right_to_stand_left.npz",
+      "file_size_kb": 9.5,
+      "frames": 172,
+      "fps": 50.0,
+      "duration_s": 3.42,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 93,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 94,
+          "end_frame": 161,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 162,
+          "end_frame": 171,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        42,
+        85,
+        128,
+        171
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_balance_left",
+      "title": "Left-leg support hold",
+      "title_zh": "左腿支撑保持",
+      "summary": "Left-leg support → Hold the pose → Left-leg support",
+      "summary_zh": "左腿支撑 → 原地保持 → 左腿支撑",
+      "category": "balance",
+      "category_zh": "平衡控制",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "balance",
+        "stand_left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_balance_left.npz",
+      "file_size_kb": 1.8,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "transition",
+        "variant": "hold",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_balance_right",
+      "title": "Right-leg support hold",
+      "title_zh": "右腿支撑保持",
+      "summary": "Right-leg support → Hold the pose → Right-leg support",
+      "summary_zh": "右腿支撑 → 原地保持 → 右腿支撑",
+      "category": "balance",
+      "category_zh": "平衡控制",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "balance",
+        "stand_right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_balance_right.npz",
+      "file_size_kb": 1.8,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "transition",
+        "variant": "hold",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_balance_crouch",
+      "title": "Low crouch hold",
+      "title_zh": "低姿下蹲保持",
+      "summary": "Low crouch → Hold the pose → Low crouch",
+      "summary_zh": "低姿下蹲 → 原地保持 → 低姿下蹲",
+      "category": "balance",
+      "category_zh": "平衡控制",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "balance",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_balance_crouch.npz",
+      "file_size_kb": 1.8,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6082,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "transition",
+        "variant": "hold",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin",
+      "title": "Left-leg spin",
+      "title_zh": "左腿原地旋转",
+      "summary": "Two-leg stand → Spin 720° on the left wheel → Two-leg stand",
+      "summary_zh": "双腿站立 → 左轮单腿支撑旋转 720° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin.npz",
+      "file_size_kb": 15.3,
+      "frames": 307,
+      "fps": 50.0,
+      "duration_s": 6.12,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 228,
+          "label": "Left-leg spin",
+          "label_zh": "左腿原地旋转"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 296,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 297,
+          "end_frame": 306,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        76,
+        153,
+        229,
+        306
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "single_left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_left_stand_to_stand_left",
+      "title": "Left-leg spin",
+      "title_zh": "左腿原地旋转",
+      "summary": "Two-leg stand → Spin 720° on the left wheel → Left-leg support",
+      "summary_zh": "双腿站立 → 左轮单腿支撑旋转 720° → 左腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_left_stand_to_stand_left.npz",
+      "file_size_kb": 13.0,
+      "frames": 239,
+      "fps": 50.0,
+      "duration_s": 4.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 228,
+          "label": "Left-leg spin",
+          "label_zh": "左腿原地旋转"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 238,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        59,
+        119,
+        178,
+        238
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "single_left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_left_stand_left_to_stand",
+      "title": "Left-leg spin",
+      "title_zh": "左腿原地旋转",
+      "summary": "Left-leg support → Spin 720° on the left wheel → Two-leg stand",
+      "summary_zh": "左腿支撑 → 左轮单腿支撑旋转 720° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_left_stand_left_to_stand.npz",
+      "file_size_kb": 13.1,
+      "frames": 239,
+      "fps": 50.0,
+      "duration_s": 4.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 160,
+          "label": "Left-leg spin",
+          "label_zh": "左腿原地旋转"
+        },
+        {
+          "start_frame": 161,
+          "end_frame": 228,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 238,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        59,
+        119,
+        178,
+        238
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "rotation",
+        "variant": "single_left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_left",
+      "title": "Left-leg spin",
+      "title_zh": "左腿原地旋转",
+      "summary": "Left-leg support → Spin 720° on the left wheel → Left-leg support",
+      "summary_zh": "左腿支撑 → 左轮单腿支撑旋转 720° → 左腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_left.npz",
+      "file_size_kb": 8.1,
+      "frames": 171,
+      "fps": 50.0,
+      "duration_s": 3.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 160,
+          "label": "Left-leg spin",
+          "label_zh": "左腿原地旋转"
+        },
+        {
+          "start_frame": 161,
+          "end_frame": 170,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        42,
+        85,
+        127,
+        170
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "rotation",
+        "variant": "single_left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left",
+      "title": "Two-leg stand · Turn left in place",
+      "title_zh": "双腿站立·原地左转",
+      "summary": "Two-leg stand → Turn left 360° → Two-leg stand",
+      "summary_zh": "双腿站立 → 原地向左旋转 360° → 双腿站立",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand",
+        "stand",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_left.npz",
+      "file_size_kb": 6.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left_crouch",
+      "title": "Low crouch · Turn left in place",
+      "title_zh": "低姿下蹲·原地左转",
+      "summary": "Low crouch → Turn left 360° → Low crouch",
+      "summary_zh": "低姿下蹲 → 原地向左旋转 360° → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "crouch",
+        "crouch",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_left_crouch.npz",
+      "file_size_kb": 6.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6082,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left_stand_left",
+      "title": "Left-leg support · Turn left in place",
+      "title_zh": "左腿支撑·原地左转",
+      "summary": "Left-leg support → Turn left 360° → Left-leg support",
+      "summary_zh": "左腿支撑 → 原地向左旋转 360° → 左腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left",
+        "stand_left",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_spin_left_stand_left.npz",
+      "file_size_kb": 7.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left_stand_right",
+      "title": "Right-leg support · Turn left in place",
+      "title_zh": "右腿支撑·原地左转",
+      "summary": "Right-leg support → Turn left 360° → Right-leg support",
+      "summary_zh": "右腿支撑 → 原地向左旋转 360° → 右腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right",
+        "stand_right",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_spin_left_stand_right.npz",
+      "file_size_kb": 7.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left_stand_to_crouch",
+      "title": "Turn left in place to low crouch",
+      "title_zh": "原地左转至低姿下蹲",
+      "summary": "Two-leg stand → Turn left 360° → Low crouch",
+      "summary_zh": "双腿站立 → 原地向左旋转 360° → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand",
+        "crouch",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_left_stand_to_crouch.npz",
+      "file_size_kb": 10.0,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_left_crouch_to_stand",
+      "title": "Turn left in place to two-leg stand",
+      "title_zh": "原地左转至双腿站立",
+      "summary": "Low crouch → Turn left 360° → Two-leg stand",
+      "summary_zh": "低姿下蹲 → 原地向左旋转 360° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "crouch",
+        "stand",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_left_crouch_to_stand.npz",
+      "file_size_kb": 10.0,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn left in place",
+          "label_zh": "原地左转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "rotation",
+        "variant": "left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_right_stand_to_stand",
+      "title": "Right-leg spin",
+      "title_zh": "右腿原地旋转",
+      "summary": "Two-leg stand → Spin 720° on the right wheel → Two-leg stand",
+      "summary_zh": "双腿站立 → 右轮单腿支撑旋转 720° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_right_stand_to_stand.npz",
+      "file_size_kb": 15.2,
+      "frames": 307,
+      "fps": 50.0,
+      "duration_s": 6.12,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 228,
+          "label": "Right-leg spin",
+          "label_zh": "右腿原地旋转"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 296,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 297,
+          "end_frame": 306,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        76,
+        153,
+        229,
+        306
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "single_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_right_stand_to_stand_right",
+      "title": "Right-leg spin",
+      "title_zh": "右腿原地旋转",
+      "summary": "Two-leg stand → Spin 720° on the right wheel → Right-leg support",
+      "summary_zh": "双腿站立 → 右轮单腿支撑旋转 720° → 右腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_right_stand_to_stand_right.npz",
+      "file_size_kb": 12.9,
+      "frames": 239,
+      "fps": 50.0,
+      "duration_s": 4.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 228,
+          "label": "Right-leg spin",
+          "label_zh": "右腿原地旋转"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 238,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        59,
+        119,
+        178,
+        238
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "single_right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_right_stand_right_to_stand",
+      "title": "Right-leg spin",
+      "title_zh": "右腿原地旋转",
+      "summary": "Right-leg support → Spin 720° on the right wheel → Two-leg stand",
+      "summary_zh": "右腿支撑 → 右轮单腿支撑旋转 720° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_right_stand_right_to_stand.npz",
+      "file_size_kb": 13.0,
+      "frames": 239,
+      "fps": 50.0,
+      "duration_s": 4.76,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 160,
+          "label": "Right-leg spin",
+          "label_zh": "右腿原地旋转"
+        },
+        {
+          "start_frame": 161,
+          "end_frame": 228,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 229,
+          "end_frame": 238,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        59,
+        119,
+        178,
+        238
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "rotation",
+        "variant": "single_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_spin_right",
+      "title": "Right-leg spin",
+      "title_zh": "右腿原地旋转",
+      "summary": "Right-leg support → Spin 720° on the right wheel → Right-leg support",
+      "summary_zh": "右腿支撑 → 右轮单腿支撑旋转 720° → 右腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_skate_spin_right.npz",
+      "file_size_kb": 8.1,
+      "frames": 171,
+      "fps": 50.0,
+      "duration_s": 3.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 160,
+          "label": "Right-leg spin",
+          "label_zh": "右腿原地旋转"
+        },
+        {
+          "start_frame": 161,
+          "end_frame": 170,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        42,
+        85,
+        127,
+        170
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "rotation",
+        "variant": "single_right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right",
+      "title": "Two-leg stand · Turn right in place",
+      "title_zh": "双腿站立·原地右转",
+      "summary": "Two-leg stand → Turn right 360° → Two-leg stand",
+      "summary_zh": "双腿站立 → 原地向右旋转 360° → 双腿站立",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand",
+        "stand",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_right.npz",
+      "file_size_kb": 6.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right_crouch",
+      "title": "Low crouch · Turn right in place",
+      "title_zh": "低姿下蹲·原地右转",
+      "summary": "Low crouch → Turn right 360° → Low crouch",
+      "summary_zh": "低姿下蹲 → 原地向右旋转 360° → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "crouch",
+        "crouch",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_right_crouch.npz",
+      "file_size_kb": 6.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6082,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right_stand_left",
+      "title": "Left-leg support · Turn right in place",
+      "title_zh": "左腿支撑·原地右转",
+      "summary": "Left-leg support → Turn right 360° → Left-leg support",
+      "summary_zh": "左腿支撑 → 原地向右旋转 360° → 左腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_left",
+        "stand_left",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_spin_right_stand_left.npz",
+      "file_size_kb": 7.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right_stand_right",
+      "title": "Right-leg support · Turn right in place",
+      "title_zh": "右腿支撑·原地右转",
+      "summary": "Right-leg support → Turn right 360° → Right-leg support",
+      "summary_zh": "右腿支撑 → 原地向右旋转 360° → 右腿支撑",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand_right",
+        "stand_right",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_spin_right_stand_right.npz",
+      "file_size_kb": 7.6,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right_stand_to_crouch",
+      "title": "Turn right in place to low crouch",
+      "title_zh": "原地右转至低姿下蹲",
+      "summary": "Two-leg stand → Turn right 360° → Low crouch",
+      "summary_zh": "双腿站立 → 原地向右旋转 360° → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "stand",
+        "crouch",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_right_stand_to_crouch.npz",
+      "file_size_kb": 10.0,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_spin_right_crouch_to_stand",
+      "title": "Turn right in place to two-leg stand",
+      "title_zh": "原地右转至双腿站立",
+      "summary": "Low crouch → Turn right 360° → Two-leg stand",
+      "summary_zh": "低姿下蹲 → 原地向右旋转 360° → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "spin",
+        "crouch",
+        "stand",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_spin_right_crouch_to_stand.npz",
+      "file_size_kb": 10.0,
+      "frames": 161,
+      "fps": 50.0,
+      "duration_s": 3.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 150,
+          "label": "Turn right in place",
+          "label_zh": "原地右转"
+        },
+        {
+          "start_frame": 151,
+          "end_frame": 160,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "rotation",
+        "variant": "right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_crouch_glide",
+      "title": "Low crouch glide",
+      "title_zh": "低姿滑行",
+      "summary": "Low crouch → Low crouch glide → Low crouch",
+      "summary_zh": "低姿下蹲 → 低姿滑行 → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "glide",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_skate_crouch_glide.npz",
+      "file_size_kb": 4.6,
+      "frames": 181,
+      "fps": 50.0,
+      "duration_s": 3.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6082,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 170,
+          "label": "Low crouch glide",
+          "label_zh": "低姿滑行"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 180,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "skating",
+        "variant": "crouch_glide",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_glide_to_crouch",
+      "title": "Glide into a crouch",
+      "title_zh": "滑行中下蹲",
+      "summary": "Two-leg stand → Glide into a crouch → Low crouch",
+      "summary_zh": "双腿站立 → 滑行中下蹲 → 低姿下蹲",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "glide",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_skate_glide_to_crouch.npz",
+      "file_size_kb": 8.0,
+      "frames": 181,
+      "fps": 50.0,
+      "duration_s": 3.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 170,
+          "label": "Glide into a crouch",
+          "label_zh": "滑行中下蹲"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 180,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skating",
+        "variant": "crouch_glide",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_skate_glide_to_stand",
+      "title": "Rise while gliding",
+      "title_zh": "低姿滑行起身",
+      "summary": "Low crouch → Rise while gliding → Two-leg stand",
+      "summary_zh": "低姿下蹲 → 低姿滑行起身 → 双腿站立",
+      "category": "skating",
+      "category_zh": "花样滑行",
+      "source": "MuJoCo FK procedural stance",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "glide",
+        "crouch"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_skate_glide_to_stand.npz",
+      "file_size_kb": 8.0,
+      "frames": 181,
+      "fps": 50.0,
+      "duration_s": 3.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 170,
+          "label": "Rise while gliding",
+          "label_zh": "低姿滑行起身"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 180,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "skating",
+        "variant": "crouch_glide",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_camel_left",
+      "title": "Camel spin · left",
+      "title_zh": "燕式旋转·左腿",
+      "summary": "Left-leg support → 720° camel spin → Left-leg support",
+      "summary_zh": "左腿支撑 → 燕式旋转 720° → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_camel_left.npz",
+      "file_size_kb": 11.2,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7443,
+      "min_root_z": 0.7304,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "camel_left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_sit_left",
+      "title": "Sit spin · left",
+      "title_zh": "蹲踞旋转·左腿",
+      "summary": "Left-leg support → 720° sit spin → Left-leg support",
+      "summary_zh": "左腿支撑 → 蹲踞旋转 720° → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_sit_left.npz",
+      "file_size_kb": 11.6,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.5783,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Sit spin",
+          "label_zh": "蹲踞旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "sit_left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_layback_left",
+      "title": "Layback spin · left",
+      "title_zh": "后仰旋转·左腿",
+      "summary": "Left-leg support → 720° layback spin → Left-leg support",
+      "summary_zh": "左腿支撑 → 后仰旋转 720° → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_layback_left.npz",
+      "file_size_kb": 10.3,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7261,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Layback spin",
+          "label_zh": "后仰旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "layback_left",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_three_turn_left",
+      "title": "Three-turn · left",
+      "title_zh": "3 字转·左腿",
+      "summary": "Left-leg support → Three-turn on one wheel → Left-leg support",
+      "summary_zh": "左腿支撑 → 单轮3 字转 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "three_turn",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_three_turn_left.npz",
+      "file_size_kb": 6.8,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Three-turn",
+          "label_zh": "3 字转"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "three_turn",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_bracket_left",
+      "title": "Bracket turn · left",
+      "title_zh": "括弧步·左腿",
+      "summary": "Left-leg support → Bracket turn on one wheel → Left-leg support",
+      "summary_zh": "左腿支撑 → 单轮括弧步 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "bracket",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_bracket_left.npz",
+      "file_size_kb": 6.8,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Bracket turn",
+          "label_zh": "括弧步"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "bracket",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_twizzle_left",
+      "title": "Twizzle · left",
+      "title_zh": "捻转步·左腿",
+      "summary": "Left-leg support → Twizzle on one wheel → Left-leg support",
+      "summary_zh": "左腿支撑 → 单轮捻转步 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "twizzle",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_twizzle_left.npz",
+      "file_size_kb": 6.9,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Twizzle",
+          "label_zh": "捻转步"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "twizzle",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_shoot_the_duck_left",
+      "title": "Shoot-the-duck · left",
+      "title_zh": "蹲踞滑行·左腿",
+      "summary": "Low crouch → Low one-wheel glide → Low crouch",
+      "summary_zh": "低姿下蹲 → 低姿单轮滑行 → 低姿下蹲",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "shoot-the-duck",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_shoot_the_duck_left.npz",
+      "file_size_kb": 6.8,
+      "frames": 211,
+      "fps": 50.0,
+      "duration_s": 4.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6596,
+      "min_root_z": 0.5788,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 40,
+          "label": "Set the edge",
+          "label_zh": "进入滑行"
+        },
+        {
+          "start_frame": 41,
+          "end_frame": 170,
+          "label": "Shoot-the-duck",
+          "label_zh": "蹲踞滑行"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 200,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 201,
+          "end_frame": 210,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        52,
+        105,
+        157,
+        210
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "figures",
+        "variant": "shoot_the_duck_left",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_camel_right",
+      "title": "Camel spin · right",
+      "title_zh": "燕式旋转·右腿",
+      "summary": "Right-leg support → 720° camel spin → Right-leg support",
+      "summary_zh": "右腿支撑 → 燕式旋转 720° → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_camel_right.npz",
+      "file_size_kb": 11.2,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7443,
+      "min_root_z": 0.7304,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "camel_right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_sit_right",
+      "title": "Sit spin · right",
+      "title_zh": "蹲踞旋转·右腿",
+      "summary": "Right-leg support → 720° sit spin → Right-leg support",
+      "summary_zh": "右腿支撑 → 蹲踞旋转 720° → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_sit_right.npz",
+      "file_size_kb": 11.6,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.5783,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Sit spin",
+          "label_zh": "蹲踞旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "sit_right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_layback_right",
+      "title": "Layback spin · right",
+      "title_zh": "后仰旋转·右腿",
+      "summary": "Right-leg support → 720° layback spin → Right-leg support",
+      "summary_zh": "右腿支撑 → 后仰旋转 720° → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spin",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_layback_right.npz",
+      "file_size_kb": 10.3,
+      "frames": 235,
+      "fps": 50.0,
+      "duration_s": 4.68,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7261,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 42,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 192,
+          "label": "Layback spin",
+          "label_zh": "后仰旋转"
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 224,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 225,
+          "end_frame": 234,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        58,
+        117,
+        175,
+        234
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "layback_right",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_three_turn_right",
+      "title": "Three-turn · right",
+      "title_zh": "3 字转·右腿",
+      "summary": "Right-leg support → Three-turn on one wheel → Right-leg support",
+      "summary_zh": "右腿支撑 → 单轮3 字转 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "three_turn",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_three_turn_right.npz",
+      "file_size_kb": 6.8,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Three-turn",
+          "label_zh": "3 字转"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "three_turn",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_bracket_right",
+      "title": "Bracket turn · right",
+      "title_zh": "括弧步·右腿",
+      "summary": "Right-leg support → Bracket turn on one wheel → Right-leg support",
+      "summary_zh": "右腿支撑 → 单轮括弧步 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "bracket",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_bracket_right.npz",
+      "file_size_kb": 6.8,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Bracket turn",
+          "label_zh": "括弧步"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "bracket",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_twizzle_right",
+      "title": "Twizzle · right",
+      "title_zh": "捻转步·右腿",
+      "summary": "Right-leg support → Twizzle on one wheel → Right-leg support",
+      "summary_zh": "右腿支撑 → 单轮捻转步 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "twizzle",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_twizzle_right.npz",
+      "file_size_kb": 6.9,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Twizzle",
+          "label_zh": "捻转步"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "twizzle",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_shoot_the_duck_right",
+      "title": "Shoot-the-duck · right",
+      "title_zh": "蹲踞滑行·右腿",
+      "summary": "Low crouch → Low one-wheel glide → Low crouch",
+      "summary_zh": "低姿下蹲 → 低姿单轮滑行 → 低姿下蹲",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "shoot-the-duck",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_shoot_the_duck_right.npz",
+      "file_size_kb": 6.7,
+      "frames": 211,
+      "fps": 50.0,
+      "duration_s": 4.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6596,
+      "min_root_z": 0.5788,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 40,
+          "label": "Set the edge",
+          "label_zh": "进入滑行"
+        },
+        {
+          "start_frame": 41,
+          "end_frame": 170,
+          "label": "Shoot-the-duck",
+          "label_zh": "蹲踞滑行"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 200,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 201,
+          "end_frame": 210,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        52,
+        105,
+        157,
+        210
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "figures",
+        "variant": "shoot_the_duck_right",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_foot_change_left_to_right",
+      "title": "Foot-change spin · left to right",
+      "title_zh": "换足旋转·左换右",
+      "summary": "Left-leg support → 360° + 360° on alternating wheels → Right-leg support",
+      "summary_zh": "左腿支撑 → 左右轮各转 360° → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "foot-change",
+        "left",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_foot_change_left_to_right.npz",
+      "file_size_kb": 16.5,
+      "frames": 372,
+      "fps": 50.0,
+      "duration_s": 7.42,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 110,
+          "label": "First spin",
+          "label_zh": "第一圈"
+        },
+        {
+          "start_frame": 111,
+          "end_frame": 178,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 179,
+          "end_frame": 193,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 194,
+          "end_frame": 261,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 262,
+          "end_frame": 361,
+          "label": "Second spin",
+          "label_zh": "第二圈"
+        },
+        {
+          "start_frame": 362,
+          "end_frame": 371,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        92,
+        185,
+        278,
+        371
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "foot_change",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_foot_change_right_to_left",
+      "title": "Foot-change spin · right to left",
+      "title_zh": "换足旋转·右换左",
+      "summary": "Right-leg support → 360° + 360° on alternating wheels → Left-leg support",
+      "summary_zh": "右腿支撑 → 左右轮各转 360° → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "foot-change",
+        "right",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_foot_change_right_to_left.npz",
+      "file_size_kb": 16.4,
+      "frames": 372,
+      "fps": 50.0,
+      "duration_s": 7.42,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 110,
+          "label": "First spin",
+          "label_zh": "第一圈"
+        },
+        {
+          "start_frame": 111,
+          "end_frame": 178,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 179,
+          "end_frame": 193,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 194,
+          "end_frame": 261,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 262,
+          "end_frame": 361,
+          "label": "Second spin",
+          "label_zh": "第二圈"
+        },
+        {
+          "start_frame": 362,
+          "end_frame": 371,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        92,
+        185,
+        278,
+        371
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "foot_change",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_combo_spin_left",
+      "title": "Combination spin · left",
+      "title_zh": "联合旋转·左腿",
+      "summary": "Left-leg support → Upright → camel → sit → Left-leg support",
+      "summary_zh": "左腿支撑 → 直立→燕式→蹲踞 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "combination-spin",
+        "left"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_combo_spin_left.npz",
+      "file_size_kb": 19.9,
+      "frames": 396,
+      "fps": 50.0,
+      "duration_s": 7.9,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8291,
+      "min_root_z": 0.5783,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 100,
+          "label": "Upright spin",
+          "label_zh": "直立旋转"
+        },
+        {
+          "start_frame": 101,
+          "end_frame": 135,
+          "label": "Camel position",
+          "label_zh": "燕式姿态"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 225,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 226,
+          "end_frame": 260,
+          "label": "Sit position",
+          "label_zh": "蹲踞姿态"
+        },
+        {
+          "start_frame": 261,
+          "end_frame": 350,
+          "label": "Sit spin",
+          "label_zh": "蹲踞旋转"
+        },
+        {
+          "start_frame": 351,
+          "end_frame": 385,
+          "label": "Rise",
+          "label_zh": "起身"
+        },
+        {
+          "start_frame": 386,
+          "end_frame": 395,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        98,
+        197,
+        296,
+        395
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "combo_spin",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_camel_entry_left",
+      "title": "Camel spin entry · left",
+      "title_zh": "燕式旋转入场·左腿",
+      "summary": "Two-leg stand → Grounded entry into a one-wheel camel spin → Left-leg support",
+      "summary_zh": "双腿站立 → 由双腿站立进入单轮燕式旋转 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "camel-entry",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_camel_entry_left.npz",
+      "file_size_kb": 14.3,
+      "frames": 253,
+      "fps": 50.0,
+      "duration_s": 5.04,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7304,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 110,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 111,
+          "end_frame": 210,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 211,
+          "end_frame": 242,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 243,
+          "end_frame": 252,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        63,
+        126,
+        189,
+        252
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "figures",
+        "variant": "camel_entry",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_combo_spin_right",
+      "title": "Combination spin · right",
+      "title_zh": "联合旋转·右腿",
+      "summary": "Right-leg support → Upright → camel → sit → Right-leg support",
+      "summary_zh": "右腿支撑 → 直立→燕式→蹲踞 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "combination-spin",
+        "right"
+      ],
+      "difficulty": "hard",
+      "file": "motions/wf_tron1a_fig_combo_spin_right.npz",
+      "file_size_kb": 20.0,
+      "frames": 396,
+      "fps": 50.0,
+      "duration_s": 7.9,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8291,
+      "min_root_z": 0.5783,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 100,
+          "label": "Upright spin",
+          "label_zh": "直立旋转"
+        },
+        {
+          "start_frame": 101,
+          "end_frame": 135,
+          "label": "Camel position",
+          "label_zh": "燕式姿态"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 225,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 226,
+          "end_frame": 260,
+          "label": "Sit position",
+          "label_zh": "蹲踞姿态"
+        },
+        {
+          "start_frame": 261,
+          "end_frame": 350,
+          "label": "Sit spin",
+          "label_zh": "蹲踞旋转"
+        },
+        {
+          "start_frame": 351,
+          "end_frame": 385,
+          "label": "Rise",
+          "label_zh": "起身"
+        },
+        {
+          "start_frame": 386,
+          "end_frame": 395,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        98,
+        197,
+        296,
+        395
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "combo_spin",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_camel_entry_right",
+      "title": "Camel spin entry · right",
+      "title_zh": "燕式旋转入场·右腿",
+      "summary": "Two-leg stand → Grounded entry into a one-wheel camel spin → Right-leg support",
+      "summary_zh": "双腿站立 → 由双腿站立进入单轮燕式旋转 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "camel-entry",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_camel_entry_right.npz",
+      "file_size_kb": 14.2,
+      "frames": 253,
+      "fps": 50.0,
+      "duration_s": 5.04,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7458,
+      "min_root_z": 0.7304,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 78,
+          "label": "Shift support",
+          "label_zh": "换撑"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 110,
+          "label": "Prepare spin",
+          "label_zh": "进入旋转"
+        },
+        {
+          "start_frame": 111,
+          "end_frame": 210,
+          "label": "Camel spin",
+          "label_zh": "燕式旋转"
+        },
+        {
+          "start_frame": 211,
+          "end_frame": 242,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 243,
+          "end_frame": 252,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        63,
+        126,
+        189,
+        252
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "figures",
+        "variant": "camel_entry",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_spread_eagle",
+      "title": "Spread eagle",
+      "title_zh": "横一字",
+      "summary": "Two-leg stand → Two-wheel artistic glide → Two-leg stand",
+      "summary_zh": "双腿站立 → 双轮艺术滑行 → 双腿站立",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "spread_eagle"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_spread_eagle.npz",
+      "file_size_kb": 5.4,
+      "frames": 221,
+      "fps": 50.0,
+      "duration_s": 4.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.6714,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 40,
+          "label": "Set the edge",
+          "label_zh": "进入滑行"
+        },
+        {
+          "start_frame": 41,
+          "end_frame": 180,
+          "label": "Spread eagle",
+          "label_zh": "横一字"
+        },
+        {
+          "start_frame": 181,
+          "end_frame": 210,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 211,
+          "end_frame": 220,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        55,
+        110,
+        165,
+        220
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "figures",
+        "variant": "spread_eagle",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_ina_bauer",
+      "title": "Ina Bauer",
+      "title_zh": "伊娜·鲍尔",
+      "summary": "Two-leg stand → Two-wheel artistic glide → Two-leg stand",
+      "summary_zh": "双腿站立 → 双轮艺术滑行 → 双腿站立",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "ina_bauer"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_ina_bauer.npz",
+      "file_size_kb": 6.9,
+      "frames": 221,
+      "fps": 50.0,
+      "duration_s": 4.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7638,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 40,
+          "label": "Set the edge",
+          "label_zh": "进入滑行"
+        },
+        {
+          "start_frame": 41,
+          "end_frame": 180,
+          "label": "Ina Bauer",
+          "label_zh": "伊娜·鲍尔"
+        },
+        {
+          "start_frame": 181,
+          "end_frame": 210,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 211,
+          "end_frame": 220,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        55,
+        110,
+        165,
+        220
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "figures",
+        "variant": "ina_bauer",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_lunge",
+      "title": "Lunge",
+      "title_zh": "弓箭步",
+      "summary": "Low crouch → Two-wheel artistic glide → Low crouch",
+      "summary_zh": "低姿下蹲 → 双轮艺术滑行 → 低姿下蹲",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "lunge"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_lunge.npz",
+      "file_size_kb": 7.6,
+      "frames": 221,
+      "fps": 50.0,
+      "duration_s": 4.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7426,
+      "min_root_z": 0.6082,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 40,
+          "label": "Set the edge",
+          "label_zh": "进入滑行"
+        },
+        {
+          "start_frame": 41,
+          "end_frame": 180,
+          "label": "Lunge",
+          "label_zh": "弓箭步"
+        },
+        {
+          "start_frame": 181,
+          "end_frame": 210,
+          "label": "Recover",
+          "label_zh": "收势"
+        },
+        {
+          "start_frame": 211,
+          "end_frame": 220,
+          "label": "Low crouch",
+          "label_zh": "低姿下蹲"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        55,
+        110,
+        165,
+        220
+      ],
+      "composer": {
+        "start": "crouch",
+        "motion": "figures",
+        "variant": "lunge",
+        "end": "crouch"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_mohawk_left_to_right",
+      "title": "Mohawk · left to right",
+      "title_zh": "莫霍克步·左换右",
+      "summary": "Left-leg support → 180° two-wheel foot change → Right-leg support",
+      "summary_zh": "左腿支撑 → 双轮 180° 换足 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "mohawk",
+        "left",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_mohawk_left_to_right.npz",
+      "file_size_kb": 7.7,
+      "frames": 101,
+      "fps": 50.0,
+      "duration_s": 2.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6715,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 90,
+          "label": "Mohawk",
+          "label_zh": "莫霍克步"
+        },
+        {
+          "start_frame": 91,
+          "end_frame": 100,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "mohawk",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_mohawk_right_to_left",
+      "title": "Mohawk · right to left",
+      "title_zh": "莫霍克步·右换左",
+      "summary": "Right-leg support → 180° two-wheel foot change → Left-leg support",
+      "summary_zh": "右腿支撑 → 双轮 180° 换足 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "mohawk",
+        "right",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_mohawk_right_to_left.npz",
+      "file_size_kb": 7.6,
+      "frames": 101,
+      "fps": 50.0,
+      "duration_s": 2.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.6715,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 90,
+          "label": "Mohawk",
+          "label_zh": "莫霍克步"
+        },
+        {
+          "start_frame": 91,
+          "end_frame": 100,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "mohawk",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_loop_left",
+      "title": "Loop figure · left",
+      "title_zh": "圆形弧线·左腿",
+      "summary": "Left-leg support → Carve a full circle → Left-leg support",
+      "summary_zh": "左腿支撑 → 单轮画圆一周 → 左腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "loop",
+        "left"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_loop_left.npz",
+      "file_size_kb": 5.1,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Loop figure",
+          "label_zh": "圆形弧线"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Left-leg support",
+          "label_zh": "左腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_left",
+        "motion": "figures",
+        "variant": "loop",
+        "end": "stand_left"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_loop_right",
+      "title": "Loop figure · right",
+      "title_zh": "圆形弧线·右腿",
+      "summary": "Right-leg support → Carve a full circle → Right-leg support",
+      "summary_zh": "右腿支撑 → 单轮画圆一周 → 右腿支撑",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "loop",
+        "right"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_loop_right.npz",
+      "file_size_kb": 5.1,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7336,
+      "min_root_z": 0.7336,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 130,
+          "label": "Loop figure",
+          "label_zh": "圆形弧线"
+        },
+        {
+          "start_frame": 131,
+          "end_frame": 140,
+          "label": "Right-leg support",
+          "label_zh": "右腿支撑"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "composer": {
+        "start": "stand_right",
+        "motion": "figures",
+        "variant": "loop",
+        "end": "stand_right"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "wf_tron1a_fig_figure_eight",
+      "title": "Figure eight",
+      "title_zh": "8 字滑行",
+      "summary": "Two-leg stand → Trace two crossing arcs → Two-leg stand",
+      "summary_zh": "双腿站立 → 连续两个反向圆弧 → 双腿站立",
+      "category": "figures",
+      "category_zh": "花滑动作",
+      "source": "MuJoCo FK figure skating",
+      "tags": [
+        "wheel-legged",
+        "mujoco",
+        "figure-skating",
+        "figure-eight"
+      ],
+      "difficulty": "medium",
+      "file": "motions/wf_tron1a_fig_figure_eight.npz",
+      "file_size_kb": 4.1,
+      "frames": 181,
+      "fps": 50.0,
+      "duration_s": 3.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7393,
+      "min_root_z": 0.7393,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 170,
+          "label": "Figure eight",
+          "label_zh": "8 字滑行"
+        },
+        {
+          "start_frame": 171,
+          "end_frame": 180,
+          "label": "Two-leg stand",
+          "label_zh": "双腿站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "figures",
+        "variant": "figure_eight",
         "end": "stand"
       },
       "quality": {

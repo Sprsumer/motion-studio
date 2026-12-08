@@ -26,20 +26,17 @@ from scipy.spatial.transform import Rotation as R
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 STUDIO_ROOT = PIPELINE_DIR.parent
-WORKSPACE_ROOT = STUDIO_ROOT.parent
 ROBOTS_ROOT = STUDIO_ROOT / "web" / "public" / "data" / "robots"
 
 sys.path.insert(0, str(PIPELINE_DIR))
 from extra_robots import _hinge_info, get_extra_robot_specs, quat_wxyz_to_euler_xyz  # noqa: E402
+from stance_motions import STANCE_SOURCE  # noqa: E402
 
 
 def _xml_map() -> dict[str, Path]:
-  ext = STUDIO_ROOT / "external_models"
-  mp: dict[str, Path] = {
-    "wf_tron1a": WORKSPACE_ROOT / "tron1-mujoco-sim/robot-description/pointfoot/WF_TRON1A/xml/robot.xml",
-    "unitree_go1": WORKSPACE_ROOT / "mjlab_research/src/mjlab/asset_zoo/robots/unitree_go1/xmls/go1.xml",
-    "unitree_g1": WORKSPACE_ROOT / "mjlab_research/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml",
-  }
+  from build_all import WF_XML, GO1_XML, G1_XML
+
+  mp: dict[str, Path] = {"wf_tron1a": WF_XML, "unitree_go1": GO1_XML, "unitree_g1": G1_XML}
   for meta, _kind, _kw in get_extra_robot_specs():
     mp[meta.id] = Path(meta.xml_path)
   return mp
@@ -90,6 +87,13 @@ def _classify_motion(mid: str) -> str:
     return "jump_inplace"
   if "stand_to_rear" in mid:
     return "stand_to_rear"
+  if any(k in mid for k in ("camel_", "sit_", "layback_", "foot_change", "combo_spin",
+                            "three_turn", "bracket", "twizzle", "mohawk")):
+    return "spin"
+  if "figure_eight" in mid or "loop_" in mid:
+    return "figure"
+  if any(k in mid for k in ("spread_eagle", "ina_bauer", "lunge", "shoot_the_duck")):
+    return "forward_loco"
   if "skate_spin" in mid:
     return "spin"
   if "skate" in mid:
@@ -369,12 +373,74 @@ def verify_open_reference_motion(
   }
 
 
+def _wheel_ground_points(model: mujoco.MjModel, data: mujoco.MjData, wheels: list[int]) -> np.ndarray:
+  """Measure the lowest points of the two cylinder treads in world coordinates."""
+  axes = data.geom_xmat[wheels].reshape(2, 3, 3)[:, :, 2]
+  axial = -axes[:, 2]
+  down = np.array([0.0, 0.0, -1.0])
+  radial = down - axial[:, None] * axes
+  radius, half_width = model.geom_size[wheels, :2].T
+  rim = radial * (radius / np.linalg.norm(radial, axis=1))[:, None]
+  edge = axes * (np.sign(axial) * half_width)[:, None]
+  return data.geom_xpos[wheels] + rim + edge
+
+
+def _wf_stance_issues(
+  composer: dict[str, str], contacts: np.ndarray, root_quat: np.ndarray, dt: float,
+) -> list[str]:
+  issues: list[str] = []
+  start, end = composer["start"], composer["end"]
+  single = {"stand_left": 0, "stand_right": 1}
+  grounded = np.abs(contacts[:, :, 2]) < 0.005
+  for frame, pose, endpoint in [(0, start, "start"), (-1, end, "end")]:
+    if pose in single:
+      support = single[pose]
+      if not grounded[frame, support] or contacts[frame, 1 - support, 2] < 0.03:
+        issues.append(f"wrong_{endpoint}_support={pose}")
+    elif not grounded[frame].all():
+      issues.append(f"wrong_{endpoint}_support={pose}")
+  if not grounded.any(axis=1).all():
+    issues.append("loss_of_wheel_support")
+
+  family = composer["motion"]
+  if family == "transition" and start in single and end in single and start != end:
+    if np.count_nonzero(grounded.all(axis=1)) * dt < 0.20:
+      issues.append("missing_double_support_transfer")
+  if family == "rotation":
+    variant = composer["variant"]
+    direction = variant.removeprefix("single_")
+    two_turns = variant.startswith("single_")
+    expected_deg = (720.0 if two_turns else 360.0) * (1 if direction == "left" else -1)
+    yaw = np.unwrap(R.from_quat(root_quat[:, [1, 2, 3, 0]]).as_euler("xyz")[:, 2])
+    turned_deg = math.degrees(float(yaw[-1] - yaw[0]))
+    if abs(turned_deg - expected_deg) > 2.0:
+      issues.append(f"wrong_rotation={turned_deg:+.1f}deg, expected {expected_deg:+.0f}deg")
+    turning = np.abs(np.diff(yaw, prepend=yaw[0])) > 1e-4
+    if not np.any(turning):
+      return issues
+    support_pose = f"stand_{direction}" if two_turns else start
+    if support_pose in single:
+      support = single[support_pose]
+      if not grounded[turning, support].all() or np.min(contacts[turning, 1 - support, 2]) < 0.03:
+        issues.append(f"wrong_spin_support={support_pose}")
+      pivot = contacts[turning, support, :2]
+    else:
+      if not grounded[turning].all():
+        issues.append("loss_of_double_support_in_turn")
+      pivot = contacts[turning, :, :2].mean(axis=1)
+    if np.max(np.linalg.norm(pivot - pivot[0], axis=1)) > 0.015:
+      issues.append("rotation_pivot_drift>0.015m")
+  return issues
+
+
 def verify_single_npz(
   model: mujoco.MjModel,
   qadrs: list[int],
   robot_id: str,
   motion_id: str,
   npz_path: Path,
+  *,
+  motion: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
   reference_row = _reference_rows(robot_id).get(motion_id)
   if reference_row is not None:
@@ -405,6 +471,10 @@ def verify_single_npz(
     issues.append(f"vel_fd_mismatch={vel_err:.2f}m/s")
 
   # 2. Replay through MuJoCo FK to measure exact floor clearance & flight intervals
+  wf_composer = motion.get("composer") if motion and robot_id == "wf_tron1a" and motion.get("source") == STANCE_SOURCE else None
+  wheels = [model.geom(f"wheel_{side}_collision").id for side in "LR"] if wf_composer else []
+  wheel_points = []
+  min_self_contact = 0.0
   mj_data = mujoco.MjData(model)
   low_zs = np.zeros(T, dtype=np.float64)
   com_zs = np.zeros(T, dtype=np.float64)
@@ -419,10 +489,20 @@ def verify_single_npz(
     mujoco.mj_forward(model, mj_data)
     low_zs[k] = _lowest_geom_z(model, mj_data)
     com_zs[k] = float((mass[:, None] * mj_data.xipos).sum(0)[2] / mass_total)
+    if wheels:
+      wheel_points.append(_wheel_ground_points(model, mj_data, wheels))
+      for contact in mj_data.contact:
+        if model.geom_bodyid[contact.geom1] and model.geom_bodyid[contact.geom2]:
+          min_self_contact = min(min_self_contact, float(contact.dist))
 
   min_geom_z = float(low_zs.min())
-  if min_geom_z < -0.045:
+  floor_limit = -0.005 if wf_composer else -0.045
+  if min_geom_z < floor_limit:
     issues.append(f"floor_penetration={min_geom_z:.3f}m")
+  if wf_composer:
+    issues.extend(_wf_stance_issues(wf_composer, np.asarray(wheel_points), rquat, dt))
+    if min_self_contact < -0.003:
+      issues.append(f"self_penetration={min_self_contact:.3f}m")
 
   # 3. Ballistic mid-air gravity check on longest airborne segment (clearance > 0.035m)
   air_mask = low_zs > 0.035
@@ -467,7 +547,15 @@ def verify_single_npz(
   max_z = float(rpos[:, 2].max())
 
   kind = _classify_motion(motion_id)
-  if kind == "flip":
+  if wf_composer and wf_composer["motion"] in {"transition", "rotation"}:
+    # A contact-aligned weight transfer moves the root, even during an
+    # otherwise in-place clip. Check the support and pivot above.
+    kind = "spin" if wf_composer["motion"] == "rotation" else "stance"
+    if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
+      issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
+    if end_v > 0.16:
+      issues.append(f"end_v={end_v:.2f}>0.16")
+  elif kind == "flip":
     if xy_drift > 1.50:
       issues.append(f"flip_drift={xy_drift:.2f}m>1.50m")
     if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
@@ -533,8 +621,19 @@ def verify_single_npz(
     yaw_delta = abs(float(np.sum(rang[:, 2]) * dt)) * 180.0 / math.pi
     if yaw_delta < 30.0:
       issues.append(f"no_spin_yaw={yaw_delta:.1f}deg")
-    if xy_drift > 0.20:
-      issues.append(f"spin_drift={xy_drift:.2f}m>0.20m")
+    drift_limit = 0.45 if "foot_change" in motion_id else (
+      0.30 if ("combo_spin" in motion_id or "camel_entry" in motion_id) else 0.20
+    )
+    if xy_drift > drift_limit:
+      issues.append(f"spin_drift={xy_drift:.2f}m>{drift_limit:.2f}m")
+    if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
+      issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
+    if end_v > 0.22:
+      issues.append(f"end_v={end_v:.2f}>0.22")
+  elif kind == "figure":
+    path_len = float(np.sum(np.linalg.norm(np.diff(rpos[:, 0:2], axis=0), axis=1)))
+    if path_len < 1.0:
+      issues.append(f"short_figure_path={path_len:.2f}m")
     if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
       issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
     if end_v > 0.22:
@@ -593,8 +692,8 @@ def verify_all(strict: bool = True) -> dict[str, Any]:
     r_tot = 0
     for m in cat["motions"]:
       mid = m["id"]
-      npz_path = robot_dir / "motions" / f"{mid}.npz"
-      rep = verify_single_npz(model, qadrs, rid, mid, npz_path)
+      npz_path = robot_dir / m["file"]
+      rep = verify_single_npz(model, qadrs, rid, mid, npz_path, motion=m)
       all_reports.append(rep)
       total += 1
       r_tot += 1

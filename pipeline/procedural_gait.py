@@ -471,8 +471,12 @@ def build_biped_locomotion(
   xml_path: Path,
   motion_dir: Path,
   variant: str,
+  *,
+  include_spins: bool = True,
 ) -> list[dict[str, Any]]:
-  modes = ["walk", "run", "backward", "turn_left", "turn_right", "spin_left", "spin_right"]
+  modes = ["walk", "run", "backward", "turn_left", "turn_right"]
+  if include_spins:
+    modes.extend(("spin_left", "spin_right"))
   if variant in ("pf1", "sf1", "sf2"):
     modes.insert(0, "march")
   return [

@@ -705,25 +705,24 @@ def build_wf_tron1a() -> dict[str, Any]:
   )
 
   from procedural_gait import BIPED_LOCOMOTION_SCHEMA, build_biped_locomotion
-  motions.extend(
-    build_biped_locomotion(meta.id, Path(WF_XML), motions_dir, "wf1")
-  )
   from skating_motions import SKATING_SCHEMA_ENTRY, build_wf_skating_motions
-  motions.extend(
-    build_wf_skating_motions(meta.id, Path(WF_XML), motions_dir)
+  from stance_motions import (
+    ROTATION_SCHEMA_ENTRY, STANCE_SCHEMA_GROUPS, STANCE_SCHEMA_POSES, build_wf_stance_motions,
   )
+  from figure_motions import FIGURES_SCHEMA_ENTRY, build_wf_figure_motions
+
+  # WF1 uses its stance-aware in-place turns rather than the generic gait turns.
+  motions.extend(build_biped_locomotion(meta.id, WF_XML, motions_dir, "wf1", include_spins=False))
+  motions.extend(build_wf_skating_motions(meta.id, WF_XML, motions_dir))
+  motions.extend(build_wf_stance_motions(meta.id, WF_XML, motions_dir))
+  motions.extend(build_wf_figure_motions(meta.id, WF_XML, motions_dir))
 
   catalog = {
     "robot_id": meta.id,
     "composer_schema": {
-      "start_poses": [
-        {"id": "stand", "label": "Two-wheel stance", "label_zh": "双轮站立"},
-        {"id": "crouch", "label": "Low crouch", "label_zh": "低姿下蹲"},
-      ],
-      "end_poses": [
-        {"id": "stand", "label": "Two-wheel stance", "label_zh": "双轮站立"},
-        {"id": "crouch", "label": "Low crouch", "label_zh": "低姿下蹲"},
-      ],
+      "start_poses": STANCE_SCHEMA_POSES,
+      "end_poses": STANCE_SCHEMA_POSES,
+      "pose_groups": STANCE_SCHEMA_GROUPS,
       "motions": [
         {
           "id": "flip",
@@ -742,22 +741,27 @@ def build_wf_tron1a() -> dict[str, Any]:
         },
         {
           "id": "locomotion",
-          "label": "Wheel cruise",
-          "label_zh": "巡航刹停",
+          "label": "Wheel locomotion",
+          "label_zh": "轮式移动",
           "variants": [
             {"id": "forward", "label": "Forward & brake", "label_zh": "前向加速与刹停"},
             *[
               v for v in BIPED_LOCOMOTION_SCHEMA["variants"]
-              if v["id"] != "march"
+              if v["id"] not in {"march", "spin_left", "spin_right"}
             ],
           ],
         },
+        ROTATION_SCHEMA_ENTRY,
         SKATING_SCHEMA_ENTRY,
+        FIGURES_SCHEMA_ENTRY,
         {
           "id": "transition",
           "label": "Pose transition",
           "label_zh": "姿态过渡",
-          "variants": [{"id": "standard", "label": "Standard", "label_zh": "标准过渡"}],
+          "variants": [
+            {"id": "standard", "label": "Standard", "label_zh": "标准过渡"},
+            {"id": "hold", "label": "Hold pose", "label_zh": "姿态保持"},
+          ],
         },
       ],
     },

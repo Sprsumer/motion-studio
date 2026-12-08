@@ -26,7 +26,11 @@ export default function App() {
   const [manifest, setManifest] = useState<RobotManifest | null>(null);
   const [catalog, setCatalog] = useState<RobotCatalog | null>(null);
   const [activeMotion, setActiveMotion] = useState<MotionEntry | null>(null);
-  const [trajectory, setTrajectory] = useState<LoadedTrajectory | null>(null);
+  const [loadedMotion, setLoadedMotion] = useState<{
+    robotId: string;
+    motionId: string;
+    trajectory: LoadedTrajectory;
+  } | null>(null);
 
   const [localLabel, setLocalLabel] = useState<string | null>(null);
   const [localTraj, setLocalTraj] = useState<LoadedTrajectory | null>(null);
@@ -58,7 +62,7 @@ export default function App() {
     setLocalLabel(null);
     setLocalTraj(null);
     setActiveMotion(null);
-    setTrajectory(null);
+    setLoadedMotion(null);
 
     const base = `/data/robots/${activeRobotId}`;
     Promise.all([
@@ -103,7 +107,7 @@ export default function App() {
       .then((buf) => {
         if (cancelled) return;
         const parsed = parseNpzTrajectory(new Uint8Array(buf), manifest.joint_names);
-        setTrajectory(parsed);
+        setLoadedMotion({ robotId: manifest.id, motionId: activeMotion.id, trajectory: parsed });
       })
       .catch((e) => {
         if (!cancelled) console.error('Failed loading trajectory:', url, e);
@@ -114,11 +118,11 @@ export default function App() {
     };
   }, [activeRobotId, activeMotion, manifest, catalog]);
 
-  const handleSelectMotion = useCallback((motion: MotionEntry, scrollToPlayer = false) => {
+  const handleSelectMotion = useCallback((motion: MotionEntry | null, scrollToPlayer = false) => {
     setLocalLabel(null);
     setLocalTraj(null);
     setActiveMotion(motion);
-    if (scrollToPlayer) {
+    if (motion && scrollToPlayer) {
       requestAnimationFrame(() => {
         document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
@@ -126,6 +130,8 @@ export default function App() {
   }, []);
 
   const baseUrl = manifest ? `/data/robots/${manifest.id}` : `/data/robots/${activeRobotId}`;
+  const trajectory = loadedMotion && loadedMotion.robotId === activeRobotId &&
+    loadedMotion.motionId === activeMotion?.id ? loadedMotion.trajectory : null;
   const effectiveTraj = localTraj ?? trajectory;
 
   return (
@@ -148,10 +154,11 @@ export default function App() {
         </div>
       )}
 
-      {manifest && catalog ? (
+      {manifest?.id === activeRobotId && catalog?.robot_id === activeRobotId ? (
         <main>
           {viewMode === 'composer' && (
             <MotionComposer
+              key={catalog.robot_id}
               manifest={manifest}
               catalog={catalog}
               baseUrl={baseUrl}

@@ -13,6 +13,7 @@ import {
   Info,
   Maximize2,
   Minimize2,
+  Mountain,
   Pause,
   Play,
   RotateCcw,
@@ -39,6 +40,13 @@ import type {
   RobotManifest,
   Theme,
 } from '../engine/types';
+import {
+  buildTerrain,
+  TERRAIN_PRESETS,
+  terrainHeightAt,
+  type TerrainBuild,
+  type TerrainId,
+} from '../engine/terrain';
 import { t } from '../i18n/dict';
 import { JointPlots } from './JointPlots';
 
@@ -53,6 +61,28 @@ interface TrajectoryPlayerProps {
 }
 
 const SPEEDS = [1, 0.5, 0.25, 2] as const;
+
+function makeTrail(traj: LoadedTrajectory, terrainId: TerrainId) {
+  const positions = new Float32Array(traj.numFrames * 3);
+  for (let f = 0; f < traj.numFrames; f += 1) {
+    const x = traj.rootPosW[f * 3];
+    const y = traj.rootPosW[f * 3 + 1];
+    positions[f * 3] = x;
+    positions[f * 3 + 1] = y;
+    positions[f * 3 + 2] = traj.rootPosW[f * 3 + 2] +
+      (terrainId === 'flat' ? 0 : terrainHeightAt(terrainId, x, y));
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setDrawRange(0, 1);
+  const mat = new THREE.LineBasicMaterial({
+    color: 0x3b82f6,
+    transparent: true,
+    opacity: 0.78,
+  });
+  const line = new THREE.Line(geo, mat);
+  return { line, geo };
+}
 
 export function TrajectoryPlayer({
   manifest,
@@ -76,8 +106,12 @@ export function TrajectoryPlayer({
   const [showModelInfo, setShowModelInfo] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loadingMesh, setLoadingMesh] = useState(true);
+  const [terrainIdx, setTerrainIdx] = useState(0);
 
   const speed = SPEEDS[speedIdx];
+  const terrain = TERRAIN_PRESETS[terrainIdx];
+  const terrainIdRef = useRef<TerrainId>(terrain.id);
+  terrainIdRef.current = terrain.id;
 
   // Mutable playback refs read by requestAnimationFrame without re-creating scene
   const playRef = useRef({
@@ -102,6 +136,8 @@ export function TrajectoryPlayer({
     worldRoot: THREE.Group;
     grid: THREE.GridHelper;
     ground: THREE.Mesh;
+    terrain: TerrainBuild | null;
+    terrainId: TerrainId;
     rig: RobotRig | null;
     trailLine: THREE.Line | null;
     trailGeo: THREE.BufferGeometry | null;
@@ -167,17 +203,7 @@ export function TrajectoryPlayer({
         ctx.trailGeo = null;
       }
       if (trajectory && trajectory.numFrames > 1) {
-        const positions = new Float32Array(trajectory.numFrames * 3);
-        positions.set(trajectory.rootPosW);
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geo.setDrawRange(0, 1);
-        const mat = new THREE.LineBasicMaterial({
-          color: 0x3b82f6,
-          transparent: true,
-          opacity: 0.78,
-        });
-        const line = new THREE.Line(geo, mat);
+        const { line, geo } = makeTrail(trajectory, ctx.terrainId);
         line.visible = playRef.current.showTrail;
         ctx.worldRoot.add(line);
         ctx.trailLine = line;
@@ -273,6 +299,14 @@ export function TrajectoryPlayer({
     grid.position.y = 0.001;
     scene.add(grid);
 
+    // Start with the selected open-source terrain preset. Flat keeps the
+    // original studio floor and grid; uneven presets replace them.
+    const initialTerrain = buildTerrain(terrainIdRef.current, theme === 'dark');
+    initialTerrain.mesh.visible = terrainIdRef.current !== 'flat';
+    scene.add(initialTerrain.mesh);
+    grid.visible = terrainIdRef.current === 'flat';
+    ground.visible = terrainIdRef.current === 'flat';
+
     // MuJoCo Z-up world container
     const worldRoot = new THREE.Group();
     worldRoot.rotation.x = -Math.PI / 2;
@@ -287,6 +321,8 @@ export function TrajectoryPlayer({
       worldRoot,
       grid,
       ground,
+      terrain: initialTerrain,
+      terrainId: terrainIdRef.current,
       rig: null as RobotRig | null,
       trailLine: null as THREE.Line | null,
       trailGeo: null as THREE.BufferGeometry | null,
@@ -306,17 +342,7 @@ export function TrajectoryPlayer({
       // Build trail if trajectory already loaded
       const traj = playRef.current.trajectory;
       if (traj && traj.numFrames > 1) {
-        const positions = new Float32Array(traj.numFrames * 3);
-        positions.set(traj.rootPosW);
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geo.setDrawRange(0, 1);
-        const mat = new THREE.LineBasicMaterial({
-          color: 0x3b82f6,
-          transparent: true,
-          opacity: 0.78,
-        });
-        const line = new THREE.Line(geo, mat);
+        const { line, geo } = makeTrail(traj, ctx.terrainId);
         line.visible = playRef.current.showTrail;
         worldRoot.add(line);
         ctx.trailLine = line;
@@ -346,15 +372,16 @@ export function TrajectoryPlayer({
           }
         }
         const f = Math.max(0, Math.min(traj.numFrames - 1, Math.floor(pr.frameFloat)));
-        ctx.rig.applyFrame(traj, f);
+        const rx = traj.rootPosW[f * 3];
+        const ry = traj.rootPosW[f * 3 + 1];
+        const terrainLift = ctx.terrainId === 'flat' ? 0 : terrainHeightAt(ctx.terrainId, rx, ry);
+        ctx.rig.applyFrame(traj, f, 0, terrainLift);
 
         if (ctx.trailGeo) {
           ctx.trailGeo.setDrawRange(0, f + 1);
         }
 
         // Smooth camera follow in X/Y (mapped to Three X / -Z), resetting cleanly after each loop
-        const rx = traj.rootPosW[f * 3];
-        const ry = traj.rootPosW[f * 3 + 1];
         if (wrappedLoop) {
           applyDefaultCameraAt(rx, ry);
         } else if (pr.followCam) {
@@ -406,6 +433,7 @@ export function TrajectoryPlayer({
       controls.dispose();
       groundGeo.dispose();
       groundMat.dispose();
+      ctx.terrain?.dispose();
       ctx.trailGeo?.dispose();
       ctx.rig?.dispose();
       renderer.dispose();
@@ -420,7 +448,45 @@ export function TrajectoryPlayer({
     const mat = ctx.grid.material as THREE.LineBasicMaterial;
     mat.opacity = theme === 'dark' ? 0.16 : 0.42;
     (ctx.ground.material as THREE.ShadowMaterial).opacity = theme === 'dark' ? 0.35 : 0.14;
+    const terrainMat = ctx.terrain?.mesh.material;
+    if (terrainMat instanceof THREE.MeshStandardMaterial) {
+      terrainMat.color.set(theme === 'dark' ? 0x8f959d : 0xffffff);
+    }
   }, [theme]);
+
+  // Swap the open-source terrain preset without rebuilding the robot scene.
+  useEffect(() => {
+    const ctx = threeRef.current;
+    if (!ctx || ctx.terrainId === terrain.id) return;
+    if (ctx.terrain) {
+      ctx.scene.remove(ctx.terrain.mesh);
+      ctx.terrain.dispose();
+    }
+    const built = buildTerrain(terrain.id, theme === 'dark');
+    built.mesh.visible = terrain.id !== 'flat';
+    ctx.terrain = built;
+    ctx.terrainId = terrain.id;
+    ctx.scene.add(built.mesh);
+    ctx.grid.visible = terrain.id === 'flat';
+    ctx.ground.visible = terrain.id === 'flat';
+
+    // The trail follows the same surface lift as the robot.
+    if (ctx.trailLine) {
+      ctx.worldRoot.remove(ctx.trailLine);
+      ctx.trailGeo?.dispose();
+      (ctx.trailLine.material as THREE.Material).dispose();
+      ctx.trailLine = null;
+      ctx.trailGeo = null;
+    }
+    const traj = playRef.current.trajectory;
+    if (traj && traj.numFrames > 1) {
+      const { line, geo } = makeTrail(traj, terrain.id);
+      line.visible = playRef.current.showTrail;
+      ctx.worldRoot.add(line);
+      ctx.trailLine = line;
+      ctx.trailGeo = geo;
+    }
+  }, [terrain.id]);
 
   // Keyboard shortcuts: Space play/pause, Left/Right step
   useEffect(() => {
@@ -680,6 +746,19 @@ export function TrajectoryPlayer({
               className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <RotateCcw className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTerrainIdx((i) => (i + 1) % TERRAIN_PRESETS.length)}
+              title={`${tr.terrain}: ${lang === 'zh' ? terrain.label_zh : terrain.label} · ${terrain.source}`}
+              aria-label={`${tr.terrain}: ${lang === 'zh' ? terrain.label_zh : terrain.label}`}
+              className="flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <Mountain className="h-4 w-4" />
+              <span className="hidden max-w-24 truncate text-[11px] font-medium sm:inline">
+                {lang === 'zh' ? terrain.label_zh : terrain.label}
+              </span>
             </button>
           </div>
         </div>

@@ -23,7 +23,7 @@ export interface RobotRig {
   rootBodyNode: THREE.Group;
   bodyNodes: THREE.Group[];
   hinges: HingeHandle[];
-  applyFrame: (traj: LoadedTrajectory, frameIndex: number, offsetX?: number) => void;
+  applyFrame: (traj: LoadedTrajectory, frameIndex: number, offsetX?: number, offsetZ?: number) => void;
   applyRawPose: (
     rootPos: [number, number, number],
     rootQuatWxyz: [number, number, number, number],
@@ -226,7 +226,7 @@ export async function buildRobotRig(
     }
   };
 
-  const applyFrame = (traj: LoadedTrajectory, frameIndex: number, offsetX = 0) => {
+  const applyFrame = (traj: LoadedTrajectory, frameIndex: number, offsetX = 0, offsetZ = 0) => {
     const f = Math.max(0, Math.min(traj.numFrames - 1, frameIndex));
     const pOff = f * 3;
     const qOff = f * 4;
@@ -234,7 +234,7 @@ export async function buildRobotRig(
     rootNode.position.set(
       traj.rootPosW[pOff] + offsetX,
       traj.rootPosW[pOff + 1],
-      traj.rootPosW[pOff + 2]
+      traj.rootPosW[pOff + 2] + offsetZ
     );
     rootNode.quaternion.set(
       traj.rootQuatW[qOff + 1],

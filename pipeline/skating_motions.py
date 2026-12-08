@@ -1,9 +1,9 @@
 """Skating-inspired procedural motions for the TRON 1 wheel-legged biped.
 
 The WF_TRON1A has two driven wheels, so roller/ice-skating metaphors map
-naturally: glide on both wheels, carve S-turns, pirouette on one leg, and
-arabesque on one wheel.  Each frame is checked with MuJoCo forward kinematics
-so the support wheel stays on the floor and no collision geom penetrates it.
+naturally: glide on both wheels, carve S-turns, or glide on one wheel in an
+arabesque. Each frame is placed on the floor using MuJoCo forward kinematics.
+Stance-aware pirouettes and low glides are generated in stance_motions.py.
 """
 
 from __future__ import annotations
@@ -64,16 +64,6 @@ def _mode_pose(
     shift = math.sin(phase) * ramp
     hip_l, knee_l = 0.50 + 0.08 * shift, 0.96 + 0.10 * abs(shift)
     hip_r, knee_r = -0.50 + 0.08 * shift, -0.96 - 0.10 * abs(shift)
-  elif mode == "spin":
-    # Two full turns, smooth start/stop, support on the left wheel.
-    u = t / duration
-    yaw = 4.0 * math.pi * _smoothstep(u)
-    roll = pitch = 0.0
-    v = 0.0
-    lift = ramp
-    hip_l, knee_l = 0.30, 0.70
-    hip_r = -0.20 - 0.15 * lift
-    knee_r = -1.40 * lift - 0.10
   elif mode == "arabesque":
     v = 1.6 * ramp
     yaw = roll = 0.0
@@ -156,8 +146,6 @@ def _build_skating(
     elif mode == "crossover":
       q[idx["abad_L_Joint"]] = 0.12 * math.sin(2.0 * math.pi * 0.75 * t) * ramp
       q[idx["abad_R_Joint"]] = -0.12 * math.sin(2.0 * math.pi * 0.75 * t) * ramp
-    elif mode == "spin":
-      q[idx["abad_R_Joint"]] = -0.18 * ramp
     elif mode == "arabesque":
       q[idx["abad_R_Joint"]] = -0.22 * ramp
     q[idx["wheel_L_Joint"]] = wheel_l
@@ -212,7 +200,6 @@ def build_wf_skating_motions(
   specs = [
     ("glide", 3.0, "Skate Glide", "平滑滑行", "Smooth two-wheel acceleration and glide with a forward skating lean.", "双轮平滑加速滑行，身体前倾，保持稳定滑行姿态。", "easy"),
     ("slalom", 4.0, "Slalom Carve", "蛇形绕桩", "S-curve carving with lateral weight shift and body roll.", "左右蛇形压弯，重心侧移并配合身体侧倾。", "medium"),
-    ("spin", 3.0, "Figure Spin", "原地旋转", "Two-turn one-wheel figure-skating spin with the free leg lifted.", "单轮支撑、自由腿抬起的原地两圈花样旋转。", "hard"),
     ("arabesque", 3.5, "Arabesque Glide", "燕式平衡", "Forward glide on one wheel with the other leg extended back in arabesque.", "单轮前滑，另一腿向后上方伸展的燕式平衡。", "hard"),
     ("crossover", 4.0, "Crossover Steps", "交叉压步", "Alternating crossover pushes along an S-curve with body roll.", "沿 S 形路线交替抬腿交叉压步，配合身体侧倾。", "medium"),
   ]
@@ -229,8 +216,8 @@ SKATING_SCHEMA_ENTRY = {
   "variants": [
     {"id": "glide", "label": "Glide", "label_zh": "平滑滑行"},
     {"id": "slalom", "label": "Slalom Carve", "label_zh": "蛇形绕桩"},
-    {"id": "spin", "label": "Figure Spin", "label_zh": "原地旋转"},
     {"id": "arabesque", "label": "Arabesque Glide", "label_zh": "燕式平衡"},
     {"id": "crossover", "label": "Crossover Steps", "label_zh": "交叉压步"},
+    {"id": "crouch_glide", "label": "Low Crouch Glide", "label_zh": "低姿滑行"},
   ],
 }
