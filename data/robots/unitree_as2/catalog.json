@@ -1,0 +1,4220 @@
+{
+  "robot_id": "unitree_as2",
+  "composer_schema": {
+    "start_poses": [
+      {
+        "id": "Q",
+        "label": "Reference four-leg stance",
+        "label_zh": "参考四足站姿"
+      },
+      {
+        "id": "H",
+        "label": "Reference rear-leg stand",
+        "label_zh": "参考后足直立"
+      },
+      {
+        "id": "F",
+        "label": "Reference front-leg stand",
+        "label_zh": "参考前足倒立"
+      },
+      {
+        "id": "stand",
+        "label": "Quadruped Stand",
+        "label_zh": "四足站立"
+      }
+    ],
+    "end_poses": [
+      {
+        "id": "Q",
+        "label": "Reference four-leg stance",
+        "label_zh": "参考四足站姿"
+      },
+      {
+        "id": "H",
+        "label": "Reference rear-leg stand",
+        "label_zh": "参考后足直立"
+      },
+      {
+        "id": "F",
+        "label": "Reference front-leg stand",
+        "label_zh": "参考前足倒立"
+      },
+      {
+        "id": "stand",
+        "label": "Quadruped Stand",
+        "label_zh": "四足站立"
+      },
+      {
+        "id": "rear_stand",
+        "label": "Rear-Leg Stand",
+        "label_zh": "后足直立"
+      }
+    ],
+    "motions": [
+      {
+        "id": "flip",
+        "label": "360° Flip",
+        "label_zh": "空翻特技",
+        "variants": [
+          {
+            "id": "backward",
+            "label": "360° Backflip",
+            "label_zh": "360° 后空翻"
+          },
+          {
+            "id": "forward",
+            "label": "360° Frontflip",
+            "label_zh": "360° 前空翻"
+          },
+          {
+            "id": "side",
+            "label": "360° Sideflip",
+            "label_zh": "360° 侧空翻"
+          },
+          {
+            "id": "back_1turn",
+            "label": "Backward · standard",
+            "label_zh": "后翻 · 标准"
+          },
+          {
+            "id": "back_2turn",
+            "label": "Backward · extra turn",
+            "label_zh": "后翻 · 加一圈"
+          },
+          {
+            "id": "front_1turn",
+            "label": "Forward · standard",
+            "label_zh": "前翻 · 标准"
+          },
+          {
+            "id": "front_2turn",
+            "label": "Forward · extra turn",
+            "label_zh": "前翻 · 加一圈"
+          }
+        ]
+      },
+      {
+        "id": "jump",
+        "label": "Jump",
+        "label_zh": "原地跳跃",
+        "variants": [
+          {
+            "id": "yaw0",
+            "label": "0° heading",
+            "label_zh": "0° 朝向"
+          },
+          {
+            "id": "yaw180",
+            "label": "180° turn",
+            "label_zh": "转体 180°"
+          },
+          {
+            "id": "yaw360",
+            "label": "360° turn",
+            "label_zh": "转体 360°"
+          }
+        ]
+      },
+      {
+        "id": "roll",
+        "label": "Side Flip",
+        "label_zh": "侧向空翻",
+        "variants": [
+          {
+            "id": "left",
+            "label": "Left side flip",
+            "label_zh": "左侧翻"
+          },
+          {
+            "id": "right",
+            "label": "Right side flip",
+            "label_zh": "右侧翻"
+          }
+        ]
+      },
+      {
+        "id": "twist",
+        "label": "Twisting Flip",
+        "label_zh": "空翻加转体",
+        "variants": [
+          {
+            "id": "back",
+            "label": "Backflip + 180° twist",
+            "label_zh": "后空翻 + 转体 180°"
+          },
+          {
+            "id": "front",
+            "label": "Frontflip + 180° twist",
+            "label_zh": "前空翻 + 转体 180°"
+          }
+        ]
+      },
+      {
+        "id": "transition",
+        "label": "Pose Transition",
+        "label_zh": "姿态过渡",
+        "variants": [
+          {
+            "id": "standard",
+            "label": "Direct transition",
+            "label_zh": "直接姿态切换"
+          }
+        ]
+      },
+      {
+        "id": "trot",
+        "label": "Trot Gait",
+        "label_zh": "小跑步态",
+        "variants": [
+          {
+            "id": "forward",
+            "label": "Forward Trot",
+            "label_zh": "小跑前进"
+          }
+        ]
+      },
+      {
+        "id": "bow",
+        "label": "Play Bow",
+        "label_zh": "鞠躬互动",
+        "variants": [
+          {
+            "id": "play",
+            "label": "Friendly Bow",
+            "label_zh": "前俯鞠躬"
+          }
+        ]
+      },
+      {
+        "id": "crouch",
+        "label": "Crouch Cycle",
+        "label_zh": "伏地蹲起",
+        "variants": [
+          {
+            "id": "cycle",
+            "label": "Crouch & Stand",
+            "label_zh": "伏地蹲起"
+          }
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "unitree_as2_Q2Q_jump_yaw0",
+      "title": "Reference four-leg stance → Reference four-leg stance · Jump",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 原地跳跃",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.35 s flight → jump with 0° heading change → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.35 s → 原地跳跃并转体 0° → 参考四足站姿。",
+      "category": "jump",
+      "category_zh": "跳跃动作",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "jump"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_as2_Q2Q_jump_yaw0.npz",
+      "file_size_kb": 5.2,
+      "frames": 92,
+      "fps": 50.0,
+      "duration_s": 1.82,
+      "flight_time_s": 0.35,
+      "max_root_z": 0.4282,
+      "min_root_z": 0.1798,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 29,
+          "label": "Crouch",
+          "label_zh": "下蹲"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 41,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 42,
+          "end_frame": 59,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 60,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 79,
+          "label": "Settling",
+          "label_zh": "站稳"
+        },
+        {
+          "start_frame": 80,
+          "end_frame": 91,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        30,
+        42,
+        60,
+        61,
+        80,
+        91
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "jump",
+        "variant": "yaw0",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_jump",
+        "start": "Q",
+        "end": "Q",
+        "action": "jump",
+        "direction": null,
+        "angle": null,
+        "yaw": 0.0,
+        "winding": null,
+        "flight_s": 0.35
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_backflip_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Backflip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.36 s flight → 360° backward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.36 s → 360° 后空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_backflip_360.npz",
+      "file_size_kb": 7.1,
+      "frames": 122,
+      "fps": 50.0,
+      "duration_s": 2.42,
+      "flight_time_s": 0.362,
+      "max_root_z": 0.6739,
+      "min_root_z": 0.2797,
+      "net_pitch_deg": -360.0,
+      "peak_pitch_deg": 360.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 47,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 65,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 95,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 96,
+          "end_frame": 109,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 110,
+          "end_frame": 121,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        48,
+        66,
+        96,
+        110,
+        121
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "back_1turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -360.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_back360",
+        "start": "Q",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 360,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.362
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_backflip_720",
+      "title": "Reference four-leg stance → Reference four-leg stance · 720° Backflip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 720° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.56 s flight → 720° backward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.56 s → 720° 后空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_backflip_720.npz",
+      "file_size_kb": 7.5,
+      "frames": 124,
+      "fps": 50.0,
+      "duration_s": 2.46,
+      "flight_time_s": 0.558,
+      "max_root_z": 0.8242,
+      "min_root_z": 0.1606,
+      "net_pitch_deg": -720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 42,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 43,
+          "end_frame": 70,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 71,
+          "end_frame": 85,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 86,
+          "end_frame": 111,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 112,
+          "end_frame": 123,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        43,
+        71,
+        86,
+        112,
+        123
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_back720",
+        "start": "Q",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.558
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_frontflip_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Frontflip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.36 s flight → 360° forward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.36 s → 360° 前空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_frontflip_360.npz",
+      "file_size_kb": 8.8,
+      "frames": 144,
+      "fps": 50.0,
+      "duration_s": 2.86,
+      "flight_time_s": 0.36,
+      "max_root_z": 0.6048,
+      "min_root_z": 0.2299,
+      "net_pitch_deg": 360.0,
+      "peak_pitch_deg": 360.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 59,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 77,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 78,
+          "end_frame": 107,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 108,
+          "end_frame": 131,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 132,
+          "end_frame": 143,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        60,
+        78,
+        108,
+        132,
+        143
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "front_1turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 360.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_front360",
+        "start": "Q",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 360,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.36
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_frontflip_720",
+      "title": "Reference four-leg stance → Reference four-leg stance · 720° Frontflip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 720° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.55 s flight → 720° forward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.55 s → 720° 前空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_frontflip_720.npz",
+      "file_size_kb": 5.8,
+      "frames": 82,
+      "fps": 50.0,
+      "duration_s": 1.62,
+      "flight_time_s": 0.548,
+      "max_root_z": 0.7754,
+      "min_root_z": 0.224,
+      "net_pitch_deg": 720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 20,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 21,
+          "end_frame": 28,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 55,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 56,
+          "end_frame": 59,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 69,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 70,
+          "end_frame": 81,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        21,
+        29,
+        56,
+        60,
+        70,
+        81
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_front720",
+        "start": "Q",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.548
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_sideflip_left_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Left Side Flip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 左侧翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.47 s flight → 360° left side flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.47 s → 360° 左侧空翻 → 参考四足站姿。",
+      "category": "roll",
+      "category_zh": "侧空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "roll"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_sideflip_left_360.npz",
+      "file_size_kb": 8.5,
+      "frames": 103,
+      "fps": 50.0,
+      "duration_s": 2.04,
+      "flight_time_s": 0.465,
+      "max_root_z": 0.5947,
+      "min_root_z": 0.2021,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 36,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 37,
+          "end_frame": 59,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 64,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 65,
+          "end_frame": 90,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 91,
+          "end_frame": 102,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        37,
+        60,
+        65,
+        91,
+        102
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "roll",
+        "variant": "left",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 360.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_left360",
+        "start": "Q",
+        "end": "Q",
+        "action": "roll",
+        "direction": "left",
+        "angle": 360,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.465
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_sideflip_right_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Right Side Flip",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 右侧翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.47 s flight → 360° right side flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.47 s → 360° 右侧空翻 → 参考四足站姿。",
+      "category": "roll",
+      "category_zh": "侧空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "roll"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_sideflip_right_360.npz",
+      "file_size_kb": 8.5,
+      "frames": 103,
+      "fps": 50.0,
+      "duration_s": 2.04,
+      "flight_time_s": 0.465,
+      "max_root_z": 0.5926,
+      "min_root_z": 0.2021,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 36,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 37,
+          "end_frame": 59,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 64,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 65,
+          "end_frame": 90,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 91,
+          "end_frame": 102,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        37,
+        60,
+        65,
+        91,
+        102
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "roll",
+        "variant": "right",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": -360.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_right360",
+        "start": "Q",
+        "end": "Q",
+        "action": "roll",
+        "direction": "right",
+        "angle": 360,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.465
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_backflip_twist_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Backflip + 180° Twist",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 后空翻 + 转体 180°",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.47 s flight → 360° backward flip + 180° twist → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.47 s → 360° 后空翻 + 转体 180° → 参考四足站姿。",
+      "category": "twist",
+      "category_zh": "转体空翻",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "twist"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_backflip_twist_360.npz",
+      "file_size_kb": 10.7,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.467,
+      "max_root_z": 0.7774,
+      "min_root_z": 0.2921,
+      "net_pitch_deg": -360.0,
+      "peak_pitch_deg": 360.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 50,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 51,
+          "end_frame": 74,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 75,
+          "end_frame": 92,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 93,
+          "end_frame": 118,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 119,
+          "end_frame": 130,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        51,
+        75,
+        93,
+        119,
+        130
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "twist",
+        "variant": "back",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -360.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": -180.0,
+        "net_yaw_deg": 180.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_back360_twist180_approx",
+        "start": "Q",
+        "end": "Q",
+        "action": "twist",
+        "direction": "back",
+        "angle": 360,
+        "yaw": 180.0,
+        "winding": 0,
+        "flight_s": 0.467
+      }
+    },
+    {
+      "id": "unitree_as2_Q2Q_frontflip_twist_360",
+      "title": "Reference four-leg stance → Reference four-leg stance · 360° Frontflip + 180° Twist",
+      "title_zh": "参考四足站姿 → 参考四足站姿 · 360° 前空翻 + 转体 180°",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.45 s flight → 360° forward flip + 180° twist → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.45 s → 360° 前空翻 + 转体 180° → 参考四足站姿。",
+      "category": "twist",
+      "category_zh": "转体空翻",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "twist"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2Q_frontflip_twist_360.npz",
+      "file_size_kb": 12.3,
+      "frames": 154,
+      "fps": 50.0,
+      "duration_s": 3.06,
+      "flight_time_s": 0.45,
+      "max_root_z": 0.6658,
+      "min_root_z": 0.2327,
+      "net_pitch_deg": 360.0,
+      "peak_pitch_deg": 360.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 62,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 63,
+          "end_frame": 85,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 86,
+          "end_frame": 115,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 116,
+          "end_frame": 141,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 142,
+          "end_frame": 153,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        63,
+        86,
+        116,
+        142,
+        153
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "twist",
+        "variant": "front",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 360.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": -180.0,
+        "net_yaw_deg": 180.0
+      },
+      "reference_meta": {
+        "motion": "Q2Q_front360_twist180_approx",
+        "start": "Q",
+        "end": "Q",
+        "action": "twist",
+        "direction": "front",
+        "angle": 360,
+        "yaw": 180.0,
+        "winding": 0,
+        "flight_s": 0.45
+      }
+    },
+    {
+      "id": "unitree_as2_Q2H_transition",
+      "title": "Reference four-leg stance → Reference rear-leg stand · Pose Transition",
+      "title_zh": "参考四足站姿 → 参考后足直立 · 姿态过渡",
+      "summary": "Open-source trajectory reproduction: smooth reference four-leg stance → reference rear-leg stand transition.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 参考后足直立 平滑姿态过渡。",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "none"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_Q2H_transition.npz",
+      "file_size_kb": 5.6,
+      "frames": 114,
+      "fps": 50.0,
+      "duration_s": 2.26,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.5716,
+      "min_root_z": 0.2923,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 28,
+          "label": "Crouch",
+          "label_zh": "下蹲"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 101,
+          "label": "Pivot",
+          "label_zh": "支撑转动"
+        },
+        {
+          "start_frame": 102,
+          "end_frame": 113,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        29,
+        102,
+        113
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2H",
+        "start": "Q",
+        "end": "H",
+        "action": "none",
+        "direction": null,
+        "angle": null,
+        "yaw": null,
+        "winding": null,
+        "flight_s": 0
+      }
+    },
+    {
+      "id": "unitree_as2_Q2H_jump_yaw0",
+      "title": "Reference four-leg stance → Reference rear-leg stand · Jump",
+      "title_zh": "参考四足站姿 → 参考后足直立 · 原地跳跃",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.35 s flight → jump with 0° heading change → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.35 s → 原地跳跃并转体 0° → 参考后足直立。",
+      "category": "jump",
+      "category_zh": "跳跃动作",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "jump"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_as2_Q2H_jump_yaw0.npz",
+      "file_size_kb": 8.8,
+      "frames": 114,
+      "fps": 50.0,
+      "duration_s": 2.26,
+      "flight_time_s": 0.35,
+      "max_root_z": 0.5708,
+      "min_root_z": 0.1017,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Crouch",
+          "label_zh": "下蹲"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 47,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 65,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 101,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 102,
+          "end_frame": 113,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        48,
+        66,
+        102,
+        113
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "jump",
+        "variant": "yaw0",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2H_jump",
+        "start": "Q",
+        "end": "H",
+        "action": "jump",
+        "direction": null,
+        "angle": null,
+        "yaw": 0.0,
+        "winding": null,
+        "flight_s": 0.35
+      }
+    },
+    {
+      "id": "unitree_as2_Q2H_backflip_450",
+      "title": "Reference four-leg stance → Reference rear-leg stand · 450° Backflip",
+      "title_zh": "参考四足站姿 → 参考后足直立 · 450° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.43 s flight → 450° backward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.43 s → 450° 后空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2H_backflip_450.npz",
+      "file_size_kb": 9.0,
+      "frames": 142,
+      "fps": 50.0,
+      "duration_s": 2.82,
+      "flight_time_s": 0.429,
+      "max_root_z": 0.7084,
+      "min_root_z": 0.2241,
+      "net_pitch_deg": -450.0,
+      "peak_pitch_deg": 450.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 58,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 59,
+          "end_frame": 79,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 80,
+          "end_frame": 129,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 130,
+          "end_frame": 141,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        59,
+        80,
+        130,
+        141
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "back_1turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -450.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2H_back450",
+        "start": "Q",
+        "end": "H",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 450,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.429
+      }
+    },
+    {
+      "id": "unitree_as2_Q2H_backflip_810",
+      "title": "Reference four-leg stance → Reference rear-leg stand · 810° Backflip",
+      "title_zh": "参考四足站姿 → 参考后足直立 · 810° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.56 s flight → 810° backward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.56 s → 810° 后空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2H_backflip_810.npz",
+      "file_size_kb": 7.3,
+      "frames": 100,
+      "fps": 50.0,
+      "duration_s": 1.98,
+      "flight_time_s": 0.56,
+      "max_root_z": 0.8891,
+      "min_root_z": 0.1675,
+      "net_pitch_deg": -810.0,
+      "peak_pitch_deg": 810.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 18,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 19,
+          "end_frame": 19,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 20,
+          "end_frame": 21,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 22,
+          "end_frame": 29,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 31,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 38,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 39,
+          "end_frame": 66,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 67,
+          "end_frame": 68,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 69,
+          "end_frame": 70,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 71,
+          "end_frame": 72,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 73,
+          "end_frame": 73,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 74,
+          "end_frame": 75,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 76,
+          "end_frame": 80,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 81,
+          "end_frame": 84,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 85,
+          "end_frame": 87,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 88,
+          "end_frame": 99,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        19,
+        20,
+        22,
+        30,
+        32,
+        33,
+        39,
+        67,
+        69,
+        71,
+        73,
+        74,
+        76,
+        81,
+        85,
+        88,
+        99
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -810.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2H_back810",
+        "start": "Q",
+        "end": "H",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 810,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.56
+      }
+    },
+    {
+      "id": "unitree_as2_Q2H_frontflip_630",
+      "title": "Reference four-leg stance → Reference rear-leg stand · 630° Frontflip",
+      "title_zh": "参考四足站姿 → 参考后足直立 · 630° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.51 s flight → 630° forward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.51 s → 630° 前空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2H_frontflip_630.npz",
+      "file_size_kb": 6.8,
+      "frames": 97,
+      "fps": 50.0,
+      "duration_s": 1.92,
+      "flight_time_s": 0.513,
+      "max_root_z": 0.7612,
+      "min_root_z": 0.1024,
+      "net_pitch_deg": 630.0,
+      "peak_pitch_deg": 630.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 39,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 40,
+          "end_frame": 65,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 84,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 85,
+          "end_frame": 96,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        40,
+        66,
+        85,
+        96
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 630.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2H_front630",
+        "start": "Q",
+        "end": "H",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 630,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.513
+      }
+    },
+    {
+      "id": "unitree_as2_H2Q_transition",
+      "title": "Reference rear-leg stand → Reference four-leg stance · Pose Transition",
+      "title_zh": "参考后足直立 → 参考四足站姿 · 姿态过渡",
+      "summary": "Open-source trajectory reproduction: smooth reference rear-leg stand → reference four-leg stance transition.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 参考四足站姿 平滑姿态过渡。",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "none"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_H2Q_transition.npz",
+      "file_size_kb": 4.5,
+      "frames": 78,
+      "fps": 50.0,
+      "duration_s": 1.54,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.5648,
+      "min_root_z": 0.2922,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 51,
+          "label": "Pivot",
+          "label_zh": "支撑转动"
+        },
+        {
+          "start_frame": 52,
+          "end_frame": 65,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 77,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        52,
+        66,
+        77
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": -0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2Q",
+        "start": "H",
+        "end": "Q",
+        "action": "none",
+        "direction": null,
+        "angle": null,
+        "yaw": null,
+        "winding": null,
+        "flight_s": 0
+      }
+    },
+    {
+      "id": "unitree_as2_H2Q_backflip_270",
+      "title": "Reference rear-leg stand → Reference four-leg stance · 270° Backflip",
+      "title_zh": "参考后足直立 → 参考四足站姿 · 270° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.37 s flight → 270° backward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.37 s → 270° 后空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2Q_backflip_270.npz",
+      "file_size_kb": 5.7,
+      "frames": 86,
+      "fps": 50.0,
+      "duration_s": 1.7,
+      "flight_time_s": 0.371,
+      "max_root_z": 0.5866,
+      "min_root_z": 0.2615,
+      "net_pitch_deg": -270.0,
+      "peak_pitch_deg": 270.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 12,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 13,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 32,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 51,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 52,
+          "end_frame": 60,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 73,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 74,
+          "end_frame": 85,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        13,
+        27,
+        33,
+        52,
+        61,
+        74,
+        85
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "back_1turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -270.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2Q_back270",
+        "start": "H",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 270,
+        "yaw": null,
+        "winding": 0,
+        "flight_s": 0.371
+      }
+    },
+    {
+      "id": "unitree_as2_H2Q_backflip_630",
+      "title": "Reference rear-leg stand → Reference four-leg stance · 630° Backflip",
+      "title_zh": "参考后足直立 → 参考四足站姿 · 630° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.50 s flight → 630° backward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.50 s → 630° 后空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2Q_backflip_630.npz",
+      "file_size_kb": 6.9,
+      "frames": 100,
+      "fps": 50.0,
+      "duration_s": 1.98,
+      "flight_time_s": 0.497,
+      "max_root_z": 0.7145,
+      "min_root_z": 0.258,
+      "net_pitch_deg": -630.0,
+      "peak_pitch_deg": 630.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 31,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 56,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 57,
+          "end_frame": 63,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 64,
+          "end_frame": 87,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 88,
+          "end_frame": 99,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        32,
+        57,
+        64,
+        88,
+        99
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -630.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": -0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2Q_back630",
+        "start": "H",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 630,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.497
+      }
+    },
+    {
+      "id": "unitree_as2_Q2F_transition",
+      "title": "Reference four-leg stance → Reference front-leg stand · Pose Transition",
+      "title_zh": "参考四足站姿 → 参考前足倒立 · 姿态过渡",
+      "summary": "Open-source trajectory reproduction: smooth reference four-leg stance → reference front-leg stand transition.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 参考前足倒立 平滑姿态过渡。",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "none"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_Q2F_transition.npz",
+      "file_size_kb": 5.7,
+      "frames": 114,
+      "fps": 50.0,
+      "duration_s": 2.26,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.4758,
+      "min_root_z": 0.292,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 28,
+          "label": "Crouch",
+          "label_zh": "下蹲"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 101,
+          "label": "Pivot",
+          "label_zh": "支撑转动"
+        },
+        {
+          "start_frame": 102,
+          "end_frame": 113,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        29,
+        102,
+        113
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": -0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2F",
+        "start": "Q",
+        "end": "F",
+        "action": "none",
+        "direction": null,
+        "angle": null,
+        "yaw": null,
+        "winding": null,
+        "flight_s": 0
+      }
+    },
+    {
+      "id": "unitree_as2_Q2F_backflip_630",
+      "title": "Reference four-leg stance → Reference front-leg stand · 630° Backflip",
+      "title_zh": "参考四足站姿 → 参考前足倒立 · 630° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.56 s flight → 630° backward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.56 s → 630° 后空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2F_backflip_630.npz",
+      "file_size_kb": 6.3,
+      "frames": 87,
+      "fps": 50.0,
+      "duration_s": 1.72,
+      "flight_time_s": 0.56,
+      "max_root_z": 0.8059,
+      "min_root_z": 0.1218,
+      "net_pitch_deg": -630.0,
+      "peak_pitch_deg": 630.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 32,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 60,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 74,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 75,
+          "end_frame": 86,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        33,
+        61,
+        75,
+        86
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -630.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": -0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2F_back630",
+        "start": "Q",
+        "end": "F",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 630,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.56
+      }
+    },
+    {
+      "id": "unitree_as2_Q2F_frontflip_810",
+      "title": "Reference four-leg stance → Reference front-leg stand · 810° Frontflip",
+      "title_zh": "参考四足站姿 → 参考前足倒立 · 810° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference four-leg stance → push-off → 0.50 s flight → 810° forward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考四足站姿 → 蹬地起跳 → 腾空 0.50 s → 810° 前空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_Q2F_frontflip_810.npz",
+      "file_size_kb": 7.6,
+      "frames": 115,
+      "fps": 50.0,
+      "duration_s": 2.28,
+      "flight_time_s": 0.504,
+      "max_root_z": 0.6312,
+      "min_root_z": 0.1112,
+      "net_pitch_deg": 810.0,
+      "peak_pitch_deg": 810.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 33,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 34,
+          "end_frame": 39,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 40,
+          "end_frame": 65,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 102,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 103,
+          "end_frame": 114,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        34,
+        40,
+        66,
+        103,
+        114
+      ],
+      "composer": {
+        "start": "Q",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 810.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 90.0,
+        "end_roll_deg": -0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "Q2F_front810",
+        "start": "Q",
+        "end": "F",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 810,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.504
+      }
+    },
+    {
+      "id": "unitree_as2_F2Q_transition",
+      "title": "Reference front-leg stand → Reference four-leg stance · Pose Transition",
+      "title_zh": "参考前足倒立 → 参考四足站姿 · 姿态过渡",
+      "summary": "Open-source trajectory reproduction: smooth reference front-leg stand → reference four-leg stance transition.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 参考四足站姿 平滑姿态过渡。",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "none"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_F2Q_transition.npz",
+      "file_size_kb": 6.0,
+      "frames": 115,
+      "fps": 50.0,
+      "duration_s": 2.28,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6069,
+      "min_root_z": 0.2923,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 12,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 13,
+          "end_frame": 81,
+          "label": "Pivot",
+          "label_zh": "支撑转动"
+        },
+        {
+          "start_frame": 82,
+          "end_frame": 102,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 103,
+          "end_frame": 114,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        13,
+        82,
+        103,
+        114
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "transition",
+        "variant": "standard",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 0.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2Q",
+        "start": "F",
+        "end": "Q",
+        "action": "none",
+        "direction": null,
+        "angle": null,
+        "yaw": null,
+        "winding": null,
+        "flight_s": 0
+      }
+    },
+    {
+      "id": "unitree_as2_F2Q_backflip_810",
+      "title": "Reference front-leg stand → Reference four-leg stance · 810° Backflip",
+      "title_zh": "参考前足倒立 → 参考四足站姿 · 810° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.53 s flight → 810° backward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.53 s → 810° 后空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2Q_backflip_810.npz",
+      "file_size_kb": 7.7,
+      "frames": 113,
+      "fps": 50.0,
+      "duration_s": 2.24,
+      "flight_time_s": 0.525,
+      "max_root_z": 0.7693,
+      "min_root_z": 0.2607,
+      "net_pitch_deg": -810.0,
+      "peak_pitch_deg": 810.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 33,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 34,
+          "end_frame": 39,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 40,
+          "end_frame": 66,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 67,
+          "end_frame": 74,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 75,
+          "end_frame": 100,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 101,
+          "end_frame": 112,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        34,
+        40,
+        67,
+        75,
+        101,
+        112
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -810.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2Q_back810",
+        "start": "F",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 810,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.525
+      }
+    },
+    {
+      "id": "unitree_as2_F2Q_frontflip_630",
+      "title": "Reference front-leg stand → Reference four-leg stance · 630° Frontflip",
+      "title_zh": "参考前足倒立 → 参考四足站姿 · 630° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.54 s flight → 630° forward flip → Reference four-leg stance.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.54 s → 630° 前空翻 → 参考四足站姿。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2Q_frontflip_630.npz",
+      "file_size_kb": 6.5,
+      "frames": 92,
+      "fps": 50.0,
+      "duration_s": 1.82,
+      "flight_time_s": 0.538,
+      "max_root_z": 0.7307,
+      "min_root_z": 0.2116,
+      "net_pitch_deg": 630.0,
+      "peak_pitch_deg": 630.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 29,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 56,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 57,
+          "end_frame": 59,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 79,
+          "label": "Landing",
+          "label_zh": "落地"
+        },
+        {
+          "start_frame": 80,
+          "end_frame": 91,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        30,
+        57,
+        60,
+        80,
+        91
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "Q"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 630.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -90.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2Q_front630",
+        "start": "F",
+        "end": "Q",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 630,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.538
+      }
+    },
+    {
+      "id": "unitree_as2_H2F_backflip_540",
+      "title": "Reference rear-leg stand → Reference front-leg stand · 540° Backflip",
+      "title_zh": "参考后足直立 → 参考前足倒立 · 540° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.51 s flight → 540° backward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.51 s → 540° 后空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2F_backflip_540.npz",
+      "file_size_kb": 6.6,
+      "frames": 88,
+      "fps": 50.0,
+      "duration_s": 1.74,
+      "flight_time_s": 0.514,
+      "max_root_z": 0.7693,
+      "min_root_z": 0.3273,
+      "net_pitch_deg": -540.0,
+      "peak_pitch_deg": 540.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 32,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 58,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 59,
+          "end_frame": 75,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 76,
+          "end_frame": 87,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        33,
+        59,
+        76,
+        87
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -540.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": -0.16,
+        "end_roll_deg": 180.0,
+        "end_yaw_deg": 180.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2F_back540",
+        "start": "H",
+        "end": "F",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 540,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.514
+      }
+    },
+    {
+      "id": "unitree_as2_H2F_frontflip_540",
+      "title": "Reference rear-leg stand → Reference front-leg stand · 540° Frontflip",
+      "title_zh": "参考后足直立 → 参考前足倒立 · 540° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.44 s flight → 540° forward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.44 s → 540° 前空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2F_frontflip_540.npz",
+      "file_size_kb": 7.1,
+      "frames": 100,
+      "fps": 50.0,
+      "duration_s": 1.98,
+      "flight_time_s": 0.437,
+      "max_root_z": 0.68,
+      "min_root_z": 0.1776,
+      "net_pitch_deg": 540.0,
+      "peak_pitch_deg": 540.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 32,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 54,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 55,
+          "end_frame": 87,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 88,
+          "end_frame": 99,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        33,
+        55,
+        88,
+        99
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 540.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": -180.0,
+        "end_yaw_deg": 180.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2F_front540",
+        "start": "H",
+        "end": "F",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 540,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.437
+      }
+    },
+    {
+      "id": "unitree_as2_F2H_backflip_540",
+      "title": "Reference front-leg stand → Reference rear-leg stand · 540° Backflip",
+      "title_zh": "参考前足倒立 → 参考后足直立 · 540° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.37 s flight → 540° backward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.37 s → 540° 后空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2H_backflip_540.npz",
+      "file_size_kb": 6.4,
+      "frames": 95,
+      "fps": 50.0,
+      "duration_s": 1.88,
+      "flight_time_s": 0.368,
+      "max_root_z": 0.5491,
+      "min_root_z": 0.1772,
+      "net_pitch_deg": -540.0,
+      "peak_pitch_deg": 540.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 35,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 36,
+          "end_frame": 54,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 55,
+          "end_frame": 82,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 83,
+          "end_frame": 94,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        36,
+        55,
+        83,
+        94
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -540.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 180.0,
+        "end_yaw_deg": 180.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2H_back540",
+        "start": "F",
+        "end": "H",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 540,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.368
+      }
+    },
+    {
+      "id": "unitree_as2_F2H_frontflip_540",
+      "title": "Reference front-leg stand → Reference rear-leg stand · 540° Frontflip",
+      "title_zh": "参考前足倒立 → 参考后足直立 · 540° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.55 s flight → 540° forward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.55 s → 540° 前空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2H_frontflip_540.npz",
+      "file_size_kb": 7.4,
+      "frames": 103,
+      "fps": 50.0,
+      "duration_s": 2.04,
+      "flight_time_s": 0.554,
+      "max_root_z": 0.8445,
+      "min_root_z": 0.3214,
+      "net_pitch_deg": 540.0,
+      "peak_pitch_deg": 540.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 27,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 28,
+          "end_frame": 30,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 31,
+          "end_frame": 57,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 58,
+          "end_frame": 90,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 91,
+          "end_frame": 102,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        28,
+        31,
+        58,
+        91,
+        102
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 540.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": -180.0,
+        "end_yaw_deg": 180.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2H_front540",
+        "start": "F",
+        "end": "H",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 540,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.554
+      }
+    },
+    {
+      "id": "unitree_as2_H2H_backflip_720",
+      "title": "Reference rear-leg stand → Reference rear-leg stand · 720° Backflip",
+      "title_zh": "参考后足直立 → 参考后足直立 · 720° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.56 s flight → 720° backward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.56 s → 720° 后空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2H_backflip_720.npz",
+      "file_size_kb": 7.4,
+      "frames": 95,
+      "fps": 50.0,
+      "duration_s": 1.88,
+      "flight_time_s": 0.56,
+      "max_root_z": 0.7003,
+      "min_root_z": 0.1247,
+      "net_pitch_deg": -720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 27,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 28,
+          "end_frame": 28,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 29,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 30,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 31,
+          "end_frame": 31,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 32,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 60,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 61,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 62,
+          "end_frame": 64,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 65,
+          "end_frame": 65,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 66,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 67,
+          "end_frame": 67,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 68,
+          "end_frame": 68,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 69,
+          "end_frame": 69,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 70,
+          "end_frame": 70,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 71,
+          "end_frame": 71,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 72,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 73,
+          "end_frame": 76,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 77,
+          "end_frame": 77,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 78,
+          "end_frame": 78,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 82,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 83,
+          "end_frame": 94,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        77,
+        78,
+        79,
+        83,
+        94
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.28,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2H_back720",
+        "start": "H",
+        "end": "H",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.56
+      }
+    },
+    {
+      "id": "unitree_as2_H2H_frontflip_720",
+      "title": "Reference rear-leg stand → Reference rear-leg stand · 720° Frontflip",
+      "title_zh": "参考后足直立 → 参考后足直立 · 720° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference rear-leg stand → push-off → 0.56 s flight → 720° forward flip → Reference rear-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考后足直立 → 蹬地起跳 → 腾空 0.56 s → 720° 前空翻 → 参考后足直立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_H2H_frontflip_720.npz",
+      "file_size_kb": 10.4,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.56,
+      "max_root_z": 0.9196,
+      "min_root_z": 0.396,
+      "net_pitch_deg": 720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 60,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 88,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 89,
+          "end_frame": 138,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 139,
+          "end_frame": 150,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        61,
+        89,
+        139,
+        150
+      ],
+      "composer": {
+        "start": "H",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "H"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "H2H_front720",
+        "start": "H",
+        "end": "H",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.56
+      }
+    },
+    {
+      "id": "unitree_as2_F2F_backflip_720",
+      "title": "Reference front-leg stand → Reference front-leg stand · 720° Backflip",
+      "title_zh": "参考前足倒立 → 参考前足倒立 · 720° 后空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.54 s flight → 720° backward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.54 s → 720° 后空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2F_backflip_720.npz",
+      "file_size_kb": 6.2,
+      "frames": 86,
+      "fps": 50.0,
+      "duration_s": 1.7,
+      "flight_time_s": 0.542,
+      "max_root_z": 0.8059,
+      "min_root_z": 0.3269,
+      "net_pitch_deg": -720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 26,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 29,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 57,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 58,
+          "end_frame": 73,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 74,
+          "end_frame": 85,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        27,
+        30,
+        58,
+        74,
+        85
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "back_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2F_back720",
+        "start": "F",
+        "end": "F",
+        "action": "pitch",
+        "direction": "back",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.542
+      }
+    },
+    {
+      "id": "unitree_as2_F2F_frontflip_720",
+      "title": "Reference front-leg stand → Reference front-leg stand · 720° Frontflip",
+      "title_zh": "参考前足倒立 → 参考前足倒立 · 720° 前空翻",
+      "summary": "Open-source trajectory reproduction: Reference front-leg stand → push-off → 0.48 s flight → 720° forward flip → Reference front-leg stand.",
+      "summary_zh": "网络开源轨迹复现：参考前足倒立 → 蹬地起跳 → 腾空 0.48 s → 720° 前空翻 → 参考前足倒立。",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "Open-source trajectory reproduction (retargeted)",
+      "tags": [
+        "open-source",
+        "reference",
+        "quadruped",
+        "pitch"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_F2F_frontflip_720.npz",
+      "file_size_kb": 7.3,
+      "frames": 111,
+      "fps": 50.0,
+      "duration_s": 2.2,
+      "flight_time_s": 0.478,
+      "max_root_z": 0.6312,
+      "min_root_z": 0.2255,
+      "net_pitch_deg": 720.0,
+      "peak_pitch_deg": 720.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 11,
+          "label": "Initial hold",
+          "label_zh": "起始站定"
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 32,
+          "label": "Push-off",
+          "label_zh": "蹬地"
+        },
+        {
+          "start_frame": 33,
+          "end_frame": 35,
+          "label": "Liftoff",
+          "label_zh": "离地"
+        },
+        {
+          "start_frame": 36,
+          "end_frame": 59,
+          "label": "In flight",
+          "label_zh": "腾空"
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 98,
+          "label": "Landing impact",
+          "label_zh": "触地缓冲"
+        },
+        {
+          "start_frame": 99,
+          "end_frame": 110,
+          "label": "Final hold",
+          "label_zh": "结束站定"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        12,
+        33,
+        36,
+        60,
+        99,
+        110
+      ],
+      "composer": {
+        "start": "F",
+        "motion": "flip",
+        "variant": "front_2turn",
+        "end": "F"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 720.0,
+        "cum_roll_deg": 0.0,
+        "end_pitch_deg": 0.0,
+        "end_roll_deg": 0.0,
+        "end_yaw_deg": 0.0,
+        "net_yaw_deg": 0.0
+      },
+      "reference_meta": {
+        "motion": "F2F_front720",
+        "start": "F",
+        "end": "F",
+        "action": "pitch",
+        "direction": "front",
+        "angle": 720,
+        "yaw": null,
+        "winding": 1,
+        "flight_s": 0.478
+      }
+    },
+    {
+      "id": "unitree_as2_backflip_360",
+      "title": "360° Backflip",
+      "title_zh": "360° 原地后空翻",
+      "summary": "Stand → Asymmetric front-rear crouch launch → 360° tucked aerial backflip → Cushioned 4-foot landing",
+      "summary_zh": "四足站立 → 前后腿异步蹬伸起跳 → 空中团身 360° 后空翻 → 四足稳健缓冲着地",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "backflip",
+        "acrobatic",
+        "quadruped",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_backflip_360.npz",
+      "file_size_kb": 19.0,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.82,
+      "max_root_z": 1.172,
+      "min_root_z": 0.21,
+      "net_pitch_deg": -361.5,
+      "peak_pitch_deg": 367.3,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 23,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 28,
+          "label": "Torque push-off (backflip)",
+          "label_zh": "后空翻角动量蹬伸"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 33,
+          "label": "Lift & tuck initiation",
+          "label_zh": "二次推蹬腾空"
+        },
+        {
+          "start_frame": 34,
+          "end_frame": 51,
+          "label": "Mid-air backflip tuck",
+          "label_zh": "空中抱团后空翻"
+        },
+        {
+          "start_frame": 52,
+          "end_frame": 71,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 125,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        51,
+        88,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "backward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -361.1,
+        "cum_roll_deg": -3.3,
+        "end_pitch_deg": -1.6,
+        "end_roll_deg": 0.2
+      }
+    },
+    {
+      "id": "unitree_as2_frontflip_360",
+      "title": "360° Frontflip",
+      "title_zh": "360° 原地前空翻",
+      "summary": "Stand → Rear-leg explosive launch → 360° tucked aerial frontflip → Cushioned 4-foot landing",
+      "summary_zh": "四足站立 → 后腿爆发蹬伸起跳 → 空中团身 360° 前空翻 → 四足稳健缓冲着地",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "frontflip",
+        "acrobatic",
+        "quadruped",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_frontflip_360.npz",
+      "file_size_kb": 19.0,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.38,
+      "max_root_z": 0.481,
+      "min_root_z": 0.215,
+      "net_pitch_deg": 358.9,
+      "peak_pitch_deg": 361.7,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 23,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 28,
+          "label": "Torque push-off (frontflip)",
+          "label_zh": "前空翻角动量蹬伸"
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 30,
+          "label": "Lift & tuck initiation",
+          "label_zh": "二次推蹬腾空"
+        },
+        {
+          "start_frame": 31,
+          "end_frame": 43,
+          "label": "Mid-air frontflip tuck",
+          "label_zh": "空中抱团前空翻"
+        },
+        {
+          "start_frame": 44,
+          "end_frame": 45,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 46,
+          "end_frame": 125,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        19,
+        38,
+        81,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "forward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": 358.9,
+        "cum_roll_deg": 2.5,
+        "end_pitch_deg": -1.1,
+        "end_roll_deg": 0.0
+      }
+    },
+    {
+      "id": "unitree_as2_sideflip_360",
+      "title": "360° Sideflip",
+      "title_zh": "360° 原地侧空翻",
+      "summary": "Stand → Lateral hip-kick takeoff → 360° airborne barrel sideflip → Cushioned 4-foot landing",
+      "summary_zh": "四足站立 → 侧向髋部蹬摆起跳 → 空中 360° 滚转侧空翻 → 四足稳健缓冲着地",
+      "category": "flip",
+      "category_zh": "空翻特技",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "flip",
+        "sideflip",
+        "acrobatic",
+        "quadruped",
+        "mujoco"
+      ],
+      "difficulty": "acrobatic",
+      "file": "motions/unitree_as2_sideflip_360.npz",
+      "file_size_kb": 18.9,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.38,
+      "max_root_z": 0.454,
+      "min_root_z": 0.214,
+      "net_pitch_deg": -2.0,
+      "peak_pitch_deg": 27.5,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 10,
+          "label": "Upright stance",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 23,
+          "label": "Deep crouch preload",
+          "label_zh": "深蹲蓄力"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 27,
+          "label": "Torque push-off (sideflip)",
+          "label_zh": "侧空翻角动量蹬伸"
+        },
+        {
+          "start_frame": 28,
+          "end_frame": 29,
+          "label": "Lift & tuck initiation",
+          "label_zh": "二次推蹬腾空"
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 36,
+          "label": "Mid-air sideflip tuck",
+          "label_zh": "空中抱团侧空翻"
+        },
+        {
+          "start_frame": 37,
+          "end_frame": 41,
+          "label": "Open & spot landing",
+          "label_zh": "展体准备着地"
+        },
+        {
+          "start_frame": 42,
+          "end_frame": 125,
+          "label": "Cushioned landing & stand",
+          "label_zh": "着地缓冲站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        18,
+        36,
+        80,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "flip",
+        "variant": "side",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      },
+      "stats": {
+        "cum_pitch_deg": -38.8,
+        "cum_roll_deg": 352.7,
+        "end_pitch_deg": -1.9,
+        "end_roll_deg": 0.2
+      }
+    },
+    {
+      "id": "unitree_as2_jump_forward",
+      "title": "Forward Leap",
+      "title_zh": "前向跃步",
+      "summary": "Stand -> crouch preload -> forward leap with rear-leg thrust -> stable landing",
+      "summary_zh": "四足站立 → 下蹲蓄力 → 后腿推进前向腾跃 → 稳健落地",
+      "category": "jump",
+      "category_zh": "跳跃",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "quadruped",
+        "jump",
+        "forward",
+        "mujoco"
+      ],
+      "difficulty": "hard",
+      "file": "motions/unitree_as2_jump_forward.npz",
+      "file_size_kb": 18.8,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.44,
+      "max_root_z": 0.567,
+      "min_root_z": 0.179,
+      "net_pitch_deg": -4.7,
+      "peak_pitch_deg": 13.4,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 14,
+          "label": "Stand ready",
+          "label_zh": "四足预备"
+        },
+        {
+          "start_frame": 15,
+          "end_frame": 35,
+          "label": "Load crouch",
+          "label_zh": "下蹲蓄力"
+        },
+        {
+          "start_frame": 36,
+          "end_frame": 60,
+          "label": "Forward leap",
+          "label_zh": "前向腾空跃进"
+        },
+        {
+          "start_frame": 61,
+          "end_frame": 125,
+          "label": "Land & stabilize",
+          "label_zh": "缓冲落稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        25,
+        50,
+        87,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "jump",
+        "variant": "forward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_as2_trot_forward",
+      "title": "Forward Trot Gait",
+      "title_zh": "小跑前进",
+      "summary": "Diagonal pair rhythmic trot locomotion -> smooth deceleration to stand",
+      "summary_zh": "对角小跑步态平稳前行 → 平滑减速回正站立",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "quadruped",
+        "trot",
+        "locomotion",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_trot_forward.npz",
+      "file_size_kb": 19.6,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.298,
+      "min_root_z": 0.244,
+      "net_pitch_deg": -1.0,
+      "peak_pitch_deg": 9.9,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Stand",
+          "label_zh": "静止站立"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 102,
+          "label": "Diagonal trot",
+          "label_zh": "对角小跑前进"
+        },
+        {
+          "start_frame": 103,
+          "end_frame": 130,
+          "label": "Decelerate",
+          "label_zh": "减速站稳"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        7,
+        14,
+        72,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "trot",
+        "variant": "forward",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_as2_play_bow",
+      "title": "Play Bow",
+      "title_zh": "鞠躬互动",
+      "summary": "Lower forelimbs in friendly bow while hind legs stay upright -> return to stand",
+      "summary_zh": "前腿俯身鞠躬致意 → 后腿保持支撑 → 恢复站立",
+      "category": "interaction",
+      "category_zh": "交互动作",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "quadruped",
+        "bow",
+        "interaction",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_play_bow.npz",
+      "file_size_kb": 18.1,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.298,
+      "min_root_z": 0.222,
+      "net_pitch_deg": 2.0,
+      "peak_pitch_deg": 22.6,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Stand",
+          "label_zh": "四足站立"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 68,
+          "label": "Play bow",
+          "label_zh": "前俯鞠躬"
+        },
+        {
+          "start_frame": 69,
+          "end_frame": 120,
+          "label": "Recover",
+          "label_zh": "起身恢复"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "bow",
+        "variant": "play",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_as2_crouch_cycle",
+      "title": "Crouch & Stand Cycle",
+      "title_zh": "伏地蹲起",
+      "summary": "Smooth stand -> low crouch -> hold -> rise back to neutral stance",
+      "summary_zh": "四足站立 → 平滑低姿伏地 → 停顿 → 恢复站立",
+      "category": "transition",
+      "category_zh": "姿态过渡",
+      "source": "MuJoCo Physics",
+      "tags": [
+        "quadruped",
+        "crouch",
+        "transition",
+        "mujoco"
+      ],
+      "difficulty": "easy",
+      "file": "motions/unitree_as2_crouch_cycle.npz",
+      "file_size_kb": 18.0,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.298,
+      "min_root_z": 0.163,
+      "net_pitch_deg": -1.0,
+      "peak_pitch_deg": 1.2,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 13,
+          "label": "Stand",
+          "label_zh": "四足站立"
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 68,
+          "label": "Low crouch",
+          "label_zh": "低姿伏地"
+        },
+        {
+          "start_frame": 69,
+          "end_frame": 120,
+          "label": "Stand up",
+          "label_zh": "起身站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "crouch",
+        "variant": "cycle",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    }
+  ]
+}
