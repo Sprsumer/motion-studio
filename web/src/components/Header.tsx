@@ -1,6 +1,7 @@
 import { Check, Layers, Moon, SlidersHorizontal, Sun, Upload } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getRobotCardMeta, groupRobotsByCompany } from '../engine/companies';
+import { DATA_BASE } from '../engine/paths';
 import { getRobotThumbnail } from '../engine/robotThumbnail';
 import type { Lang, RobotSummary, Theme, ViewMode } from '../engine/types';
 import { t } from '../i18n/dict';
@@ -26,7 +27,7 @@ function RobotThumbImg({
   thumbnail?: string;
   alt: string;
 }) {
-  const staticUrl = thumbnail ? `/data/robots/${robotId}/${thumbnail}` : null;
+  const staticUrl = thumbnail ? `${DATA_BASE}/robots/${robotId}/${thumbnail}` : null;
   const [src, setSrc] = useState<string | null>(staticUrl);
   const [failedStatic, setFailedStatic] = useState(false);
 

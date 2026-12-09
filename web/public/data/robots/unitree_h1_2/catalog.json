@@ -34,18 +34,6 @@
         ]
       },
       {
-        "id": "march",
-        "label": "Open-Source March",
-        "label_zh": "开源行进参考",
-        "variants": [
-          {
-            "id": "reference",
-            "label": "Open-source reference",
-            "label_zh": "开源参考轨迹"
-          }
-        ]
-      },
-      {
         "id": "power_reach",
         "label": "Power Reach",
         "label_zh": "爆发伸展",
@@ -89,71 +77,6 @@
     ]
   },
   "motions": [
-    {
-      "id": "unitree_h1_2_march_reference",
-      "title": "Open-Source March",
-      "title_zh": "开源行进参考",
-      "summary": "Open-source reference march: retargeted 29-DoF humanoid walking motion with MuJoCo foot-contact correction.",
-      "summary_zh": "网络开源参考：29 自由度人形行进步态重定向，并经 MuJoCo 足端接触校正。",
-      "category": "locomotion",
-      "category_zh": "移动步态",
-      "source": "Open-source reference reproduction",
-      "tags": [
-        "open-source",
-        "march",
-        "humanoid",
-        "locomotion"
-      ],
-      "difficulty": "easy",
-      "file": "motions/unitree_h1_2_march_reference.npz",
-      "file_size_kb": 38.0,
-      "frames": 149,
-      "fps": 50.0,
-      "duration_s": 2.96,
-      "flight_time_s": 0.0,
-      "max_root_z": 1.0287,
-      "min_root_z": 1.0126,
-      "net_pitch_deg": 0.0,
-      "peak_pitch_deg": 0.0,
-      "phases": [
-        {
-          "start_frame": 0,
-          "end_frame": 24,
-          "label": "March start",
-          "label_zh": "齐步开始"
-        },
-        {
-          "start_frame": 25,
-          "end_frame": 124,
-          "label": "Steady march",
-          "label_zh": "稳定行进"
-        },
-        {
-          "start_frame": 125,
-          "end_frame": 148,
-          "label": "March finish",
-          "label_zh": "行进收尾"
-        }
-      ],
-      "schematic_frames": [
-        0,
-        25,
-        75,
-        125,
-        148
-      ],
-      "composer": {
-        "start": "stand",
-        "motion": "march",
-        "variant": "reference",
-        "end": "stand"
-      },
-      "quality": {
-        "ground_penetration_ok": true,
-        "finite_ok": true,
-        "supermimic_compatible": true
-      }
-    },
     {
       "id": "unitree_h1_2_backflip_360",
       "title": "360° Standing Backflip",

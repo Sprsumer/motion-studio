@@ -25,7 +25,7 @@
       "category_zh": "点足双足",
       "dof": 6,
       "mass_kg": 18.23,
-      "motion_count": 12,
+      "motion_count": 31,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/tron1-robot-description",
       "license": "BSD-3-Clause"
@@ -39,7 +39,7 @@
       "category_zh": "双足脚掌",
       "dof": 8,
       "mass_kg": 20.81,
-      "motion_count": 12,
+      "motion_count": 33,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/tron1-robot-description",
       "license": "BSD-3-Clause"
@@ -53,7 +53,7 @@
       "category_zh": "双臂具身",
       "dof": 26,
       "mass_kg": 66.84,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/tron2-robot-description",
       "license": "BSD-3-Clause"
@@ -95,7 +95,7 @@
       "category_zh": "人形机器人",
       "dof": 31,
       "mass_kg": 52.55,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/humanoid-description",
       "license": "BSD-3-Clause"
@@ -109,7 +109,7 @@
       "category_zh": "人形机器人",
       "dof": 27,
       "mass_kg": 55.63,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/limxdynamics/luna-description",
       "license": "BSD-3-Clause"
@@ -221,7 +221,7 @@
       "category_zh": "人形机器人",
       "dof": 29,
       "mass_kg": 33.34,
-      "motion_count": 8,
+      "motion_count": 7,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/HybridRobotics/mjlab_research",
       "license": "BSD-3-Clause"
@@ -235,7 +235,7 @@
       "category_zh": "人形机器人",
       "dof": 19,
       "mass_kg": 51.65,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/unitreerobotics/unitree_mujoco",
       "license": "BSD-3-Clause"
@@ -249,7 +249,7 @@
       "category_zh": "人形机器人",
       "dof": 27,
       "mass_kg": 66.98,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/unitreerobotics/unitree_mujoco",
       "license": "BSD-3-Clause"
@@ -263,7 +263,7 @@
       "category_zh": "人形机器人",
       "dof": 31,
       "mass_kg": 71.29,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/unitreerobotics/unitree_mujoco",
       "license": "BSD-3-Clause"
@@ -277,7 +277,7 @@
       "category_zh": "人形机器人",
       "dof": 24,
       "mass_kg": 28.93,
-      "motion_count": 7,
+      "motion_count": 6,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/unitreerobotics/unitree_mujoco",
       "license": "BSD-3-Clause"

@@ -17,7 +17,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from extra_robots import _clamp, _hinge_info, _lowest_geom_z
-from humanoid_reference import _canonical_save, _entry
+from motion_io import _canonical_save, _entry
 
 FPS = 50.0
 WHEEL_RADIUS = 0.08

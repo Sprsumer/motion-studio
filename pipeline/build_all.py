@@ -1633,16 +1633,12 @@ def build_unitree_g1() -> dict[str, Any]:
     )
   )
 
-  from humanoid_reference import MARCH_SCHEMA_ENTRY, build_humanoid_reference_march
-  motions.insert(0, build_humanoid_reference_march(meta.id, G1_XML, motions_dir))
-
   catalog = {
     "robot_id": meta.id,
     "composer_schema": {
       "start_poses": [{"id": "stand", "label": "Upright stance", "label_zh": "直立站姿"}],
       "end_poses": [{"id": "stand", "label": "Upright stance", "label_zh": "直立站姿"}],
       "motions": [
-        MARCH_SCHEMA_ENTRY,
         BIPED_FLIP_SCHEMA_ENTRY,
         {
           "id": "jump",

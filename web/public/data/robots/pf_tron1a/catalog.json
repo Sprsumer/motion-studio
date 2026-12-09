@@ -51,6 +51,83 @@
         ]
       },
       {
+        "id": "skills",
+        "label": "Skills & poses",
+        "label_zh": "技巧与造型",
+        "variants": [
+          {
+            "id": "pistol_squat",
+            "label": "Pistol squat",
+            "label_zh": "手枪蹲"
+          },
+          {
+            "id": "front_kick",
+            "label": "Front kick",
+            "label_zh": "正踢"
+          },
+          {
+            "id": "side_kick",
+            "label": "Side kick",
+            "label_zh": "侧踢"
+          },
+          {
+            "id": "roundhouse_kick",
+            "label": "Roundhouse kick",
+            "label_zh": "回旋踢"
+          },
+          {
+            "id": "soccer_kick",
+            "label": "Soccer kick",
+            "label_zh": "足球踢"
+          },
+          {
+            "id": "arabesque",
+            "label": "Arabesque",
+            "label_zh": "燕式平衡"
+          },
+          {
+            "id": "horse_stance",
+            "label": "Horse stance",
+            "label_zh": "马步"
+          },
+          {
+            "id": "lunge",
+            "label": "Lunge",
+            "label_zh": "弓步"
+          },
+          {
+            "id": "split_squat",
+            "label": "Split squat",
+            "label_zh": "分腿蹲"
+          },
+          {
+            "id": "pirouette",
+            "label": "Pirouette",
+            "label_zh": "芭蕾旋转"
+          },
+          {
+            "id": "waltz_box",
+            "label": "Waltz box step",
+            "label_zh": "华尔兹方步"
+          },
+          {
+            "id": "tango_step",
+            "label": "Tango step",
+            "label_zh": "探戈步"
+          },
+          {
+            "id": "calf_raise",
+            "label": "Calf raise",
+            "label_zh": "提踵"
+          },
+          {
+            "id": "single_leg_stand",
+            "label": "Single-leg stand",
+            "label_zh": "单腿站立"
+          }
+        ]
+      },
+      {
         "id": "locomotion",
         "label": "Locomotion",
         "label_zh": "移动步态",
@@ -94,6 +171,41 @@
             "id": "spin_right",
             "label": "Spin Right In Place",
             "label_zh": "原地右转"
+          },
+          {
+            "id": "sprint",
+            "label": "Sprint",
+            "label_zh": "冲刺"
+          },
+          {
+            "id": "sidestep",
+            "label": "Sidestep",
+            "label_zh": "侧移步"
+          },
+          {
+            "id": "grapevine",
+            "label": "Grapevine",
+            "label_zh": "葡萄藤步"
+          },
+          {
+            "id": "heel_toe_walk",
+            "label": "Heel-toe Walk",
+            "label_zh": "脚跟-脚尖步行"
+          },
+          {
+            "id": "pivot_left",
+            "label": "Pivot Left",
+            "label_zh": "左 pivot"
+          },
+          {
+            "id": "pivot_right",
+            "label": "Pivot Right",
+            "label_zh": "右 pivot"
+          },
+          {
+            "id": "ramp",
+            "label": "Ramp Walk",
+            "label_zh": "斜坡行走"
           }
         ]
       },
@@ -946,6 +1058,1253 @@
         "start": "stand",
         "motion": "locomotion",
         "variant": "spin_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_pistol_squat",
+      "title": "Pistol Squat",
+      "title_zh": "手枪蹲",
+      "summary": "Single-leg deep squat with the free leg extended forward, support foot pinned.",
+      "summary_zh": "单腿深蹲，自由腿前伸，支撑脚由 FK 固定。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "balance",
+        "squat",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_pistol_squat.npz",
+      "file_size_kb": 4.6,
+      "frames": 119,
+      "fps": 50.0,
+      "duration_s": 2.36,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8069,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 23,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 94,
+          "label": "Pistol Squat",
+          "label_zh": "手枪蹲"
+        },
+        {
+          "start_frame": 95,
+          "end_frame": 118,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        29,
+        59,
+        89,
+        118
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "pistol_squat",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_horse_stance",
+      "title": "Horse Stance",
+      "title_zh": "马步",
+      "summary": "Wide horse stance with both feet planted and knees bent.",
+      "summary_zh": "双腿外展、双足贴地的马步下沉。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "stance",
+        "strength",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_horse_stance.npz",
+      "file_size_kb": 3.6,
+      "frames": 121,
+      "fps": 50.0,
+      "duration_s": 2.4,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.5207,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 24,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 95,
+          "label": "Horse Stance",
+          "label_zh": "马步"
+        },
+        {
+          "start_frame": 96,
+          "end_frame": 120,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "horse_stance",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_lunge",
+      "title": "Lunge",
+      "title_zh": "弓步",
+      "summary": "Forward lunge with a bent front leg and extended rear leg, both feet grounded.",
+      "summary_zh": "前腿屈膝、后腿伸展的双足弓步。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "stance",
+        "lunge",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_lunge.npz",
+      "file_size_kb": 3.9,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.703,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 25,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 26,
+          "end_frame": 99,
+          "label": "Lunge",
+          "label_zh": "弓步"
+        },
+        {
+          "start_frame": 100,
+          "end_frame": 125,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        31,
+        63,
+        94,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "lunge",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_split_squat",
+      "title": "Split Squat",
+      "title_zh": "分腿蹲",
+      "summary": "Split squat with the front knee bent and the rear knee lowered.",
+      "summary_zh": "前腿屈膝、后腿下沉的分腿蹲。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "stance",
+        "squat",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_split_squat.npz",
+      "file_size_kb": 3.7,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.6476,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 25,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 26,
+          "end_frame": 99,
+          "label": "Split Squat",
+          "label_zh": "分腿蹲"
+        },
+        {
+          "start_frame": 100,
+          "end_frame": 125,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        31,
+        63,
+        94,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "split_squat",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_arabesque",
+      "title": "Arabesque",
+      "title_zh": "燕式平衡",
+      "summary": "Single-leg arabesque with the free leg extended behind and the torso pitched forward.",
+      "summary_zh": "单腿支撑、自由腿后伸、身体前倾的燕式平衡。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "balance",
+        "arabesque",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_arabesque.npz",
+      "file_size_kb": 4.4,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8608,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 26,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 103,
+          "label": "Arabesque",
+          "label_zh": "燕式平衡"
+        },
+        {
+          "start_frame": 104,
+          "end_frame": 130,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        32,
+        65,
+        98,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "arabesque",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_single_leg_stand",
+      "title": "Single-Leg Stand",
+      "title_zh": "单腿站立",
+      "summary": "Lift one leg into a compact single-leg stand, hold, then return to both feet.",
+      "summary_zh": "抬起一侧腿形成单腿站立，保持后回到双足。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "balance",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_single_leg_stand.npz",
+      "file_size_kb": 4.5,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8782,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 26,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 103,
+          "label": "Single-Leg Stand",
+          "label_zh": "单腿站立"
+        },
+        {
+          "start_frame": 104,
+          "end_frame": 130,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        32,
+        65,
+        98,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "single_leg_stand",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_front_kick",
+      "title": "Front Kick",
+      "title_zh": "正踢",
+      "summary": "Front Kick with a planted support foot and FK floor contact.",
+      "summary_zh": "正踢，支撑脚由 MuJoCo FK 固定贴地。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "kick",
+        "front_kick",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_front_kick.npz",
+      "file_size_kb": 3.2,
+      "frames": 83,
+      "fps": 50.0,
+      "duration_s": 1.64,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6546,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 16,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 17,
+          "end_frame": 65,
+          "label": "Front Kick",
+          "label_zh": "正踢"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 82,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        41,
+        62,
+        82
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "front_kick",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_side_kick",
+      "title": "Side Kick",
+      "title_zh": "侧踢",
+      "summary": "Side Kick with a planted support foot and FK floor contact.",
+      "summary_zh": "侧踢，支撑脚由 MuJoCo FK 固定贴地。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "kick",
+        "side_kick",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_side_kick.npz",
+      "file_size_kb": 3.2,
+      "frames": 83,
+      "fps": 50.0,
+      "duration_s": 1.64,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.7414,
+      "min_root_z": 0.6403,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 16,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 17,
+          "end_frame": 65,
+          "label": "Side Kick",
+          "label_zh": "侧踢"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 82,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        41,
+        62,
+        82
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "side_kick",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_roundhouse_kick",
+      "title": "Roundhouse Kick",
+      "title_zh": "回旋踢",
+      "summary": "Roundhouse Kick with a planted support foot and FK floor contact.",
+      "summary_zh": "回旋踢，支撑脚由 MuJoCo FK 固定贴地。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "kick",
+        "roundhouse_kick",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_roundhouse_kick.npz",
+      "file_size_kb": 3.6,
+      "frames": 83,
+      "fps": 50.0,
+      "duration_s": 1.64,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.6435,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 16,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 17,
+          "end_frame": 65,
+          "label": "Roundhouse Kick",
+          "label_zh": "回旋踢"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 82,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        41,
+        62,
+        82
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "roundhouse_kick",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_soccer_kick",
+      "title": "Soccer Kick",
+      "title_zh": "足球踢",
+      "summary": "Soccer Kick with a planted support foot and FK floor contact.",
+      "summary_zh": "足球踢，支撑脚由 MuJoCo FK 固定贴地。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "kick",
+        "soccer_kick",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_soccer_kick.npz",
+      "file_size_kb": 3.4,
+      "frames": 83,
+      "fps": 50.0,
+      "duration_s": 1.64,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8839,
+      "min_root_z": 0.6511,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 16,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 17,
+          "end_frame": 65,
+          "label": "Soccer Kick",
+          "label_zh": "足球踢"
+        },
+        {
+          "start_frame": 66,
+          "end_frame": 82,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        41,
+        62,
+        82
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "soccer_kick",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_pirouette",
+      "title": "Pirouette",
+      "title_zh": "芭蕾旋转",
+      "summary": "Single-leg pirouette with the free leg in passé and the support foot pinned.",
+      "summary_zh": "单腿支撑、自由腿 passé、支撑脚固定的芭蕾旋转。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "spin",
+        "ballet",
+        "mujoco"
+      ],
+      "difficulty": "hard",
+      "file": "motions/pf_tron1a_pirouette.npz",
+      "file_size_kb": 7.0,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8782,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 26,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 103,
+          "label": "Pirouette",
+          "label_zh": "芭蕾旋转"
+        },
+        {
+          "start_frame": 104,
+          "end_frame": 130,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        32,
+        65,
+        98,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "pirouette",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_waltz_box",
+      "title": "Waltz Box Step",
+      "title_zh": "华尔兹方步",
+      "summary": "Four-step waltz box with alternating foot lifts and a quarter turn.",
+      "summary_zh": "四步华尔兹方步，交替抬脚并完成 90° 转向。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "dance",
+        "waltz",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_waltz_box.npz",
+      "file_size_kb": 5.0,
+      "frames": 131,
+      "fps": 50.0,
+      "duration_s": 2.6,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.886,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 26,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 103,
+          "label": "Waltz Box Step",
+          "label_zh": "华尔兹方步"
+        },
+        {
+          "start_frame": 104,
+          "end_frame": 130,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        32,
+        65,
+        98,
+        130
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "waltz_box",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_tango_step",
+      "title": "Tango Step",
+      "title_zh": "探戈步",
+      "summary": "Crossing tango step with a half turn and a held finish.",
+      "summary_zh": "交叉探戈步，配合半圈转向与收势。",
+      "category": "skills",
+      "category_zh": "技巧与造型",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "skill",
+        "dance",
+        "tango",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_tango_step.npz",
+      "file_size_kb": 4.7,
+      "frames": 126,
+      "fps": 50.0,
+      "duration_s": 2.5,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8861,
+      "min_root_z": 0.6539,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 25,
+          "label": "Prepare",
+          "label_zh": "准备"
+        },
+        {
+          "start_frame": 26,
+          "end_frame": 99,
+          "label": "Tango Step",
+          "label_zh": "探戈步"
+        },
+        {
+          "start_frame": 100,
+          "end_frame": 125,
+          "label": "Recover",
+          "label_zh": "收势"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        31,
+        63,
+        94,
+        125
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "skills",
+        "variant": "tango_step",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_sprint",
+      "title": "Sprint",
+      "title_zh": "冲刺",
+      "summary": "Fast forward sprint with a larger stride and short flight phase.",
+      "summary_zh": "大步幅、短腾空的前向冲刺。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "sprint",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_sprint.npz",
+      "file_size_kb": 5.3,
+      "frames": 111,
+      "fps": 50.0,
+      "duration_s": 2.2,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6792,
+      "min_root_z": 0.6102,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 95,
+          "label": "Sprint",
+          "label_zh": "冲刺"
+        },
+        {
+          "start_frame": 96,
+          "end_frame": 110,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        55,
+        91,
+        110
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "sprint",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_sidestep",
+      "title": "Sidestep",
+      "title_zh": "侧移步",
+      "summary": "Lateral shuffle with alternating weight shifts and lifted feet.",
+      "summary_zh": "左右交替抬脚、重心侧移的侧移步。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "sidestep",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_sidestep.npz",
+      "file_size_kb": 6.7,
+      "frames": 141,
+      "fps": 50.0,
+      "duration_s": 2.8,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.632,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 125,
+          "label": "Sidestep",
+          "label_zh": "侧移步"
+        },
+        {
+          "start_frame": 126,
+          "end_frame": 140,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        70,
+        121,
+        140
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "sidestep",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_grapevine",
+      "title": "Grapevine",
+      "title_zh": "葡萄藤步",
+      "summary": "Crossing lateral step with alternating front/back foot placement.",
+      "summary_zh": "左右交叉、前后交替落脚的葡萄藤步。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "grapevine",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_grapevine.npz",
+      "file_size_kb": 7.6,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.6276,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Grapevine",
+          "label_zh": "葡萄藤步"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "grapevine",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_pivot_left",
+      "title": "Pivot Left",
+      "title_zh": "左 pivot",
+      "summary": "In-place pivot turn to the left with small stepping adjustments.",
+      "summary_zh": "原地向左的 pivot 转身，配合小步调整。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "pivot_left",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_pivot_left.npz",
+      "file_size_kb": 5.5,
+      "frames": 101,
+      "fps": 50.0,
+      "duration_s": 2.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.6409,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 85,
+          "label": "Pivot Left",
+          "label_zh": "左 pivot"
+        },
+        {
+          "start_frame": 86,
+          "end_frame": 100,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        50,
+        81,
+        100
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "pivot_left",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_pivot_right",
+      "title": "Pivot Right",
+      "title_zh": "右 pivot",
+      "summary": "In-place pivot turn to the right with small stepping adjustments.",
+      "summary_zh": "原地向右的 pivot 转身，配合小步调整。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "pivot_right",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_pivot_right.npz",
+      "file_size_kb": 5.5,
+      "frames": 101,
+      "fps": 50.0,
+      "duration_s": 2.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.6539,
+      "min_root_z": 0.6409,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 85,
+          "label": "Pivot Right",
+          "label_zh": "右 pivot"
+        },
+        {
+          "start_frame": 86,
+          "end_frame": 100,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        50,
+        81,
+        100
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "pivot_right",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "pf_tron1a_ramp",
+      "title": "Ramp Walk",
+      "title_zh": "斜坡行走",
+      "summary": "Forward walk with a slight body pitch, suitable for ramp references.",
+      "summary_zh": "身体轻微前倾的前向斜坡行走参考。",
+      "category": "locomotion",
+      "category_zh": "移动步态",
+      "source": "MuJoCo FK contact skills",
+      "tags": [
+        "biped",
+        "locomotion",
+        "ramp",
+        "mujoco"
+      ],
+      "difficulty": "medium",
+      "file": "motions/pf_tron1a_ramp.npz",
+      "file_size_kb": 5.2,
+      "frames": 151,
+      "fps": 50.0,
+      "duration_s": 3.0,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.646,
+      "min_root_z": 0.6151,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 15,
+          "label": "Stand",
+          "label_zh": "直立预备"
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 135,
+          "label": "Ramp Walk",
+          "label_zh": "斜坡行走"
+        },
+        {
+          "start_frame": 136,
+          "end_frame": 150,
+          "label": "Settle",
+          "label_zh": "收步站立"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        20,
+        75,
+        131,
+        150
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "locomotion",
+        "variant": "ramp",
         "end": "stand"
       },
       "quality": {

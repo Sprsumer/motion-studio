@@ -88,12 +88,19 @@ def _classify_motion(mid: str) -> str:
   if "stand_to_rear" in mid:
     return "stand_to_rear"
   if any(k in mid for k in ("camel_", "sit_", "layback_", "foot_change", "combo_spin",
-                            "three_turn", "bracket", "twizzle", "mohawk")):
+                            "three_turn", "bracket", "twizzle", "mohawk", "pirouette",
+                            "waltz_box", "tango_step")):
     return "spin"
   if "figure_eight" in mid or "loop_" in mid:
     return "figure"
-  if any(k in mid for k in ("spread_eagle", "ina_bauer", "lunge", "shoot_the_duck")):
+  if "fig_" in mid and any(k in mid for k in ("spread_eagle", "ina_bauer", "lunge", "shoot_the_duck")):
     return "forward_loco"
+  if any(k in mid for k in ("sidestep", "grapevine")):
+    return "lateral_loco"
+  if any(k in mid for k in ("sprint", "ramp")):
+    return "forward_loco"
+  if "pivot_" in mid:
+    return "spin"
   if "skate_spin" in mid:
     return "spin"
   if "skate" in mid:
@@ -302,137 +309,6 @@ def verify_reference_motion(
   }
 
 
-def verify_open_reference_motion(
-  model: mujoco.MjModel,
-  qadrs: list[int],
-  robot_id: str,
-  motion_id: str,
-  npz_path: Path,
-) -> dict[str, Any]:
-  """Lenient fidelity audit for an externally-sourced reference trajectory."""
-  d = np.load(npz_path, allow_pickle=True)
-  fps = float(np.asarray(d["fps"]).reshape(-1)[0])
-  dt = 1.0 / fps
-  jpos = np.asarray(d["joint_pos"], dtype=np.float64)
-  rpos = np.asarray(d["root_pos_w"], dtype=np.float64)
-  rquat = np.asarray(d["root_quat_w"], dtype=np.float64)
-  rvel = np.asarray(d["root_lin_vel_w"], dtype=np.float64)
-  T = len(jpos)
-  issues: list[str] = []
-  if not (
-    np.isfinite(jpos).all()
-    and np.isfinite(rpos).all()
-    and np.isfinite(rquat).all()
-    and np.isfinite(rvel).all()
-  ):
-    issues.append("NaN/Inf in trajectory arrays")
-  if T < 40:
-    issues.append(f"too short ({T} frames)")
-  fd_vel = np.diff(rpos, axis=0) / dt
-  vel_err = float(np.median(np.linalg.norm(fd_vel - 0.5 * (rvel[:-1] + rvel[1:]), axis=1)))
-  if vel_err > 0.18:
-    issues.append(f"vel_fd_mismatch={vel_err:.2f}m/s")
-  mj_data = mujoco.MjData(model)
-  low_zs = np.zeros(T, dtype=np.float64)
-  for k in range(T):
-    mj_data.qpos[0:3] = rpos[k]
-    mj_data.qpos[3:7] = rquat[k]
-    for j_i, qa in enumerate(qadrs):
-      mj_data.qpos[qa] = float(jpos[k, j_i])
-    mujoco.mj_forward(model, mj_data)
-    low_zs[k] = _lowest_geom_z(model, mj_data)
-  min_geom_z = float(low_zs.min())
-  if min_geom_z < -0.012:
-    issues.append(f"floor_penetration={min_geom_z:.3f}m")
-  if "_march_reference" in motion_id:
-    up_z = 1.0 - 2.0 * (rquat[:, 1] ** 2 + rquat[:, 2] ** 2)
-    if float(up_z.mean()) < 0.5:
-      issues.append(f"not_upright_up_z={float(up_z.mean()):.2f}")
-  dx = float(rpos[-1, 0] - rpos[0, 0])
-  dy = float(rpos[-1, 1] - rpos[0, 1])
-  if math.hypot(dx, dy) < 0.05 and float(rpos[:, 2].max() - rpos[:, 2].min()) < 0.03:
-    issues.append("reference_has_no_motion")
-  return {
-    "robot": robot_id,
-    "motion": motion_id,
-    "kind": "open_reference",
-    "ok": len(issues) == 0,
-    "issues": issues,
-    "frames": T,
-    "dx": round(dx, 3),
-    "dy": round(dy, 3),
-    "xy_drift": round(math.hypot(dx, dy), 3),
-    "end_pitch": 0.0,
-    "end_roll": 0.0,
-    "end_yaw": 0.0,
-    "end_v": round(float(np.linalg.norm(rvel[-1, 0:2])), 3),
-    "flight_s": 0.0,
-    "g_eff": None,
-    "min_geom_z": round(min_geom_z, 3),
-    "vel_err": round(vel_err, 3),
-  }
-
-
-def _wheel_ground_points(model: mujoco.MjModel, data: mujoco.MjData, wheels: list[int]) -> np.ndarray:
-  """Measure the lowest points of the two cylinder treads in world coordinates."""
-  axes = data.geom_xmat[wheels].reshape(2, 3, 3)[:, :, 2]
-  axial = -axes[:, 2]
-  down = np.array([0.0, 0.0, -1.0])
-  radial = down - axial[:, None] * axes
-  radius, half_width = model.geom_size[wheels, :2].T
-  rim = radial * (radius / np.linalg.norm(radial, axis=1))[:, None]
-  edge = axes * (np.sign(axial) * half_width)[:, None]
-  return data.geom_xpos[wheels] + rim + edge
-
-
-def _wf_stance_issues(
-  composer: dict[str, str], contacts: np.ndarray, root_quat: np.ndarray, dt: float,
-) -> list[str]:
-  issues: list[str] = []
-  start, end = composer["start"], composer["end"]
-  single = {"stand_left": 0, "stand_right": 1}
-  grounded = np.abs(contacts[:, :, 2]) < 0.005
-  for frame, pose, endpoint in [(0, start, "start"), (-1, end, "end")]:
-    if pose in single:
-      support = single[pose]
-      if not grounded[frame, support] or contacts[frame, 1 - support, 2] < 0.03:
-        issues.append(f"wrong_{endpoint}_support={pose}")
-    elif not grounded[frame].all():
-      issues.append(f"wrong_{endpoint}_support={pose}")
-  if not grounded.any(axis=1).all():
-    issues.append("loss_of_wheel_support")
-
-  family = composer["motion"]
-  if family == "transition" and start in single and end in single and start != end:
-    if np.count_nonzero(grounded.all(axis=1)) * dt < 0.20:
-      issues.append("missing_double_support_transfer")
-  if family == "rotation":
-    variant = composer["variant"]
-    direction = variant.removeprefix("single_")
-    two_turns = variant.startswith("single_")
-    expected_deg = (720.0 if two_turns else 360.0) * (1 if direction == "left" else -1)
-    yaw = np.unwrap(R.from_quat(root_quat[:, [1, 2, 3, 0]]).as_euler("xyz")[:, 2])
-    turned_deg = math.degrees(float(yaw[-1] - yaw[0]))
-    if abs(turned_deg - expected_deg) > 2.0:
-      issues.append(f"wrong_rotation={turned_deg:+.1f}deg, expected {expected_deg:+.0f}deg")
-    turning = np.abs(np.diff(yaw, prepend=yaw[0])) > 1e-4
-    if not np.any(turning):
-      return issues
-    support_pose = f"stand_{direction}" if two_turns else start
-    if support_pose in single:
-      support = single[support_pose]
-      if not grounded[turning, support].all() or np.min(contacts[turning, 1 - support, 2]) < 0.03:
-        issues.append(f"wrong_spin_support={support_pose}")
-      pivot = contacts[turning, support, :2]
-    else:
-      if not grounded[turning].all():
-        issues.append("loss_of_double_support_in_turn")
-      pivot = contacts[turning, :, :2].mean(axis=1)
-    if np.max(np.linalg.norm(pivot - pivot[0], axis=1)) > 0.015:
-      issues.append("rotation_pivot_drift>0.015m")
-  return issues
-
-
 def verify_single_npz(
   model: mujoco.MjModel,
   qadrs: list[int],
@@ -445,9 +321,6 @@ def verify_single_npz(
   reference_row = _reference_rows(robot_id).get(motion_id)
   if reference_row is not None:
     return verify_reference_motion(model, robot_id, motion_id, npz_path, reference_row)
-  if motion_id.endswith("_reference") and "_march_reference" in motion_id:
-    return verify_open_reference_motion(model, qadrs, robot_id, motion_id, npz_path)
-
   d = np.load(npz_path, allow_pickle=True)
   fps = float(np.asarray(d["fps"]).reshape(-1)[0])
   dt = 1.0 / fps
@@ -592,6 +465,13 @@ def verify_single_npz(
   elif kind == "forward_loco":
     if dx < 0.15:
       issues.append(f"no_fwd_travel_dx={dx:+.2f}m")
+    if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
+      issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
+    if end_v > 0.22:
+      issues.append(f"end_v={end_v:.2f}>0.22")
+  elif kind == "lateral_loco":
+    if abs(dy) < 0.15:
+      issues.append(f"no_lateral_travel_dy={dy:+.2f}m")
     if abs(ep_deg) > 12.0 or abs(er_deg) > 12.0:
       issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
     if end_v > 0.22:

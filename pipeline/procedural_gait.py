@@ -18,7 +18,7 @@ import mujoco
 import numpy as np
 
 from extra_robots import _clamp, _hinge_info, _lowest_geom_z
-from humanoid_reference import _canonical_save, _entry
+from motion_io import _canonical_save, _entry
 
 
 def _smoothstep(u: float) -> float:
@@ -498,5 +498,12 @@ BIPED_LOCOMOTION_SCHEMA = {
     {"id": "turn_right", "label": "Turn Right", "label_zh": "右转弯"},
     {"id": "spin_left", "label": "Spin Left In Place", "label_zh": "原地左转"},
     {"id": "spin_right", "label": "Spin Right In Place", "label_zh": "原地右转"},
+    {"id": "sprint", "label": "Sprint", "label_zh": "冲刺"},
+    {"id": "sidestep", "label": "Sidestep", "label_zh": "侧移步"},
+    {"id": "grapevine", "label": "Grapevine", "label_zh": "葡萄藤步"},
+    {"id": "heel_toe_walk", "label": "Heel-toe Walk", "label_zh": "脚跟-脚尖步行"},
+    {"id": "pivot_left", "label": "Pivot Left", "label_zh": "左 pivot"},
+    {"id": "pivot_right", "label": "Pivot Right", "label_zh": "右 pivot"},
+    {"id": "ramp", "label": "Ramp Walk", "label_zh": "斜坡行走"},
   ],
 }

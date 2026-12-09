@@ -5,6 +5,7 @@
  */
 
 import * as THREE from 'three';
+import { DATA_BASE } from './paths';
 import { buildRobotRig } from './robotBuilder';
 import type { RobotManifest } from './types';
 
@@ -30,7 +31,7 @@ function getOffscreenRenderer(): THREE.WebGLRenderer {
 }
 
 async function renderRobotSnapshot(robotId: string): Promise<string> {
-  const baseUrl = `/data/robots/${robotId}`;
+  const baseUrl = `${DATA_BASE}/robots/${robotId}`;
   const resp = await fetch(`${baseUrl}/robot.json`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const manifest = (await resp.json()) as RobotManifest;

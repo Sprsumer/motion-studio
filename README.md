@@ -2,7 +2,7 @@
 
 开源多机器人 3D 运动轨迹预览、校验与导出平台，面向 **SuperMimic / mjlab / BeyondMimic** 等强化学习动作模仿训练管线。
 
-轨迹库包含 **20 款开源机器人、585 条 50 Hz 轨迹**，均基于网络开源动作/轨迹复现，并在 MuJoCo 中进行正运动学/接触校正与闭环物理仿真整理。
+轨迹库包含 **20 款开源机器人、617 条 50 Hz 轨迹**，部分基于网络开源动作/轨迹复现，部分由 MuJoCo 闭环物理仿真与正运动学/接触校正生成。
 
 ---
 
@@ -11,14 +11,13 @@
 ```text
 motion-studio/
 ├── external_motions/                 # 网络开源参考数据（仅数据，不执行）
-│   ├── quadruped_reference/          # 轮足四足 catalogue + 104 decoded 50 Hz tracks
-│   └── humanoid_reference/           # 人形开源行进参考
+│   └── quadruped_reference/          # 轮足四足 catalogue + 104 decoded 50 Hz tracks
 ├── pipeline/                         # Python 离线资产解析 + 轨迹重定向/录制 + 格式转换
 │   ├── model_ingest.py               # 从开源 MJCF XML 提取运动学树 + 导出紧凑 GLB 网格 + robot.json
 │   ├── mujoco_recorder.py            # MuJoCo 50 Hz 物理仿真轨迹录制（输出 SuperMimic 标准 8 字段 .npz）
 │   ├── dataset_importer.py           # 外部 CSV / .npz 转标准格式
 │   ├── quadruped_reference.py        # 轮足四足参考 → Go2W/B2W/四足机器狗的重定向 + MuJoCo 接触校正
-│   ├── humanoid_reference.py         # 人形开源行进参考复现（自然站姿 + 手臂下放）
+│   ├── motion_io.py                  # 共享标准 .npz 写入与 catalog entry 工具
 │   ├── procedural_gait.py            # 双足步行 / 奔跑 / 转向 / 原地旋转步态生成
 │   ├── skating_motions.py            # 双轮足滑行 / 压弯 / 燕式 / 交叉压步
 │   ├── stance_motions.py             # TRON 1 WF 单腿支撑、换撑、原地旋转与低姿滑行
@@ -34,27 +33,27 @@ motion-studio/
 
 ---
 
-## 内置开源机器人与轨迹库（20 款官方机型 · 585 条 50 Hz 轨迹）
+## 内置开源机器人与轨迹库（20 款官方机型 · 617 条 50 Hz 轨迹）
 
 所有轨迹均以 **50 Hz** 导出；网络开源参考轨迹经真实 MuJoCo 正运动学足端/轮端接触校正，其他动作在 **MuJoCo** 中闭环录制或经 FK 足端接触校正，并通过 `mjlab.tasks.tracking.mdp.commands.MotionLoader` + `ForwardKinematics` 全量校验（安装 mjlab 时启用）；每款机型均离线渲染了自然站姿透明 3D 缩略图（`thumb.png`）：
 
 | 厂商 | 机器人型号 | 分类 | DoF | 模型来源 | 轨迹数 |
 | :--- | :--- | :--- | :---: | :--- | :---: |
 | **逐际动力 LimX** | `TRON 1 (WF_TRON1A)` | 轮足双足 | 8 | `limxdynamics/tron1-robot-description` | 80 |
-| **逐际动力 LimX** | `TRON 1 (PF_TRON1A)` | 点足双足 | 6 | `limxdynamics/tron1-robot-description` | 12 |
-| **逐际动力 LimX** | `TRON 1 (SF_TRON1A)` | 双足脚掌 | 8 | `limxdynamics/tron1-robot-description` | 12 |
-| **逐际动力 LimX** | `TRON 2 (DASF_TRON2A)` | 双臂具身 | 26 | `limxdynamics/tron2-robot-description` | 7 |
+| **逐际动力 LimX** | `TRON 1 (PF_TRON1A)` | 点足双足 | 6 | `limxdynamics/tron1-robot-description` | 31 |
+| **逐际动力 LimX** | `TRON 1 (SF_TRON1A)` | 双足脚掌 | 8 | `limxdynamics/tron1-robot-description` | 33 |
+| **逐际动力 LimX** | `TRON 2 (DASF_TRON2A)` | 双臂具身 | 26 | `limxdynamics/tron2-robot-description` | 6 |
 | **逐际动力 LimX** | `TRON 2 (WF_TRON2A)` | 轮足双足 | 10 | `limxdynamics/tron2-robot-description` | 12 |
 | **逐际动力 LimX** | `TRON 2 (SF_TRON2A)` | 双足脚掌 | 10 | `limxdynamics/tron2-robot-description` | 12 |
-| **逐际动力 LimX** | `LimX Oli (HU_D04)` | 人形机器人 | 31 | `limxdynamics/humanoid-description` | 7 |
-| **逐际动力 LimX** | `LimX Luna (HU_L04)` | 人形机器人 | 27 | `limxdynamics/luna-description` | 7 |
+| **逐际动力 LimX** | `LimX Oli (HU_D04)` | 人形机器人 | 31 | `limxdynamics/humanoid-description` | 6 |
+| **逐际动力 LimX** | `LimX Luna (HU_L04)` | 人形机器人 | 27 | `limxdynamics/luna-description` | 6 |
 | **宇树 Unitree** | `Go2` | 四足机器狗 | 12 | `unitreerobotics/unitree_mujoco` | 38 |
 | **宇树 Unitree** | `Go2W` | 轮足机器狗 | 16 | `unitreerobotics/unitree_mujoco` | **104** |
 | **宇树 Unitree** | `Go1` | 四足机器狗 | 12 | `mujoco_menagerie` / `mjlab_research` | 40 |
 | **宇树 Unitree** | `A2` / `AS2` / `B2` | 四足机器狗 | 12 | `unitreerobotics/unitree_mujoco` | 38 × 3 |
 | **宇树 Unitree** | `B2W` | 轮足机器狗 | 16 | `unitreerobotics/unitree_mujoco` | **104** |
-| **宇树 Unitree** | `G1` | 人形机器人 | 29 | `unitreerobotics/unitree_mujoco` / `mjlab_research` | 8 |
-| **宇树 Unitree** | `H1` / `H1-2` / `H2` / `R1` | 人形机器人 | 19–31 | `unitreerobotics/unitree_mujoco` | 7 × 4 |
+| **宇树 Unitree** | `G1` | 人形机器人 | 29 | `unitreerobotics/unitree_mujoco` / `mjlab_research` | 7 |
+| **宇树 Unitree** | `H1` / `H1-2` / `H2` / `R1` | 人形机器人 | 19–31 | `unitreerobotics/unitree_mujoco` | 6 × 4 |
 
 ### 轮足四足轨迹库（Go2W / B2W）
 
@@ -68,13 +67,14 @@ motion-studio/
 - 共 **104 条**轨迹/机型；变体按当前起始/结束姿态自动过滤（例如 H→Q 不存在前翻加一圈）。
 - 无轮四足（Go1/Go2/A2/AS2/B2）各复现 **31 条**代表性动作（Q→Q 跳跃、前后/侧空翻、后空翻+转体、Q↔H/Q↔F 过渡与空翻，以及各姿态组合的 **“加一圈”720°/810°/630°/540° 空翻**），仅映射腿部关节，忽略轮关节。
 
-### 人形与双足开源动作复现
+### 双足与轮足动作复现
 
-- **人形机器人**：网络开源行进参考（30 Hz）按关节名重定向到 G1/H1/H1-2/H2/R1/Oli/Luna/DASF，缩放到各自腿长、做 MuJoCo 足端接触校正并下放手臂到自然站姿，重采样为 50 Hz。
+- **人形机器人**：已移除开源行进参考轨迹，仅保留各机型原生/物理动作（翻转、跳跃、深蹲、上肢动作等）。
 - **TRON 双足系列（WF/PF/SF/TRON2 WF/SF）**：新增原地踏步、前向步行、前向奔跑、后退步行、左/右转弯、原地左/右转；点足/脚掌采用 FK 贴地程序化步态，轮足采用轮速差动 + 根轨迹航向。轮足的前向奔跑改为持续加速滑跑（不再上下弹跳），垂直方向保持稳定。SF 原先失稳的「交替踏步」已替换为直立原地踏步；PF 后空翻经 2.8 Hz 根轨迹低通 + 落地单调回稳消除抖动；WF 站立/跳跃加入差动轮偏航阻尼，垂直跳结束航向误差从 52° 降到 <0.1°。
 - **TRON 1 WF 花样滑行**包括平滑滑行、蛇形绕桩、燕式平衡、交叉压步，以及低姿滑行、滑行中下蹲和滑行中起身。
 - **TRON 1 WF 姿态组合**支持双腿站立、双腿低姿下蹲、左腿支撑和右腿支撑，覆盖 16 种起止姿态配对。原地旋转提供 720° 左腿和右腿旋转，以及 360° 原地左转和右转。低姿下蹲可保持、向左右旋转、滑行，或与站立和单腿支撑互相过渡。组合器根据起止姿态筛选可选动作。新增轨迹为 MuJoCo FK 接触校正后的运动学参考。
 - **TRON 1 WF 花滑动作**新增 28 条：燕式/蹲踞/后仰旋转（左右腿）、换足旋转、联合旋转（左右腿）、燕式旋转入场（左右腿）、3 字转、括弧步、捻转步、莫霍克步、圆形弧线、8 字滑行、横一字、伊娜·鲍尔、弓箭步、蹲踞滑行（左右腿）。旋转按单轮支撑接触点定轴，滑行与步法保持轮端贴地。WF 没有腾空偏航执行器，因此未加入空中转体跳；真实物理跳跃见 `wf_vertical_jump`（MuJoCo 闭环屈膝—蹬伸—腾空—落地）。
+- **TRON 1 PF/SF 技巧动作**：新增冲刺、侧移步、葡萄藤步、左右 pivot、斜坡行走；PF 另有点足踢腿/平衡/舞蹈，SF 另有脚跟-脚尖步行、提踵、弓步/分腿蹲、华尔兹方步、探戈步、芭蕾旋转和多种踢腿。PF 31 条、SF 33 条，均通过 MuJoCo 物理/接触审计。
 - **各机型原生动作**：MuJoCo 闭环物理仿真得到的前/后/侧空翻、垂直跳、前向跃步、小跑、巡航、鞠躬、拳击、挥手、深蹲等。
 
 ### 轨迹预览地形
@@ -91,7 +91,16 @@ motion-studio/
 python pipeline/fetch_models.py
 ```
 
-`web/public/data/` 已包含本次生成的 585 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
+`web/public/data/` 已包含本次生成的 617 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
+
+## 在线部署（GitHub Pages，免费）
+
+仓库公开后，推送到 `main` 会通过 `.github/workflows/deploy-pages.yml` 自动构建 `web/` 并发布到 GitHub Pages：
+
+- 在线地址：`https://sprsumer.github.io/motion-studio/`
+- 首次使用：仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**
+- 轨迹与 GLB 网格作为静态资源一起发布，网页内可直接下载单条 `.npz`；完整项目也可通过 GitHub **Code → Download ZIP** 获取
+- 当前站点资源约 188 MB、最大单文件 5.2 MB，低于 GitHub Pages 的 1 GB 站点限制
 
 ## 快速启动网站
 
@@ -134,7 +143,7 @@ python pipeline/build_all.py
 
 该脚本会自动完成：
 1. 解析各机器人的开源 MJCF 文件并导出 `web/public/data/<robot_id>/robot.json` 与 `meshes/*.glb`；
-2. 解码/重定向网络开源参考库，复现人形行进参考、生成双足步行/转向与轮足花样滑行，并录制各机型 MuJoCo 闭环动作，输出 `motions/*.npz`；
+2. 解码/重定向网络开源参考库，生成双足步行/转向、轮足花样滑行与技巧动作，并录制各机型 MuJoCo 闭环动作，输出 `motions/*.npz`；
 3. 生成前端所需的 `index.json` 与 `catalog.json`；
 4. 调用 `mjlab` 的 `MotionLoader` 对每一条 `.npz` 进行字段、形状、四元数范数和 FK 兼容性校验。
 
@@ -157,8 +166,8 @@ python pipeline/verify_physics.py --strict
 当前验证结果：
 
 - **轮足四足目录一致性**：Go2W/B2W 各 104 条，9 种起止姿态组合、5 类动作的数量与网络开源参考逐项一致（`pipeline/verify_quadruped_catalogue.py`）。
-- `mjlab MotionLoader + ForwardKinematics`：**585/585** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
-- 独立物理审计（`pipeline/verify_physics.py`）通过 **566/585** 条，其中 WF_TRON1A **80/80** 条。WF 姿态/换撑轨迹额外检查左右轮支撑、换腿时的双轮接触和支撑点漂移；花滑轨迹检查旋转方向和圈数，以及圆形/8 字路径。其余 19 条标记来自已有轨迹，包括部分四足空翻与步态、G1 `power_reach` 和 TRON 2 WF 前空翻。
+- `mjlab MotionLoader + ForwardKinematics`：**617/617** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
+- 独立物理审计（`pipeline/verify_physics.py`）通过 **598/617** 条，其中 WF_TRON1A **80/80**、PF_TRON1A **31/31**、SF_TRON1A **33/33** 条。WF 姿态/换撑轨迹额外检查左右轮支撑、换腿时的双轮接触和支撑点漂移；花滑轨迹检查旋转方向和圈数，以及圆形/8 字路径。其余 19 条标记来自已有轨迹，包括部分四足空翻与步态、G1 `power_reach` 和 TRON 2 WF 前空翻。
 
 ---
 

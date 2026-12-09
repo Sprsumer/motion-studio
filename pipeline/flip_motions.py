@@ -90,8 +90,8 @@ def _load_params(filename: str) -> dict[str, dict[str, Any]]:
 
 
 def _phase_labels_for_state(state: str, flip_type: str) -> tuple[str, str]:
-  flip_en = {"backflip": "Backflip", "frontflip": "Frontflip", "sideflip": "Sideflip"}[flip_type]
-  flip_zh = {"backflip": "后空翻", "frontflip": "前空翻", "sideflip": "侧空翻"}[flip_type]
+  flip_en = {"backflip": "Backflip", "frontflip": "Frontflip", "sideflip": "Sideflip", "tuck": "Tuck jump"}[flip_type]
+  flip_zh = {"backflip": "后空翻", "frontflip": "前空翻", "sideflip": "侧空翻", "tuck": "收腿跳"}[flip_type]
   mapping = {
     "STAND": ("Upright stance", "直立预备"),
     "CROUCH": ("Deep crouch preload", "深蹲蓄力"),
@@ -698,13 +698,28 @@ def record_biped_flips(
   entries: list[dict[str, Any]] = []
   for flip_type, variant_id, motion_id, title, title_zh, summary, summary_zh, tags in meta_specs:
     preset = params_all[robot_id].get(flip_type)
+    if flip_type == "tuck" and not preset:
+      preset = params_all[robot_id].get("backflip")
     if not preset or not preset.get("ok"):
       raise RuntimeError(f"Unverified biped flip preset for {robot_id}/{flip_type}")
-    cfg = preset["cfg"]
+    cfg = dict(preset["cfg"])
+    if flip_type == "tuck":
+      # A tuck jump keeps the same crouch/launch/tuck geometry but must not
+      # inject the flip angular impulse.
+      for key in ("air_pulse", "launch_pitch_assist", "push_dur"):
+        cfg[key] = 0.0
 
-    q_crouch = _make_leg(cfg.get("crouch_hip", 0.75), cfg.get("crouch_knee", 1.50), cfg.get("crouch_ank", 0.0))
-    q_launch = _make_leg(cfg.get("launch_hip", -0.20), cfg.get("launch_knee", 0.08), cfg.get("launch_ank", 0.45))
-    q_tuck = _make_leg(cfg.get("tuck_hip", -0.70), cfg.get("tuck_knee", 1.40), 0.0)
+    if flip_type == "tuck":
+      # Symmetric knees-up tuck: the backflip tuck folds the legs backwards
+      # and pitches the body forward when no flip impulse is applied.
+      q_crouch = _make_leg(0.70, 1.35, 0.0)
+      q_launch = _make_leg(0.00, 0.20, 0.0)
+      q_tuck = _make_leg(0.20, 1.35, 0.0)
+      q_absorb = _make_leg(0.65, 1.30, 0.0)
+    else:
+      q_crouch = _make_leg(cfg.get("crouch_hip", 0.75), cfg.get("crouch_knee", 1.50), cfg.get("crouch_ank", 0.0))
+      q_launch = _make_leg(cfg.get("launch_hip", -0.20), cfg.get("launch_knee", 0.08), cfg.get("launch_ank", 0.45))
+      q_tuck = _make_leg(cfg.get("tuck_hip", -0.70), cfg.get("tuck_knee", 1.40), 0.0)
 
     data = mujoco.MjData(model)
     _set_initial_pose(model, data, q_stand, z0)
@@ -773,7 +788,9 @@ def record_biped_flips(
         takeoff_t = t
       elif state == "TUCK":
         opened = False
-        if flip_type == "backflip" and pitch_deg <= -abs(open_deg):
+        if flip_type == "tuck":
+          opened = takeoff_t is not None and (t - takeoff_t) > 0.55
+        elif flip_type == "backflip" and pitch_deg <= -abs(open_deg):
           opened = True
         elif flip_type == "frontflip" and pitch_deg >= abs(open_deg):
           opened = True
@@ -868,15 +885,17 @@ def record_biped_flips(
       _smooth_pf_flip_recording(rec, model, data, global_filter=False)
       mujoco.mj_forward(model, data)
     end_r, end_p, _ = quat_wxyz_to_euler_xyz(data.qpos[3:7])
+    is_tuck = flip_type == "tuck"
     meta_obj = MotionMetadata(
       id=motion_id,
       title=title, title_zh=title_zh,
       summary=summary, summary_zh=summary_zh,
-      category="flip", category_zh="空翻特技",
+      category="jump" if is_tuck else "flip",
+      category_zh="跳跃" if is_tuck else "空翻特技",
       source="MuJoCo Physics",
       tags=tags,
-      difficulty="acrobatic",
-      composer={"start": "stand", "motion": "flip", "variant": variant_id, "end": "stand"},
+      difficulty="medium" if is_tuck else "acrobatic",
+      composer={"start": "stand", "motion": "jump" if is_tuck else "flip", "variant": variant_id, "end": "stand"},
     )
     entry = rec.save(
       motion_dir / f"{motion_id}.npz",
@@ -888,7 +907,7 @@ def record_biped_flips(
       },
     )
     print(
-      f"    [flip OK] {motion_id}: p={math.degrees(cum_pitch):+.1f}° "
+      f"    [{'jump' if flip_type == 'tuck' else 'flip'} OK] {motion_id}: p={math.degrees(cum_pitch):+.1f}° "
       f"max_z={entry['max_root_z']:.2f}m flight={entry['flight_time_s']:.2f}s"
     )
     entries.append(entry)
@@ -1243,7 +1262,9 @@ def record_humanoid_flips(
         takeoff_t = t
       elif state == "TUCK":
         opened = False
-        if flip_type == "backflip" and pitch_deg <= -abs(open_deg):
+        if flip_type == "tuck":
+          opened = takeoff_t is not None and (t - takeoff_t) > 0.55
+        elif flip_type == "backflip" and pitch_deg <= -abs(open_deg):
           opened = True
         elif flip_type == "frontflip" and pitch_deg >= abs(open_deg):
           opened = True
@@ -1308,15 +1329,17 @@ def record_humanoid_flips(
     _smooth_pf_flip_recording(rec, model, data, global_filter=False)
     mujoco.mj_forward(model, data)
     end_r, end_p, _ = quat_wxyz_to_euler_xyz(data.qpos[3:7])
+    is_tuck = flip_type == "tuck"
     meta_obj = MotionMetadata(
       id=motion_id,
       title=title, title_zh=title_zh,
       summary=summary, summary_zh=summary_zh,
-      category="flip", category_zh="空翻特技",
+      category="jump" if is_tuck else "flip",
+      category_zh="跳跃" if is_tuck else "空翻特技",
       source="MuJoCo Physics",
       tags=tags,
-      difficulty="acrobatic",
-      composer={"start": "stand", "motion": "flip", "variant": variant_id, "end": "stand"},
+      difficulty="medium" if is_tuck else "acrobatic",
+      composer={"start": "stand", "motion": "jump" if is_tuck else "flip", "variant": variant_id, "end": "stand"},
     )
     entry = rec.save(
       motion_dir / f"{motion_id}.npz",
@@ -1328,7 +1351,7 @@ def record_humanoid_flips(
       },
     )
     print(
-      f"    [flip OK] {motion_id}: p={math.degrees(cum_pitch):+.1f}° "
+      f"    [{'jump' if flip_type == 'tuck' else 'flip'} OK] {motion_id}: p={math.degrees(cum_pitch):+.1f}° "
       f"max_z={entry['max_root_z']:.2f}m flight={entry['flight_time_s']:.2f}s"
     )
     entries.append(entry)

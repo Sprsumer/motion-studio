@@ -5,6 +5,7 @@ import { MotionCatalog } from './components/MotionCatalog';
 import { MotionComposer } from './components/MotionComposer';
 import { TrajectoryPlayer } from './components/TrajectoryPlayer';
 import { parseNpzTrajectory } from './engine/npzCodec';
+import { DATA_BASE } from './engine/paths';
 import type {
   Lang,
   LoadedTrajectory,
@@ -43,7 +44,7 @@ export default function App() {
 
   // Load master index
   useEffect(() => {
-    fetch('/data/index.json')
+    fetch(`${DATA_BASE}/index.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
@@ -52,7 +53,7 @@ export default function App() {
         setSiteIndex(idx);
         setActiveRobotId(idx.default_robot || idx.robots[0]?.id || '');
       })
-      .catch((e) => setError(`Failed to load /data/index.json: ${e.message}`));
+      .catch((e) => setError(`Failed to load ${DATA_BASE}/index.json: ${e.message}`));
   }, []);
 
   // Load selected robot manifest + catalog
@@ -64,7 +65,7 @@ export default function App() {
     setActiveMotion(null);
     setLoadedMotion(null);
 
-    const base = `/data/robots/${activeRobotId}`;
+    const base = `${DATA_BASE}/robots/${activeRobotId}`;
     Promise.all([
       fetch(`${base}/robot.json`).then((r) => r.json()),
       fetch(`${base}/catalog.json`).then((r) => r.json()),
@@ -97,7 +98,7 @@ export default function App() {
       return;
     }
     let cancelled = false;
-    const url = `/data/robots/${manifest.id}/${activeMotion.file}`;
+    const url = `${DATA_BASE}/robots/${manifest.id}/${activeMotion.file}`;
 
     fetch(url)
       .then((r) => {
@@ -129,7 +130,7 @@ export default function App() {
     }
   }, []);
 
-  const baseUrl = manifest ? `/data/robots/${manifest.id}` : `/data/robots/${activeRobotId}`;
+  const baseUrl = manifest ? `${DATA_BASE}/robots/${manifest.id}` : `${DATA_BASE}/robots/${activeRobotId}`;
   const trajectory = loadedMotion && loadedMotion.robotId === activeRobotId &&
     loadedMotion.motionId === activeMotion?.id ? loadedMotion.trajectory : null;
   const effectiveTraj = localTraj ?? trajectory;

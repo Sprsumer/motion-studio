@@ -1650,6 +1650,13 @@ def _build_tron_biped_motions(
   motions.extend(
     build_biped_locomotion(meta.id, Path(meta.xml_path), motion_dir, variant)
   )
+  if variant in ("pf1", "sf1"):
+    from biped_skills import SKILL_SCHEMA_ENTRY, build_biped_skill_gaits, build_biped_skills
+
+    motions.extend(build_biped_skills(meta.id, Path(meta.xml_path), motion_dir, variant))
+    motions.extend(build_biped_skill_gaits(meta.id, Path(meta.xml_path), motion_dir, variant))
+  else:
+    SKILL_SCHEMA_ENTRY = None
 
   schema = {
     "start_poses": [{"id": "stand", "label": "Stand", "label_zh": "直立站姿"}],
@@ -1662,6 +1669,7 @@ def _build_tron_biped_motions(
         "id": "squat", "label": "Squat Cycle", "label_zh": "平衡深蹲",
         "variants": [{"id": "cycle", "label": "Deep Squat", "label_zh": "平衡深蹲起立"}],
       },
+      *([SKILL_SCHEMA_ENTRY] if SKILL_SCHEMA_ENTRY is not None else []),
       {
         "id": "locomotion", "label": "Locomotion", "label_zh": "移动步态",
         "variants": [
@@ -2178,15 +2186,11 @@ def build_extra_robots(robots_root: Path) -> list[dict[str, Any]]:
       )
       settled = _dog_settled_pose(motion_dir, motions)
     elif kind == "humanoid":
-      from humanoid_reference import MARCH_SCHEMA_ENTRY, build_humanoid_reference_march
-
       motions, schema, settled = _build_humanoid_motions(meta, sim_model, motion_dir, **kwargs)
       flips = record_humanoid_flips(
         meta.id, bool(kwargs.get("is_dasf", False)), Path(meta.xml_path), motion_dir,
       )
-      march = build_humanoid_reference_march(meta.id, Path(meta.xml_path), motion_dir)
-      motions = [march] + flips + motions
-      schema = _merge_composer_schema({"motions": [MARCH_SCHEMA_ENTRY]}, schema)
+      motions = flips + motions
       if flips:
         schema = _merge_composer_schema({"motions": [BIPED_FLIP_SCHEMA_ENTRY]}, schema)
     elif kind == "tron_biped":
