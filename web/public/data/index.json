@@ -221,7 +221,7 @@
       "category_zh": "人形机器人",
       "dof": 29,
       "mass_kg": 33.34,
-      "motion_count": 12,
+      "motion_count": 7,
       "thumbnail": "thumb.png",
       "source_repo": "https://github.com/HybridRobotics/mjlab_research",
       "license": "BSD-3-Clause"

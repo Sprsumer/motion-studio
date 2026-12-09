@@ -1634,7 +1634,8 @@ def build_unitree_g1() -> dict[str, Any]:
     )
   )
 
-  motions.extend(build_external_humanoid_motions(meta.id, G1_XML, motions_dir))
+  external_motions = build_external_humanoid_motions(meta.id, G1_XML, motions_dir)
+  motions.extend(external_motions)
 
   catalog = {
     "robot_id": meta.id,
@@ -1643,7 +1644,7 @@ def build_unitree_g1() -> dict[str, Any]:
       "end_poses": [{"id": "stand", "label": "Upright stance", "label_zh": "直立站姿"}],
       "motions": [
         BIPED_FLIP_SCHEMA_ENTRY,
-        EXTERNAL_SCHEMA_ENTRY,
+        *([EXTERNAL_SCHEMA_ENTRY] if external_motions else []),
         {
           "id": "jump",
           "label": "Power rise",

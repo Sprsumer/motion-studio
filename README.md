@@ -2,7 +2,7 @@
 
 开源多机器人 3D 运动轨迹预览、校验与导出平台，面向 **SuperMimic / mjlab / BeyondMimic** 等强化学习动作模仿训练管线。
 
-轨迹库包含 **20 款开源机器人、622 条 50 Hz 轨迹**，部分基于网络开源动作/轨迹复现，部分由 MuJoCo 闭环物理仿真与正运动学/接触校正生成。
+轨迹库包含 **20 款开源机器人、617 条 50 Hz 轨迹**，部分基于网络开源动作/轨迹复现，部分由 MuJoCo 闭环物理仿真与正运动学/接触校正生成。
 
 ---
 
@@ -12,7 +12,6 @@
 motion-studio/
 ├── external_motions/                 # 网络开源参考数据（仅数据，不执行）
 │   ├── quadruped_reference/          # 轮足四足 catalogue + 104 decoded 50 Hz tracks
-│   └── humanoid_external/            # MOSAIC G1 精选开源轨迹源文件
 ├── pipeline/                         # Python 离线资产解析 + 轨迹重定向/录制 + 格式转换
 │   ├── model_ingest.py               # 从开源 MJCF XML 提取运动学树 + 导出紧凑 GLB 网格 + robot.json
 │   ├── mujoco_recorder.py            # MuJoCo 50 Hz 物理仿真轨迹录制（输出 SuperMimic 标准 8 字段 .npz）
@@ -35,7 +34,7 @@ motion-studio/
 
 ---
 
-## 内置开源机器人与轨迹库（20 款官方机型 · 622 条 50 Hz 轨迹）
+## 内置开源机器人与轨迹库（20 款官方机型 · 617 条 50 Hz 轨迹）
 
 所有轨迹均以 **50 Hz** 导出；网络开源参考轨迹经真实 MuJoCo 正运动学足端/轮端接触校正，其他动作在 **MuJoCo** 中闭环录制或经 FK 足端接触校正，并通过 `mjlab.tasks.tracking.mdp.commands.MotionLoader` + `ForwardKinematics` 全量校验（安装 mjlab 时启用）；每款机型均离线渲染了自然站姿透明 3D 缩略图（`thumb.png`）：
 
@@ -54,7 +53,7 @@ motion-studio/
 | **宇树 Unitree** | `Go1` | 四足机器狗 | 12 | `mujoco_menagerie` / `mjlab_research` | 40 |
 | **宇树 Unitree** | `A2` / `AS2` / `B2` | 四足机器狗 | 12 | `unitreerobotics/unitree_mujoco` | 38 × 3 |
 | **宇树 Unitree** | `B2W` | 轮足机器狗 | 16 | `unitreerobotics/unitree_mujoco` | **104** |
-| **宇树 Unitree** | `G1` | 人形机器人 | 29 | `unitreerobotics/unitree_mujoco` / `mjlab_research` | 12 |
+| **宇树 Unitree** | `G1` | 人形机器人 | 29 | `unitreerobotics/unitree_mujoco` / `mjlab_research` | 7 |
 | **宇树 Unitree** | `H1` / `H1-2` / `H2` / `R1` | 人形机器人 | 19–31 | `unitreerobotics/unitree_mujoco` | 6 × 4 |
 
 ### 轮足四足轨迹库（Go2W / B2W）
@@ -71,7 +70,7 @@ motion-studio/
 
 ### 双足与轮足动作复现
 
-- **人形机器人**：保留各机型原生/物理动作（翻转、跳跃、深蹲、上肢动作等）；G1 另外接入 5 条 MOSAIC 开源动捕轨迹（CDLA-Permissive-2.0）。
+- **人形机器人**：保留各机型原生/物理动作（翻转、跳跃、深蹲、上肢动作等）；外部数据集导入器已保留，但未打包不合格的原地日常/舞蹈片段。
 - **TRON 双足系列（WF/PF/SF/TRON2 WF/SF）**：新增原地踏步、前向步行、前向奔跑、后退步行、左/右转弯、原地左/右转；点足/脚掌采用 FK 贴地程序化步态，轮足采用轮速差动 + 根轨迹航向。轮足的前向奔跑改为持续加速滑跑（不再上下弹跳），垂直方向保持稳定。SF 原先失稳的「交替踏步」已替换为直立原地踏步；PF 后空翻经 2.8 Hz 根轨迹低通 + 落地单调回稳消除抖动；WF 站立/跳跃加入差动轮偏航阻尼，垂直跳结束航向误差从 52° 降到 <0.1°。
 - **TRON 1 WF 花样滑行**包括平滑滑行、蛇形绕桩、燕式平衡、交叉压步，以及低姿滑行、滑行中下蹲和滑行中起身。
 - **TRON 1 WF 姿态组合**支持双腿站立、双腿低姿下蹲、左腿支撑和右腿支撑，覆盖 16 种起止姿态配对。原地旋转提供 720° 左腿和右腿旋转，以及 360° 原地左转和右转。低姿下蹲可保持、向左右旋转、滑行，或与站立和单腿支撑互相过渡。组合器根据起止姿态筛选可选动作。新增轨迹为 MuJoCo FK 接触校正后的运动学参考。
@@ -81,7 +80,9 @@ motion-studio/
 
 ### 外部人形数据集
 
-- **MOSAIC G1**：已接入 5 条精选轨迹（光学动捕 3 条、惯性动捕舞蹈 1 条、生成日常动作 1 条），50 Hz，许可证 CDLA-Permissive-2.0；源文件位于 `external_motions/humanoid_external/mosaic/`。
+外部导入器 `pipeline/humanoid_external.py` 支持 MOSAIC、OmniRetarget 和 PHUMA 格式，但公开站点只应打包真正的步行/跑步等可用轨迹。
+
+- **MOSAIC G1**：已测试并移除。其公开 G1 子集以原地日常动作/舞蹈为主，根轨迹几乎不前进，不适合作为运动轨迹库。
 - **PHUMA**：G1/H1-2，约 76k clips / 73h，HF 发布版 Apache-2.0；数据包 3.4GB，当前未打包进站点。
 - **OmniRetarget**：G1，约 4h，NPZ `qpos+fps`，MIT；压缩包约 300MB，当前未打包进站点。
 - **xwbc-retarget-data**：G1/H1/H1-2/H2/R1 等，NPZ，MIT；单机型 5–8GB，适合按需下载。
@@ -101,7 +102,7 @@ motion-studio/
 python pipeline/fetch_models.py
 ```
 
-`web/public/data/` 已包含本次生成的 622 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
+`web/public/data/` 已包含本次生成的 617 条轨迹、`catalog.json`、`index.json` 与 GLB 网格，因此只预览网站时不需要重新构建。
 
 ## 在线部署（GitHub Pages，免费）
 
@@ -178,8 +179,8 @@ python pipeline/verify_physics.py --strict
 当前验证结果：
 
 - **轮足四足目录一致性**：Go2W/B2W 各 104 条，9 种起止姿态组合、5 类动作的数量与网络开源参考逐项一致（`pipeline/verify_quadruped_catalogue.py`）。
-- `mjlab MotionLoader + ForwardKinematics`：**622/622** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
-- 独立物理审计（`pipeline/verify_physics.py`）通过 **603/622** 条，其中 WF_TRON1A **80/80**、PF_TRON1A **31/31**、SF_TRON1A **33/33**、G1 **11/12** 条。WF 姿态/换撑轨迹额外检查左右轮支撑、换腿时的双轮接触和支撑点漂移；花滑轨迹检查旋转方向和圈数，以及圆形/8 字路径。其余 19 条标记来自已有轨迹，包括部分四足空翻与步态、G1 `power_reach` 和 TRON 2 WF 前空翻。
+- `mjlab MotionLoader + ForwardKinematics`：**617/617** 条 `.npz` 字段、形状、四元数范数与 FK 兼容。
+- 独立物理审计（`pipeline/verify_physics.py`）通过 **598/617** 条，其中 WF_TRON1A **80/80**、PF_TRON1A **31/31**、SF_TRON1A **33/33**、G1 **6/7** 条。WF 姿态/换撑轨迹额外检查左右轮支撑、换腿时的双轮接触和支撑点漂移；花滑轨迹检查旋转方向和圈数，以及圆形/8 字路径。其余 19 条标记来自已有轨迹，包括部分四足空翻与步态、G1 `power_reach` 和 TRON 2 WF 前空翻。
 
 ---
 
