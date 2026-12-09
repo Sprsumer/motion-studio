@@ -1547,6 +1547,7 @@ def build_unitree_g1() -> dict[str, Any]:
   robot_manifest = ingest_robot(meta, OUTPUT_DATA_ROOT)
   motions_dir = OUTPUT_DATA_ROOT / meta.id / "motions"
   from flip_motions import BIPED_FLIP_SCHEMA_ENTRY, record_humanoid_flips
+  from humanoid_external import EXTERNAL_SCHEMA_ENTRY, build_external_humanoid_motions
 
   motions: list[dict[str, Any]] = record_humanoid_flips(
     "unitree_g1", False, G1_XML, motions_dir,
@@ -1633,6 +1634,8 @@ def build_unitree_g1() -> dict[str, Any]:
     )
   )
 
+  motions.extend(build_external_humanoid_motions(meta.id, G1_XML, motions_dir))
+
   catalog = {
     "robot_id": meta.id,
     "composer_schema": {
@@ -1640,6 +1643,7 @@ def build_unitree_g1() -> dict[str, Any]:
       "end_poses": [{"id": "stand", "label": "Upright stance", "label_zh": "直立站姿"}],
       "motions": [
         BIPED_FLIP_SCHEMA_ENTRY,
+        EXTERNAL_SCHEMA_ENTRY,
         {
           "id": "jump",
           "label": "Power rise",

@@ -34,6 +34,38 @@
         ]
       },
       {
+        "id": "datasets",
+        "label": "Open datasets",
+        "label_zh": "开源数据集",
+        "variants": [
+          {
+            "id": "mosaic_optical_10",
+            "label": "MOSAIC Optical 10",
+            "label_zh": "MOSAIC 光学动捕 10"
+          },
+          {
+            "id": "mosaic_optical_120",
+            "label": "MOSAIC Optical 120",
+            "label_zh": "MOSAIC 光学动捕 120"
+          },
+          {
+            "id": "mosaic_optical_137",
+            "label": "MOSAIC Optical 137",
+            "label_zh": "MOSAIC 光学动捕 137"
+          },
+          {
+            "id": "mosaic_dance",
+            "label": "MOSAIC Inertial Dance",
+            "label_zh": "MOSAIC 惯性动捕舞蹈"
+          },
+          {
+            "id": "mosaic_daily_1",
+            "label": "MOSAIC Generated Daily 1",
+            "label_zh": "MOSAIC 生成日常动作 1"
+          }
+        ]
+      },
+      {
         "id": "jump",
         "label": "Power rise",
         "label_zh": "爆发伸展",
@@ -628,6 +660,336 @@
         "start": "stand",
         "motion": "transition",
         "variant": "bow",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_mosaic_optical_10",
+      "title": "MOSAIC Optical 10",
+      "title_zh": "MOSAIC 光学动捕 10",
+      "summary": "MOSAIC G1 (CDLA-Permissive-2.0) reference motion, retargeted and converted to 50 Hz.",
+      "summary_zh": "MOSAIC G1 (CDLA-Permissive-2.0) 参考动作，重定向并转换为 50 Hz。",
+      "category": "reference",
+      "category_zh": "开源参考",
+      "source": "MOSAIC G1 (CDLA-Permissive-2.0)",
+      "tags": [
+        "humanoid",
+        "external-dataset",
+        "mosaic",
+        "motion-capture",
+        "50hz"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_g1_mosaic_optical_10.npz",
+      "file_size_kb": 844.5,
+      "frames": 3440,
+      "fps": 50.0,
+      "duration_s": 68.78,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8077,
+      "min_root_z": 0.7807,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 573,
+          "label": "Start",
+          "label_zh": "起始"
+        },
+        {
+          "start_frame": 574,
+          "end_frame": 2865,
+          "label": "MOSAIC Optical 10",
+          "label_zh": "MOSAIC 光学动捕 10"
+        },
+        {
+          "start_frame": 2866,
+          "end_frame": 3439,
+          "label": "End",
+          "label_zh": "结束"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        860,
+        1720,
+        2580,
+        3439
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "datasets",
+        "variant": "mosaic_optical_10",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_mosaic_optical_120",
+      "title": "MOSAIC Optical 120",
+      "title_zh": "MOSAIC 光学动捕 120",
+      "summary": "MOSAIC G1 (CDLA-Permissive-2.0) reference motion, retargeted and converted to 50 Hz.",
+      "summary_zh": "MOSAIC G1 (CDLA-Permissive-2.0) 参考动作，重定向并转换为 50 Hz。",
+      "category": "reference",
+      "category_zh": "开源参考",
+      "source": "MOSAIC G1 (CDLA-Permissive-2.0)",
+      "tags": [
+        "humanoid",
+        "external-dataset",
+        "mosaic",
+        "motion-capture",
+        "50hz"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_g1_mosaic_optical_120.npz",
+      "file_size_kb": 843.7,
+      "frames": 3399,
+      "fps": 50.0,
+      "duration_s": 67.96,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8198,
+      "min_root_z": 0.7719,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 566,
+          "label": "Start",
+          "label_zh": "起始"
+        },
+        {
+          "start_frame": 567,
+          "end_frame": 2831,
+          "label": "MOSAIC Optical 120",
+          "label_zh": "MOSAIC 光学动捕 120"
+        },
+        {
+          "start_frame": 2832,
+          "end_frame": 3398,
+          "label": "End",
+          "label_zh": "结束"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        849,
+        1699,
+        2549,
+        3398
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "datasets",
+        "variant": "mosaic_optical_120",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_mosaic_optical_137",
+      "title": "MOSAIC Optical 137",
+      "title_zh": "MOSAIC 光学动捕 137",
+      "summary": "MOSAIC G1 (CDLA-Permissive-2.0) reference motion, retargeted and converted to 50 Hz.",
+      "summary_zh": "MOSAIC G1 (CDLA-Permissive-2.0) 参考动作，重定向并转换为 50 Hz。",
+      "category": "reference",
+      "category_zh": "开源参考",
+      "source": "MOSAIC G1 (CDLA-Permissive-2.0)",
+      "tags": [
+        "humanoid",
+        "external-dataset",
+        "mosaic",
+        "motion-capture",
+        "50hz"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_g1_mosaic_optical_137.npz",
+      "file_size_kb": 986.6,
+      "frames": 3854,
+      "fps": 50.0,
+      "duration_s": 77.06,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8323,
+      "min_root_z": 0.7776,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 642,
+          "label": "Start",
+          "label_zh": "起始"
+        },
+        {
+          "start_frame": 643,
+          "end_frame": 3210,
+          "label": "MOSAIC Optical 137",
+          "label_zh": "MOSAIC 光学动捕 137"
+        },
+        {
+          "start_frame": 3211,
+          "end_frame": 3853,
+          "label": "End",
+          "label_zh": "结束"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        963,
+        1927,
+        2890,
+        3853
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "datasets",
+        "variant": "mosaic_optical_137",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_mosaic_dance",
+      "title": "MOSAIC Inertial Dance",
+      "title_zh": "MOSAIC 惯性动捕舞蹈",
+      "summary": "MOSAIC G1 (CDLA-Permissive-2.0) reference motion, retargeted and converted to 50 Hz.",
+      "summary_zh": "MOSAIC G1 (CDLA-Permissive-2.0) 参考动作，重定向并转换为 50 Hz。",
+      "category": "reference",
+      "category_zh": "开源参考",
+      "source": "MOSAIC G1 (CDLA-Permissive-2.0)",
+      "tags": [
+        "humanoid",
+        "external-dataset",
+        "mosaic",
+        "motion-capture",
+        "50hz"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_g1_mosaic_dance.npz",
+      "file_size_kb": 128.0,
+      "frames": 499,
+      "fps": 50.0,
+      "duration_s": 9.96,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8339,
+      "min_root_z": 0.7822,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 83,
+          "label": "Start",
+          "label_zh": "起始"
+        },
+        {
+          "start_frame": 84,
+          "end_frame": 414,
+          "label": "MOSAIC Inertial Dance",
+          "label_zh": "MOSAIC 惯性动捕舞蹈"
+        },
+        {
+          "start_frame": 415,
+          "end_frame": 498,
+          "label": "End",
+          "label_zh": "结束"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        124,
+        249,
+        374,
+        498
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "datasets",
+        "variant": "mosaic_dance",
+        "end": "stand"
+      },
+      "quality": {
+        "ground_penetration_ok": true,
+        "finite_ok": true,
+        "supermimic_compatible": true
+      }
+    },
+    {
+      "id": "unitree_g1_mosaic_daily_1",
+      "title": "MOSAIC Generated Daily 1",
+      "title_zh": "MOSAIC 生成日常动作 1",
+      "summary": "MOSAIC G1 (CDLA-Permissive-2.0) reference motion, retargeted and converted to 50 Hz.",
+      "summary_zh": "MOSAIC G1 (CDLA-Permissive-2.0) 参考动作，重定向并转换为 50 Hz。",
+      "category": "reference",
+      "category_zh": "开源参考",
+      "source": "MOSAIC G1 (CDLA-Permissive-2.0)",
+      "tags": [
+        "humanoid",
+        "external-dataset",
+        "mosaic",
+        "motion-capture",
+        "50hz"
+      ],
+      "difficulty": "medium",
+      "file": "motions/unitree_g1_mosaic_daily_1.npz",
+      "file_size_kb": 128.8,
+      "frames": 499,
+      "fps": 50.0,
+      "duration_s": 9.96,
+      "flight_time_s": 0.0,
+      "max_root_z": 0.8436,
+      "min_root_z": 0.7058,
+      "net_pitch_deg": 0.0,
+      "peak_pitch_deg": 0.0,
+      "phases": [
+        {
+          "start_frame": 0,
+          "end_frame": 83,
+          "label": "Start",
+          "label_zh": "起始"
+        },
+        {
+          "start_frame": 84,
+          "end_frame": 414,
+          "label": "MOSAIC Generated Daily 1",
+          "label_zh": "MOSAIC 生成日常动作 1"
+        },
+        {
+          "start_frame": 415,
+          "end_frame": 498,
+          "label": "End",
+          "label_zh": "结束"
+        }
+      ],
+      "schematic_frames": [
+        0,
+        124,
+        249,
+        374,
+        498
+      ],
+      "composer": {
+        "start": "stand",
+        "motion": "datasets",
+        "variant": "mosaic_daily_1",
         "end": "stand"
       },
       "quality": {

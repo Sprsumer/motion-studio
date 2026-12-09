@@ -95,6 +95,8 @@ def _classify_motion(mid: str) -> str:
     return "figure"
   if "fig_" in mid and any(k in mid for k in ("spread_eagle", "ina_bauer", "lunge", "shoot_the_duck")):
     return "forward_loco"
+  if any(k in mid for k in ("mosaic_", "phuma_", "omni_")):
+    return "external_ref"
   if any(k in mid for k in ("sidestep", "grapevine")):
     return "lateral_loco"
   if any(k in mid for k in ("sprint", "ramp")):
@@ -309,6 +311,66 @@ def verify_reference_motion(
   }
 
 
+def _wheel_ground_points(model: mujoco.MjModel, data: mujoco.MjData, wheels: list[int]) -> np.ndarray:
+  """Measure the lowest points of the two cylinder treads in world coordinates."""
+  axes = data.geom_xmat[wheels].reshape(2, 3, 3)[:, :, 2]
+  axial = -axes[:, 2]
+  down = np.array([0.0, 0.0, -1.0])
+  radial = down - axial[:, None] * axes
+  radius, half_width = model.geom_size[wheels, :2].T
+  rim = radial * (radius / np.linalg.norm(radial, axis=1))[:, None]
+  edge = axes * (np.sign(axial) * half_width)[:, None]
+  return data.geom_xpos[wheels] + rim + edge
+
+
+def _wf_stance_issues(
+  composer: dict[str, str], contacts: np.ndarray, root_quat: np.ndarray, dt: float,
+) -> list[str]:
+  issues: list[str] = []
+  start, end = composer["start"], composer["end"]
+  single = {"stand_left": 0, "stand_right": 1}
+  grounded = np.abs(contacts[:, :, 2]) < 0.005
+  for frame, pose, endpoint in [(0, start, "start"), (-1, end, "end")]:
+    if pose in single:
+      support = single[pose]
+      if not grounded[frame, support] or contacts[frame, 1 - support, 2] < 0.03:
+        issues.append(f"wrong_{endpoint}_support={pose}")
+    elif not grounded[frame].all():
+      issues.append(f"wrong_{endpoint}_support={pose}")
+  if not grounded.any(axis=1).all():
+    issues.append("loss_of_wheel_support")
+
+  family = composer["motion"]
+  if family == "transition" and start in single and end in single and start != end:
+    if np.count_nonzero(grounded.all(axis=1)) * dt < 0.20:
+      issues.append("missing_double_support_transfer")
+  if family == "rotation":
+    variant = composer["variant"]
+    direction = variant.removeprefix("single_")
+    two_turns = variant.startswith("single_")
+    expected_deg = (720.0 if two_turns else 360.0) * (1 if direction == "left" else -1)
+    yaw = np.unwrap(R.from_quat(root_quat[:, [1, 2, 3, 0]]).as_euler("xyz")[:, 2])
+    turned_deg = math.degrees(float(yaw[-1] - yaw[0]))
+    if abs(turned_deg - expected_deg) > 2.0:
+      issues.append(f"wrong_rotation={turned_deg:+.1f}deg, expected {expected_deg:+.0f}deg")
+    turning = np.abs(np.diff(yaw, prepend=yaw[0])) > 1e-4
+    if not np.any(turning):
+      return issues
+    support_pose = f"stand_{direction}" if two_turns else start
+    if support_pose in single:
+      support = single[support_pose]
+      if not grounded[turning, support].all() or np.min(contacts[turning, 1 - support, 2]) < 0.03:
+        issues.append(f"wrong_spin_support={support_pose}")
+      pivot = contacts[turning, support, :2]
+    else:
+      if not grounded[turning].all():
+        issues.append("loss_of_double_support_in_turn")
+      pivot = contacts[turning, :, :2].mean(axis=1)
+    if np.max(np.linalg.norm(pivot - pivot[0], axis=1)) > 0.015:
+      issues.append("rotation_pivot_drift>0.015m")
+  return issues
+
+
 def verify_single_npz(
   model: mujoco.MjModel,
   qadrs: list[int],
@@ -394,7 +456,8 @@ def verify_single_npz(
   air_len = best_run[1] - best_run[0]
   flight_s = air_len * dt
   g_eff: float | None = None
-  if air_len >= 12:
+  if air_len >= 12 and not any(k in motion_id for k in ("mosaic_", "phuma_", "omni_")):
+    # External references may contain stylized flights; use their own audit.
     # Check pure ballistic middle window (4 frames after liftoff to 2 frames before touchdown)
     s_i = best_run[0] + 4
     e_i = best_run[1] - 2
@@ -469,6 +532,13 @@ def verify_single_npz(
       issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
     if end_v > 0.22:
       issues.append(f"end_v={end_v:.2f}>0.22")
+  elif kind == "external_ref":
+    if xy_drift < 0.01 and (max_z - min_z) < 0.005:
+      issues.append("external_reference_has_no_motion")
+    if abs(ep_deg) > 20.0 or abs(er_deg) > 20.0:
+      issues.append(f"end_tilt=({ep_deg:+.1f},{er_deg:+.1f})")
+    if end_v > 0.50:
+      issues.append(f"end_v={end_v:.2f}>0.50")
   elif kind == "lateral_loco":
     if abs(dy) < 0.15:
       issues.append(f"no_lateral_travel_dy={dy:+.2f}m")
@@ -526,7 +596,7 @@ def verify_single_npz(
     if end_v > 0.16:
       issues.append(f"end_v={end_v:.2f}>0.16")
 
-  if "stand_to_crouch" not in motion_id and "stand_to_rear" not in motion_id and end_z < 0.72 * start_z:
+  if kind != "external_ref" and "stand_to_crouch" not in motion_id and "stand_to_rear" not in motion_id and end_z < 0.72 * start_z:
     issues.append(f"collapsed_end_z={end_z:.2f}/{start_z:.2f}")
 
   return {
