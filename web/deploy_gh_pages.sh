@@ -6,6 +6,7 @@ REMOTE="$(git -C "$ROOT" remote get-url origin)"
 
 VITE_BASE=/motion-studio/ npm run build
 cd dist
+rm -rf .git
 touch .nojekyll
 git init -q
 git checkout -q -b gh-pages

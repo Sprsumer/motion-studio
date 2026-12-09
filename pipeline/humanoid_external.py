@@ -3,7 +3,7 @@
 Currently supports:
   * MOSAIC G1 NPZ (BeyondMimic-style body/joint arrays, 50 Hz)
   * OmniRetarget G1 NPZ (qpos + fps)
-  * PHUMA G1/H1-2 NPY dictionaries
+  * PHUMA G1 NPY dictionaries
 
 The source files live in ``external_motions/humanoid_external``.  Only
 permissively licensed subsets are included: MOSAIC is CDLA-Permissive-2.0,
@@ -95,23 +95,31 @@ def _save_external(
   model = mujoco.MjModel.from_xml_path(str(xml_path))
   data = mujoco.MjData(model)
   names, qadrs, _vadrs, _ranges = _hinge_info(model)
-  suffix = source_path.stem
-  with np.load(source_path, allow_pickle=True) as d:
-    if "joint_pos" in d and "body_pos_w" in d:
-      # MOSAIC / BeyondMimic body arrays.
-      fps = float(np.asarray(d["fps"]).reshape(-1)[0])
-      root_pos = np.asarray(d["body_pos_w"][:, 0, :], dtype=np.float64)
-      root_quat = np.asarray(d["body_quat_w"][:, 0, :], dtype=np.float64)  # wxyz
-      joints = _map_joints(np.asarray(d["joint_pos"], dtype=np.float64), G1_JOINT_ORDER, names)
-    elif "qpos" in d:
-      # OmniRetarget: [qw,qx,qy,qz,x,y,z, joints...].
-      fps = float(np.asarray(d["fps"]).reshape(-1)[0])
-      qpos = np.asarray(d["qpos"], dtype=np.float64)
-      root_quat = qpos[:, 0:4]
-      root_pos = qpos[:, 4:7]
-      joints = _map_joints(qpos[:, 7:36], G1_JOINT_ORDER, names)
-    else:
-      raise ValueError(f"Unsupported external motion: {source_path}")
+  if source_path.suffix == ".npy":
+    # PHUMA dictionary (G1 release): root_ori is xyzw.
+    payload = np.load(source_path, allow_pickle=True).item()
+    fps = float(np.asarray(payload["fps"]).reshape(-1)[0])
+    root_pos = np.asarray(payload["root_trans"], dtype=np.float64)
+    ori = np.asarray(payload["root_ori"], dtype=np.float64)
+    root_quat = np.concatenate([ori[:, 3:4], ori[:, 0:3]], axis=1)
+    joints = _map_joints(np.asarray(payload["dof_pos"], dtype=np.float64), G1_JOINT_ORDER, names)
+  else:
+    with np.load(source_path, allow_pickle=True) as d:
+      if "joint_pos" in d and "body_pos_w" in d:
+        # MOSAIC / BeyondMimic body arrays.
+        fps = float(np.asarray(d["fps"]).reshape(-1)[0])
+        root_pos = np.asarray(d["body_pos_w"][:, 0, :], dtype=np.float64)
+        root_quat = np.asarray(d["body_quat_w"][:, 0, :], dtype=np.float64)  # wxyz
+        joints = _map_joints(np.asarray(d["joint_pos"], dtype=np.float64), G1_JOINT_ORDER, names)
+      elif "qpos" in d:
+        # OmniRetarget: [qw,qx,qy,qz,x,y,z, joints...].
+        fps = float(np.asarray(d["fps"]).reshape(-1)[0])
+        qpos = np.asarray(d["qpos"], dtype=np.float64)
+        root_quat = qpos[:, 0:4]
+        root_pos = qpos[:, 4:7]
+        joints = _map_joints(qpos[:, 7:36], G1_JOINT_ORDER, names)
+      else:
+        raise ValueError(f"Unsupported external motion: {source_path}")
 
   root_pos, root_quat, joints = _resample_if_needed(fps, root_pos, root_quat, joints)
   # Lift only frames that penetrate the floor; never pull an airborne frame down.
