@@ -95,12 +95,14 @@ python pipeline/fetch_models.py
 
 ## 在线部署（GitHub Pages，免费）
 
-仓库公开后，推送到 `main` 会通过 `.github/workflows/deploy-pages.yml` 自动构建 `web/` 并发布到 GitHub Pages：
+当前使用 **gh-pages 分支**发布静态构建产物，源码保留在 `main`：
 
 - 在线地址：`https://sprsumer.github.io/motion-studio/`
-- 首次使用：仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**
+- 发布方式：`cd web && ./deploy_gh_pages.sh`，脚本会以 `VITE_BASE=/motion-studio/` 构建并推送 `gh-pages`
+- 仓库 **Settings → Pages → Build and deployment → Source** 选择 **Deploy from a branch → gh-pages / (root)**
 - 轨迹与 GLB 网格作为静态资源一起发布，网页内可直接下载单条 `.npz`；完整项目也可通过 GitHub **Code → Download ZIP** 获取
 - 当前站点资源约 188 MB、最大单文件 5.2 MB，低于 GitHub Pages 的 1 GB 站点限制
+- 也可以免费接到 Cloudflare Pages / Netlify / Vercel：构建目录 `web`、命令 `npm run build`、输出 `web/dist`
 
 ## 快速启动网站
 
